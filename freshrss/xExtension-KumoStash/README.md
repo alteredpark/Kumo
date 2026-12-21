@@ -11,6 +11,10 @@ A [FreshRSS](https://freshrss.org) extension that sends an article to your bookm
 
 Tick any combination: each ticked service receives every starred article.
 
+![KumoStash settings: services, with their addresses and saved API keys](screenshots/settings.png)
+
+The screenshots use the [KumoVision](../KumoVision/README.md) theme.
+
 ## Contents
 
 - [Requirements](#requirements)
@@ -86,6 +90,8 @@ To send any article on demand (starred or not):
 1. Open **Settings → Integration**.
 2. Add **KumoStash** to the sharing services and save.
 3. Use **Share → KumoStash** on any article.
+
+![The Share menu on an article, with KumoStash in it](screenshots/share.png)
 
 It sends to every ticked service at once and reports the result.
 It ignores the filters, does not change the star, and does not use the queue.

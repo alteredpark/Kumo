@@ -11,6 +11,12 @@ Each one has its own switch, and everything is off until you switch it on.
 | **Published-date column** | The article list gets a date column on the right (`13:28 22-11`, time then day-month), with the full date on hover |
 | **Align star and read buttons** | The star and read/unread buttons get equal-width columns, star first |
 
+![Video chapters under the player, and the published-date column](screenshots/chapters.png)
+
+![KumoReader settings: one switch per tweak](screenshots/settings.png)
+
+The screenshots use the [KumoVision](../KumoVision/README.md) theme.
+
 ## Requirements
 
 - FreshRSS 1.31.0 or later
