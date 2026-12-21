@@ -1,0 +1,49 @@
+/* Kumo theme: the main colours, by alteredpark
+   https://github.com/alteredpark/Kumo - AGPL-3.0
+   Only variables: they change nothing until your own CSS uses them. See README.md. */
+
+:root {
+  color-scheme: light dark;
+
+  /* The same in light and dark */
+  --kumo-fill: #0d41aa;
+  --kumo-fill-hover: #0a3388;
+  --kumo-on-fill: #ffffff;
+  --kumo-radius: 9px;
+  --kumo-radius-small: 6px;
+
+  /* Light */
+  --kumo-page: #f4f6fb;
+  --kumo-frame: #ffffff;
+  --kumo-hover: #e5eaf6;
+  --kumo-raised: #d9e1f4;
+  --kumo-line: #c9d2e6;
+  --kumo-line-strong: #7f8bac;
+  --kumo-text: #0b1020;
+  --kumo-text-soft: #434d6b;
+  --kumo-text-muted: #636d8b;
+  --kumo-accent: #0d41aa;
+  --kumo-accent-hover: #0a3388;
+  --kumo-good: #17683c;
+  --kumo-warn: #8a5300;
+  --kumo-bad: #b3243a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --kumo-page: #05070d;
+    --kumo-frame: #0e121c;
+    --kumo-hover: #171c2a;
+    --kumo-raised: #1f2638;
+    --kumo-line: #2a3450;
+    --kumo-line-strong: #56607e;
+    --kumo-text: #f2f4fa;
+    --kumo-text-soft: #a7afc4;
+    --kumo-text-muted: #7f88a3;
+    --kumo-accent: #8fa6f0;
+    --kumo-accent-hover: #a9bbf5;
+    --kumo-good: #7fd6a4;
+    --kumo-warn: #f0b95a;
+    --kumo-bad: #f0808c;
+  }
+}
