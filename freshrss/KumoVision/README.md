@@ -52,8 +52,8 @@ Set **Automatic dark mode** in **Settings → Display**:
 
 | Setting | Result |
 | --- | --- |
-| **Auto** | Follows your device: dark, or light when the device is set to light |
-| **No** | Always dark |
+| **Auto** | Follows your device: dark when the device is set to dark, light otherwise |
+| **No** | Always light |
 
 ## Change the colours
 
@@ -61,8 +61,16 @@ Every colour is a variable at the top of [`kumovision.css`](kumovision.css), onc
 To change one without editing the theme, enable the **User CSS** extension that comes with FreshRSS and set it there, for example:
 
 ```css
+/* Light */
 :root {
-  --kumo-accent: #7fd6a4;
+  --kumo-accent: #17683c;
+}
+
+/* Dark */
+@media (prefers-color-scheme: dark) {
+  :root.darkMode_auto {
+    --kumo-accent: #7fd6a4;
+  }
 }
 ```
 

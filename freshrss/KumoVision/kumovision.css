@@ -6,45 +6,45 @@
 /*=== PALETTE */
 /*============*/
 
-/* Dark: the default */
+/* Light: the default, and always used when automatic dark mode is off */
 :root {
-	color-scheme: dark;
+	color-scheme: light;
 
 	/* Surfaces: page, frame (sidebar, buttons), hover or selected, raised */
-	--kumo-page: #05070d;
-	--kumo-frame: #0e121c;
-	--kumo-hover: #171c2a;
-	--kumo-raised: #1f2638;
+	--kumo-page: #f4f6fb;
+	--kumo-frame: #fff;
+	--kumo-hover: #e5eaf6;
+	--kumo-raised: #d9e1f4;
 
-	--kumo-line-faint: #0f131e;
-	--kumo-line: #2a3450;
-	--kumo-line-strong: #56607e;
+	--kumo-line-faint: #e6eaf4;
+	--kumo-line: #c9d2e6;
+	--kumo-line-strong: #7f8bac;
 
-	--kumo-text: #f2f4fa;
-	--kumo-text-soft: #a7afc4;
-	--kumo-text-muted: #7f88a3;
+	--kumo-text: #0b1020;
+	--kumo-text-soft: #434d6b;
+	--kumo-text-muted: #636d8b;
 
 	/* Fill = blue behind white text; accent = blue used as text, on icons and bars */
 	--kumo-fill: #0d41aa;
 	--kumo-fill-hover: #0a3388;
 	--kumo-on-fill: #fff;
-	--kumo-accent: #8fa6f0;
-	--kumo-accent-hover: #a9bbf5;
-	--kumo-selection: rgb(143 166 240 / 0.3);
+	--kumo-accent: #0d41aa;
+	--kumo-accent-hover: #0a3388;
+	--kumo-selection: rgb(13 65 170 / 0.18);
 
-	--kumo-good: #7fd6a4;
-	--kumo-warn: #f0b95a;
-	--kumo-bad: #f0808c;
+	--kumo-good: #17683c;
+	--kumo-warn: #8a5300;
+	--kumo-bad: #b3243a;
 	--kumo-bad-fill: #a3273a;
 	--kumo-bad-fill-hover: #86202f;
 
-	--kumo-shadow: rgb(0 0 0 / 0.55);
-	--kumo-overlay: rgb(0 0 0 / 0.6);
+	--kumo-shadow: rgb(11 16 32 / 0.18);
+	--kumo-overlay: rgb(11 16 32 / 0.45);
 
-	/* The icon files are #a7afc4; these recolour them */
-	--kumo-icon: none;
-	--kumo-icon-strong: brightness(1.4);
-	--kumo-icon-accent: brightness(0) saturate(100%) invert(69%) sepia(15%) saturate(2899%) hue-rotate(193deg) brightness(101%) contrast(88%);
+	/* The icon files are #a7afc4, drawn for dark; these recolour them */
+	--kumo-icon: brightness(0.5);
+	--kumo-icon-strong: brightness(0.15);
+	--kumo-icon-accent: brightness(0) saturate(100%) invert(17%) sepia(93%) saturate(2560%) hue-rotate(215deg) brightness(84%) contrast(99%);
 	--kumo-icon-on-fill: brightness(0) invert(1);
 
 	/* Corners: boxes, and controls inside them */
@@ -82,39 +82,39 @@
 	--frss-scrollbar-track-hover: transparent;
 }
 
-/* Light: automatic dark mode on, and the device set to light */
+/* Dark: automatic dark mode on, and the device set to dark */
 
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark) {
 	:root.darkMode_auto {
-		color-scheme: light;
+		color-scheme: dark;
 
-		--kumo-page: #f4f6fb;
-		--kumo-frame: #fff;
-		--kumo-hover: #e5eaf6;
-		--kumo-raised: #d9e1f4;
+		--kumo-page: #05070d;
+		--kumo-frame: #0e121c;
+		--kumo-hover: #171c2a;
+		--kumo-raised: #1f2638;
 
-		--kumo-line-faint: #e6eaf4;
-		--kumo-line: #c9d2e6;
-		--kumo-line-strong: #7f8bac;
+		--kumo-line-faint: #0f131e;
+		--kumo-line: #2a3450;
+		--kumo-line-strong: #56607e;
 
-		--kumo-text: #0b1020;
-		--kumo-text-soft: #434d6b;
-		--kumo-text-muted: #636d8b;
+		--kumo-text: #f2f4fa;
+		--kumo-text-soft: #a7afc4;
+		--kumo-text-muted: #7f88a3;
 
-		--kumo-accent: #0d41aa;
-		--kumo-accent-hover: #0a3388;
-		--kumo-selection: rgb(13 65 170 / 0.18);
+		--kumo-accent: #8fa6f0;
+		--kumo-accent-hover: #a9bbf5;
+		--kumo-selection: rgb(143 166 240 / 0.3);
 
-		--kumo-good: #17683c;
-		--kumo-warn: #8a5300;
-		--kumo-bad: #b3243a;
+		--kumo-good: #7fd6a4;
+		--kumo-warn: #f0b95a;
+		--kumo-bad: #f0808c;
 
-		--kumo-shadow: rgb(11 16 32 / 0.18);
-		--kumo-overlay: rgb(11 16 32 / 0.45);
+		--kumo-shadow: rgb(0 0 0 / 0.55);
+		--kumo-overlay: rgb(0 0 0 / 0.6);
 
-		--kumo-icon: brightness(0.5);
-		--kumo-icon-strong: brightness(0.15);
-		--kumo-icon-accent: brightness(0) saturate(100%) invert(17%) sepia(93%) saturate(2560%) hue-rotate(215deg) brightness(84%) contrast(99%);
+		--kumo-icon: none;
+		--kumo-icon-strong: brightness(1.4);
+		--kumo-icon-accent: brightness(0) saturate(100%) invert(69%) sepia(15%) saturate(2899%) hue-rotate(193deg) brightness(101%) contrast(88%);
 	}
 }
 
