@@ -42,17 +42,24 @@ To update, download again and replace the folders. Your settings are kept, becau
 
 ## Themes for other apps
 
-The same near-black blue look for other self-hosted apps. Each folder has one stylesheet, `kumo.css`, and a README with screenshots and install steps.
+The same near-black blue look for other self-hosted apps. Each folder has the theme file and a README with screenshots and install steps.
 
 | App | Modes | How it is added |
 | --- | --- | --- |
 | [Authentik](authentik/README.md) | Dark | Paste into the brand's custom CSS |
+| [Chaptarr](chaptarr/README.md) | Dark | A small script at container start |
+| [Dockhand](dockhand/README.md) | Dark and light | A small script at container start |
+| [Home Assistant](home-assistant/README.md) | Dark and light | A theme file |
 | [Homepage](homepage/README.md) | Dark | `custom.css` in the config folder |
 | [Immich](immich/README.md) | Dark and light | Paste into the custom CSS setting |
 | [Jellyfin](jellyfin/README.md) | Dark | Paste into the custom CSS setting |
+| [Karakeep](karakeep/README.md) | Dark and light | A small script at container start |
+| [Music Assistant](music-assistant/README.md) | Dark and light | A small script at container start |
 | [Paperless-ngx](paperless/README.md) | Dark and light | A small script at container start |
-| [Sonarr, Radarr, Lidarr, Prowlarr](arr/README.md) | Dark | A theme option for your own theme.park |
+| [SearXNG](searxng/README.md) | Dark and light | A small script at container start |
+| [Sonarr, Radarr, Lidarr, Prowlarr, qBittorrent, SABnzbd, Plex](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [Uptime Kuma](uptime-kuma/README.md) status pages | Dark | Paste into the status page's custom CSS |
+| [Zigbee2MQTT](zigbee2mqtt/README.md) | Dark and light | A small script at container start |
 
 ## Issues and security
 

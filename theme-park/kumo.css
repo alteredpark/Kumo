@@ -1,4 +1,4 @@
-/* Kumo theme for Sonarr, Radarr, Lidarr and Prowlarr, by alteredpark: https://github.com/alteredpark/Kumo
+/* Kumo theme for the apps styled by theme.park, by alteredpark: https://github.com/alteredpark/Kumo
    Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D.
    A theme option for theme.park (https://theme-park.dev), which supplies the base stylesheets. Dark. */
 
@@ -61,4 +61,19 @@
   --transparency-dark-50: rgba(143, 166, 240, .16);
   --transparency-dark-55: rgba(143, 166, 240, .16);
   --transparency-dark-60: rgba(143, 166, 240, .16);
+}
+
+/* SABnzbd: its own grey top bar, and white text on the light accent */
+.navbar.navbar-inverse.main-navbar { background: #0E121C !important; border: 1px solid #2A3450 !important; }
+body .col2 > h3, body nav.navbar.navbar-default ul.nav.navbar-nav > li > a.active, body nav.navbar.navbar-default ul.nav.navbar-nav > li > a.active:hover { background-color: #0D41AA !important; color: #FFFFFF !important; }
+
+/* qBittorrent: selected rows, icons and lines use its own blue and grey */
+:root {
+  --color-accent-blue: #8FA6F0 !important;
+  --color-text-blue: #8FA6F0 !important;
+  --color-background-blue: #0D41AA !important;
+  --color-background-hover: #1F2638 !important;
+  --color-background-popup: #171C2A !important;
+  --color-border-blue: #0D41AA !important;
+  --color-border-default: #2A3450 !important;
 }
