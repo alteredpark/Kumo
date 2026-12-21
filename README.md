@@ -1,9 +1,5 @@
-<!-- markdownlint-disable MD033 MD041 -->
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/kumo-banner-dark.svg">
-  <img src="assets/kumo-banner-light.svg" alt="KUMO">
-</picture>
-<!-- markdownlint-enable MD033 MD041 -->
+<!-- markdownlint-disable-next-line MD041 -->
+![KUMO](assets/kumo-banner-dark.svg)
 
 # Kumo
 
