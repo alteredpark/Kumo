@@ -77,3 +77,11 @@ body .col2 > h3, body nav.navbar.navbar-default ul.nav.navbar-nav > li > a.activ
   --color-border-blue: #0D41AA !important;
   --color-border-default: #2A3450 !important;
 }
+
+/* SABnzbd: striped rows on the settings pages, the selected tab of the Night scheme, and the counters */
+:root { --clr-surface-alt: #171C2A !important; }
+body .nav-tabs > li.active > a, body .nav-tabs > li.active > a:hover, body .nav-tabs > li.active > a:focus { background: #0D41AA !important; color: #FFFFFF !important; border-color: #0D41AA !important; }
+body .badge { background-color: #2A3450 !important; color: #F2F4FA !important; }
+
+/* Plex: darken the film and series artwork, so those pages match the library (theme.park hides Plex's own dimming) */
+[class*="FullPageBackground-backgroundContainer-"]::after { content: ""; position: absolute; inset: 0; background: rgba(5, 7, 13, .9); pointer-events: none; }

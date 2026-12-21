@@ -55,8 +55,8 @@ To remove it, take out the three variables and recreate the app.
 ## Notes per app
 
 - **qBittorrent:** the theme.park mod downloads qBittorrent's web pages from GitHub each time the container starts, and switches on the alternative web interface in `qBittorrent.conf`. The container needs internet access at that moment. To go back, set `TP_DISABLE_THEME=true` and start it once before you remove the mod.
-- **SABnzbd:** tested with the web interface theme on **Auto** in a dark browser. The theme.park documentation recommends **Light**.
-- **Plex:** only the web app served by your own server changes. app.plex.tv, phones and TVs do not.
+- **SABnzbd:** tested with the web interface colour scheme on **Auto** and **Night**. The theme.park documentation recommends **Light**.
+- **Plex:** film and series pages show their artwork darkened, to match the library. Only the web app served by your own server changes. app.plex.tv, phones and TVs do not.
 
 ## Licence
 
