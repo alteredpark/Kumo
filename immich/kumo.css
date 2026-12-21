@@ -1,0 +1,43 @@
+/* Kumo theme for Immich, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Light and dark.
+   !important because Immich defines these again in @supports (color: lab()) blocks. */
+
+:root, .light {
+  --immich-primary: 13 65 170 !important;
+  --immich-ui-primary-50: #EEF2FB !important;  --immich-ui-primary-100: #D9E1F5 !important;
+  --immich-ui-primary-200: #B3C2EB !important; --immich-ui-primary-300: #7D97DE !important;
+  --immich-ui-primary-400: #3F66C4 !important; --immich-ui-primary-500: #0D41AA !important;
+  --immich-ui-primary-600: #0A3388 !important; --immich-ui-primary-700: #082766 !important;
+  --immich-ui-primary-800: #061C4A !important; --immich-ui-primary-900: #04122F !important;
+  --immich-ui-primary-950: #02091A !important;
+  --immich-fg: 11 16 32 !important;
+  /* neutrals: a blue-tinted scale */
+  --color-neutral-50: #F8F9FC !important;  --color-neutral-100: #F2F4FA !important;
+  --color-neutral-200: #E3E7F2 !important; --color-neutral-300: #C7CEE0 !important;
+  --color-neutral-400: #A7AFC4 !important; --color-neutral-500: #7F88A3 !important;
+  --color-neutral-600: #56607E !important; --color-neutral-700: #2A3450 !important;
+  --color-neutral-800: #1F2638 !important; --color-neutral-900: #171C2A !important;
+  --color-neutral-950: #05070D !important;
+  --immich-ui-gray: #F4F6FB !important;
+}
+.dark {
+  --immich-dark-bg: 5 7 13 !important;
+  --immich-dark-gray: 23 28 42 !important;
+  --immich-dark-fg: 242 244 250 !important;
+  --immich-dark-primary: 143 166 240 !important;
+  --immich-ui-primary-50: #0E152E !important;  --immich-ui-primary-100: #14204A !important;
+  --immich-ui-primary-200: #1E3270 !important; --immich-ui-primary-300: #2F4A9A !important;
+  --immich-ui-primary-400: #5A78D0 !important; --immich-ui-primary-500: #8FA6F0 !important;
+  --immich-ui-primary-600: #A9BBF5 !important; --immich-ui-primary-700: #C2CFF8 !important;
+  --immich-ui-primary-800: #D9E1FB !important; --immich-ui-primary-900: #EDF1FD !important;
+  --immich-ui-primary-950: #F7F9FE !important;
+  --immich-ui-light: #05070D !important;
+  --immich-ui-dark: #F2F4FA !important;
+  --immich-ui-gray: #0E121C !important;
+}
+::selection { background-color: rgb(143 166 240 / .3); }
+
+/* Cards and dialogs use 9px corners; circles (avatars, icon buttons) stay round */
+.rounded-xl, .rounded-2xl, .rounded-3xl { border-radius: 9px !important; }
+/* Text buttons (pill-shaped by default) get the same corner; round icon buttons have no px- padding and stay circles */
+:is(button, a).rounded-full[class*="px-"] { border-radius: 9px !important; }

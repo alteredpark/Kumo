@@ -1,0 +1,141 @@
+/* Kumo theme for Authentik, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark; for the sign-in pages. */
+
+/* Hide "Powered by authentik" footer (stacked + sidebar layouts, error/denied pages) */
+.pf-c-login__footer,
+footer[name="site-footer"],
+ak-brand-links,
+ak-flow-executor::part(footer) {
+    display: none !important;
+}
+
+/* Rounded login card */
+.pf-c-login__main {
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+/* Hide the language/locale selector */
+ak-flow-executor::part(locale-select),
+[part="locale-select"] {
+    display: none;
+}
+
+/* Remove the redundant placeholder, keep the label */
+.pf-c-form-control::placeholder {
+    color: transparent;
+}
+
+/* Removes the fade-in/draw-in transition on the flow background image */
+.pf-c-background-image {
+  transition: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+}
+
+.pf-c-background-image::before,
+.pf-c-background-image::after {
+  transition: none !important;
+  animation: none !important;
+}
+
+/* Palette: #0D41AA fills (white text 9.6:1), #8FA6F0 text on black (8.6:1) */
+:root, :host {
+  --pf-global--primary-color--100: #0D41AA;
+  --pf-global--primary-color--200: #0A3388;
+  --pf-global--primary-color--light-100: #8FA6F0;
+  --pf-global--primary-color--dark-100: #0A3388;
+  --pf-global--link--Color: #8FA6F0;
+  --pf-global--link--Color--hover: #A9BBF5;
+  --pf-global--link--Color--dark: #0D41AA;
+  --pf-global--link--Color--dark--hover: #0A3388;
+  --pf-global--active-color--100: #8FA6F0;
+  --pf-global--BorderColor--100: #56607E;
+  --pf-global--BackgroundColor--dark-100: #05070D;
+  --pf-global--BackgroundColor--dark-200: #0E121C;
+  --pf-global--BackgroundColor--dark-300: #171C2A;
+  --pf-global--BackgroundColor--dark-400: #171C2A;
+  --pf-global--Color--100: #F2F4FA;
+  --pf-global--Color--200: #A7AFC4;
+  --ak-accent: #0D41AA;
+  --ak-dark-background: #05070D;
+  --ak-dark-background-light: #0E121C;
+  --ak-dark-background-lighter: #171C2A;
+  --ak-dark-background-light-ish: #171C2A;
+  --ak-dark-foreground: #F2F4FA;
+  --ak-dark-foreground-darker: #A7AFC4;
+}
+.pf-c-form-control { background-color: #0E121C !important; border-color: #2A3450 !important; color: #F2F4FA !important; }
+.pf-c-button.pf-m-primary { background-color: #0D41AA !important; color: #FFFFFF !important; }
+.pf-c-button.pf-m-primary:hover, .pf-c-button.pf-m-primary:focus { background-color: #0A3388 !important; }
+:focus-visible { outline-color: #8FA6F0 !important; }
+
+/* Sign-in card in the true centre: equal space above and below (stacked layout gives the top row only ~3dvh) */
+.pf-c-login[data-layout=stacked] {
+  grid-template-rows: [header] 1fr [main] auto [footer] 1fr !important;
+}
+.pf-c-login[data-layout=stacked]::after {
+  height: 0 !important;   /* Authentik's 75dvh spacer in the card's row would push the card up */
+}
+
+/* Controls nested in the 9px card use 6px corners */
+.pf-c-button, .pf-c-form-control, .pf-c-select__toggle, .pf-c-alert, .pf-c-dropdown__menu { border-radius: 6px !important; }
+
+/* Plain #05070D page, no background image, 4px blue line at the bottom, #05070D card with a 2px blue frame and 80px even padding */
+:root { --ak-global--background-image: none !important; }
+html, body { background: #05070D !important; }
+body::before { background-image: none !important; }
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: #0D41AA; z-index: 1; pointer-events: none; }
+.pf-c-background-image { display: none !important; }
+.pf-c-login__main {
+  background-color: #05070D !important;
+  border: 2px solid #0D41AA !important;
+  box-shadow: none !important;
+  padding: 80px !important;
+}
+.pf-c-login__main-header, .pf-c-login__main-body, .pf-c-login__main-footer {
+  padding-left: 0 !important; padding-right: 0 !important;
+}
+.pf-c-login__main-header.pf-c-brand { padding-top: 0 !important; }      /* logo: no extra space above it */
+.pf-c-login__main-footer { margin-bottom: 0 !important; }
+.pf-c-login__main { --pf-c-login__main-footer--PaddingBottom: 0px !important; }   /* PatternFly pads the last stage block (48px) with this */
+.pf-c-login__main-footer-band-item:last-child { padding-bottom: 0 !important; }  /* "Forgot..." link: no extra space below */
+
+/* Authentik serves this CSS two ways: on some pages as one document sheet (elements then carry scope classes such as
+   .ak-stage-password), on others adopted inside every shadow root (use :host()). Each rule below is written both ways.
+   Sign-in steps (identification = username, password): a field label is hidden (kept for screen readers) when the
+   field has a placeholder that says the same. Gaps are set on the visible text, not the boxes (the title's line-height
+   adds invisible space): title, text, input and buttons 24px apart; only the logo gets more. */
+.pf-c-form__group:is(.ak-stage-identification, .ak-stage-password):has(input[placeholder]:not([placeholder=""])) .pf-c-form__label:is(.ak-stage-identification, .ak-stage-password),
+:host(:is(ak-stage-identification, ak-stage-password)) .pf-c-form__group:has(input[placeholder]:not([placeholder=""])) .pf-c-form__label { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0 0 0 0) !important; white-space: nowrap !important; margin: -1px !important; padding: 0 !important; }
+.pf-c-form__group:is(.ak-stage-identification, .ak-stage-password):has(input[placeholder]:not([placeholder=""])) .pf-c-form-control:is(.ak-stage-identification, .ak-stage-password)::placeholder,
+:host(:is(ak-stage-identification, ak-stage-password)) .pf-c-form__group:has(input[placeholder]:not([placeholder=""])) .pf-c-form-control::placeholder { color: #7F88A3 !important; }
+.pf-c-form[class*="ak-stage-"],
+:host([class]) .pf-c-form, :host .pf-c-form { --pf-c-form--GridGap: 24px; gap: 24px !important; }
+.pf-c-form__group.pf-m-action[class*="ak-stage-"],
+:host .pf-c-form__group.pf-m-action { margin-top: 0 !important; }
+.pf-c-title.ak-flow-card,
+:host(ak-flow-card) .pf-c-title { margin-bottom: -8px !important; }
+
+.pf-c-form[class*="ak-stage-"] > p,
+:host .pf-c-form > p { margin-bottom: -7px !important; }   /* intro text: its line-height leaves ~7px empty under the last line */
+.pf-c-form[class*="ak-stage-"]:has(ak-form-static),
+:host .pf-c-form:has(ak-form-static) { margin-top: -8px !important; }   /* password step: the "username / Not you?" row sits 8px low */
+
+/* Split row, only where the step has a "Forgot ... password?" link: the primary button (Log in /
+   Continue) in the left half, "Reset" in the right half. Reset is that link (recovery flow), styled as an
+   outline button and lifted into the button row; its text is kept for screen readers (font-size 0). */
+ak-flow-card:is(.ak-stage-identification, .ak-stage-password):has(.pf-c-login__main-footer-band a) .pf-c-form__group.pf-m-action .pf-c-button,
+:host(:is(ak-stage-identification, ak-stage-password)) ak-flow-card:has(.pf-c-login__main-footer-band a) .pf-c-form__group.pf-m-action .pf-c-button { width: calc(50% - 6px) !important; }
+ak-flow-card:is(.ak-stage-identification, .ak-stage-password):has(.pf-c-login__main-footer-band a),
+:host(:is(ak-stage-identification, ak-stage-password)) ak-flow-card:has(.pf-c-login__main-footer-band a) { display: block; margin-bottom: -20px !important;   /* the card footer's 20px top margin is left below the row */ }
+.ak-c-fieldset.pf-c-login__main-footer-band:is(.ak-stage-identification, .ak-stage-password):has(a),
+:host(:is(ak-stage-identification, ak-stage-password)) .ak-c-fieldset.pf-c-login__main-footer-band:has(a) { margin-top: -56px !important; margin-bottom: 0 !important;   /* -56 = button 36 + card footer 20 */ }
+.pf-c-login__main-footer-band-item:is(.ak-stage-identification, .ak-stage-password):has(a),
+:host(:is(ak-stage-identification, ak-stage-password)) .pf-c-login__main-footer-band-item:has(a) { padding: 0 !important; display: flex !important; justify-content: flex-end !important; }
+.pf-c-login__main-footer-band-item:is(.ak-stage-identification, .ak-stage-password) a,
+:host(:is(ak-stage-identification, ak-stage-password)) .pf-c-login__main-footer-band-item a { box-sizing: border-box; width: calc(50% - 6px); height: 36px; display: grid; place-items: center; border: 1px solid #2A3450; border-radius: 6px; background: transparent; color: #F2F4FA !important; font-size: 0 !important; line-height: 0 !important; text-decoration: none !important; transition: background .15s ease; }
+.pf-c-login__main-footer-band-item:is(.ak-stage-identification, .ak-stage-password) a::after,
+:host(:is(ak-stage-identification, ak-stage-password)) .pf-c-login__main-footer-band-item a::after { content: "Reset"; font-size: var(--pf-global--FontSize--md, 16px); line-height: var(--pf-global--LineHeight--md, 1.5); position: relative; top: -3px;   /* -3px: match the button baseline */ }
+.pf-c-login__main-footer-band-item:is(.ak-stage-identification, .ak-stage-password) a:hover,
+:host(:is(ak-stage-identification, ak-stage-password)) .pf-c-login__main-footer-band-item a:hover { background: #1F2638; }

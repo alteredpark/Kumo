@@ -1,0 +1,73 @@
+/* Kumo theme for Jellyfin, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark. */
+
+:root, :root[data-theme], html {
+  --jf-palette-background-default: #05070D !important;
+  --jf-palette-background-paper: #0E121C !important;
+  --jf-palette-background-paperChannel: 14 18 28 !important;
+  --jf-palette-AppBar-defaultBg: #0E121C !important;
+  --jf-palette-AppBar-transparentBg: rgba(5,7,13,.55) !important;
+  --jf-palette-primary-main: #0D41AA !important;
+  --jf-palette-primary-mainChannel: 13 65 170 !important;
+  --jf-palette-primary-dark: #0A3388 !important;
+  --jf-palette-primary-light: #8FA6F0 !important;
+  --jf-palette-primary-contrastText: #FFFFFF !important;
+  --jf-palette-secondary-main: #8FA6F0 !important;
+  --jf-palette-secondary-mainChannel: 143 166 240 !important;
+  --jf-palette-secondary-contrastText: #05070D !important;
+  --jf-palette-text-primary: #F2F4FA !important;
+  --jf-palette-text-secondary: #A7AFC4 !important;
+  --jf-palette-divider: #2A3450 !important;
+  --jf-palette-action-hover: rgba(143,166,240,.08) !important;
+  --jf-palette-action-focus: rgba(143,166,240,.13) !important;
+  --jf-palette-FilledInput-bg: #171C2A !important;
+  --jf-palette-FilledInput-borderColor: #2A3450 !important;
+  --jf-palette-Button-inheritContainedBg: #1F2638 !important;
+  --jf-palette-Button-inheritContainedHoverBg: #2A3450 !important;
+  --jf-palette-SnackbarContent-bg: #171C2A !important;
+  --jf-palette-SnackbarContent-color: #F2F4FA !important;
+  --jf-palette-Alert-infoFilledBg: #0D41AA !important;
+  --jf-card-borderRadius: 9px !important;
+}
+* { scrollbar-color: #2A3450 #0E121C; }
+::selection { background: rgba(143,166,240,.3); }
+
+/* Surfaces that the dark theme hard-codes as #202020 */
+.paperList, .visualCardBox, .collapseContent,
+.formDialogFooter:not(.formDialogFooter-clear), .formDialogHeader:not(.formDialogHeader-clear),
+.cardBox:not(.visualCardBox) .cardPadder, .emby-select-withcolor, .emby-select-withcolor > option { background-color: #171C2A !important; }
+.cardPadder .cardImageIcon { color: #2A3450 !important; }
+.emby-input, .emby-textarea, .emby-select-withcolor { background-color: #171C2A !important; border-color: #2A3450 !important; color: #F2F4FA; }
+.listItem:hover, .listItem:focus { background-color: rgba(143,166,240,.06); }
+
+/* Accent used as TEXT: the light tint, so it reads on near-black */
+.button-link, .button-flat:hover, .buttonActive, .upNextDialog-countdownText, .metadataSidebarIcon,
+a.button-link, .emby-tab-button-active, .emby-tab-button:hover,
+.paper-icon-button-light:hover:not(:disabled), .paper-icon-button-light:active:not(:disabled) { color: #8FA6F0 !important; }
+.paper-icon-button-light:hover:not(:disabled) { background-color: rgba(143,166,240,.12) !important; }
+.progressring-spiner { border-color: #8FA6F0 !important; }
+
+/* Fills: brand blue with white text */
+.button-submit, .countIndicator, .playedIndicator, .mediaSourceIndicator, .fullSyncIndicator, .navMenuOption-selected, .selectionCommandsPanel { color: #FFFFFF !important; }
+.button-submit:hover { background: #0A3388 !important; }
+.button-submit:focus { background: #0D41AA !important; color: #FFFFFF !important; box-shadow: 0 0 0 2px #8FA6F0; }
+
+/* Placeholder card colours */
+.defaultCardBackground1 { background-color: #0A3388 !important; }
+.defaultCardBackground2 { background-color: #1F2638 !important; }
+.defaultCardBackground3 { background-color: #0D41AA !important; }
+.defaultCardBackground4 { background-color: #171C2A !important; }
+.defaultCardBackground5 { background-color: #2A3450 !important; }
+
+/* Corners: top-level boxes 9px, anything nested 6px */
+.cardBox, .cardScalable, .cardImageContainer, .cardContent, .visualCardBox, .paperList, .dialog, .formDialog,
+.verticalSection-extrabottompadding .paperList { border-radius: 9px !important; }
+.emby-button, .raised, .button-submit, .emby-input, .emby-textarea, .emby-select-withcolor, .listItem,
+.navMenuOption, .itemProgressBar, .itemProgressBarForeground, .actionSheetMenuItem { border-radius: 6px !important; }
+.paper-icon-button-light, .fab, .countIndicator, .playedIndicator { border-radius: 50% !important; }
+.countIndicator, .playedIndicator { background: #0D41AA !important; }
+
+/* MUI text-coloured "primary" controls (top-bar active library, tabs, links): light tint, not the fill blue */
+.MuiButton-textPrimary, .MuiButton-outlinedPrimary, .MuiIconButton-colorPrimary, .MuiLink-root,
+.MuiTab-root.Mui-selected, .MuiListItemButton-root.Mui-selected .MuiListItemIcon-root { color: #8FA6F0 !important; }
+.MuiTabs-indicator { background-color: #8FA6F0 !important; }

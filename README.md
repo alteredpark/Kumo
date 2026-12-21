@@ -40,6 +40,20 @@ The theme goes in a different folder: see [Install KumoVision](freshrss/KumoVisi
 
 To update, download again and replace the folders. Your settings are kept, because FreshRSS stores them outside the extension folders.
 
+## Themes for other apps
+
+The same near-black blue look for other self-hosted apps. Each folder has one stylesheet, `kumo.css`, and a README with screenshots and install steps.
+
+| App | Modes | How it is added |
+| --- | --- | --- |
+| [Authentik](authentik/README.md) | Dark | Paste into the brand's custom CSS |
+| [Homepage](homepage/README.md) | Dark | `custom.css` in the config folder |
+| [Immich](immich/README.md) | Dark and light | Paste into the custom CSS setting |
+| [Jellyfin](jellyfin/README.md) | Dark | Paste into the custom CSS setting |
+| [Paperless-ngx](paperless/README.md) | Dark and light | A small script at container start |
+| [Sonarr, Radarr, Lidarr, Prowlarr](arr/README.md) | Dark | A theme option for your own theme.park |
+| [Uptime Kuma](uptime-kuma/README.md) status pages | Dark | Paste into the status page's custom CSS |
+
 ## Issues and security
 
 Report bugs and ideas in [Issues](https://github.com/alteredpark/Kumo/issues).

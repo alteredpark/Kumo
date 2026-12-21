@@ -1,0 +1,42 @@
+/* Kumo theme for Homepage, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark, with the slate colour. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+html, body, button, input, select, textarea {
+  font-family: "Inter", "Noto Sans", system-ui, sans-serif !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+:root { --kumo-accent: #0D41AA; --kumo-accent-text: #8FA6F0; }
+
+/* Homepage's theme colour scale (rgb triplets) replaced with blue-blacks */
+:root, html, .theme-slate {
+  --color-50: 248 249 252 !important;  --color-100: 242 244 250 !important; --color-200: 227 231 242 !important;
+  --color-300: 199 206 224 !important; --color-400: 167 175 196 !important; --color-500: 86 96 126 !important;
+  --color-600: 23 28 42 !important;    --color-700: 14 18 28 !important;    --color-800: 5 7 13 !important;
+  --color-900: 3 5 10 !important;      --color-logo-start: 143 166 240 !important; --color-logo-stop: 13 65 170 !important;
+}
+.service-card { background-color: #171C2A !important; }          /* cards */
+.service-block { background-color: #1F2638 !important; }         /* stat blocks inside cards */
+#myTab { background-color: #0E121C !important; }                 /* tab bar */
+.service-description { color: var(--kumo-accent-text) !important; font-weight: 400 !important; }
+.service-group-name { color: var(--kumo-accent-text) !important; font-weight: 600 !important; align-items: center; gap: 0.5rem; }
+.services-group > button > div:first-child img, .services-group > button svg:first-child { filter: none; }
+#myTab button[aria-selected="true"] { background: var(--kumo-accent) !important; color: #fff; font-weight: 600; }
+.service-card { border-radius: 9px !important; }
+.service-block { border-radius: 6px !important; }   /* nested inside a card */
+
+/* Cards in a row are the same height (link tiles without container stats are shorter) */
+.services-list > li.service { display: flex; }
+.services-list > li.service > .service-card { flex: 1; }
+
+/* Every stat block the same width: four equal columns in every tile, whatever the number of blocks */
+.service-card .service-block:not(:has(iframe)) { flex: 0 0 calc(25% - 0.25rem) !important; min-width: 0; margin: 0 0.125rem 0.25rem !important; }
+.service-card div:has(> .service-block) { justify-content: flex-start !important; flex-wrap: wrap; }
+/* Labels on one line so every tile in a row is the same height */
+.service-card .service-block:not(:has(iframe)) > div:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.62rem !important; }
+
+#myTab { border-radius: 9px !important; }
+#myTab button { border-radius: 6px !important; }
