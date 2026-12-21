@@ -1,0 +1,21 @@
+/* KumoReader: published-date column (last column, far right); the built-in date at the end of the title is hidden.
+   At 60% opacity, so it sits back from the titles in light and dark themes. */
+
+.flux_header > .item.kumo-pubdate {
+	padding: 0 0.25rem 0 0.5rem;
+	width: 5.5rem;
+	color: inherit;
+	font-size: 0.75rem;
+	order: 10;	/* first of the three: date, star, envelope */
+	flex: 0 0 auto;
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.6;
+	line-height: inherit;
+	vertical-align: middle;
+}
+
+.flux[data-kumo-date] > .flux_header .titleAuthorSummaryDate .item-element.date {
+	display: none;
+}

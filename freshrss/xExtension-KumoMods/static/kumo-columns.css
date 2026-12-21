@@ -1,0 +1,21 @@
+/* KumoReader: envelope (read/unread) and star (favourite) columns: equal 1.5rem cells with the icon centred,
+   so icon, icon and date are evenly spaced (0.5rem between each) */
+
+#stream .flux .flux_header > .item.manage {
+	width: 1.5rem;
+	text-align: center;
+}
+
+#stream .flux .flux_header > .item.manage .item-element {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Star before envelope (themes often put both at order 10) */
+#stream:not(.reader) .flux .flux_header > .item.manage:has(.bookmark) {
+	order: 11;
+}
+
+#stream:not(.reader) .flux .flux_header > .item.manage:has(.read) {
+	order: 12;
+}

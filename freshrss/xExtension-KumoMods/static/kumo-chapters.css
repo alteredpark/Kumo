@@ -1,0 +1,29 @@
+/* KumoReader: YouTube chapters under the player */
+
+.kumo-chapters {
+	margin: 0.75rem 0 1rem;
+}
+
+.kumo-chapters .kumo-chapters-title {
+	margin: 0 0 0.25rem;
+	font-weight: bold;
+}
+
+.kumo-chapters ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	columns: 2 22rem;
+	column-gap: 2rem;
+}
+
+.kumo-chapters li {
+	break-inside: avoid;
+	padding: 0.1rem 0;
+}
+
+.kumo-chapters a.kumo-seek {
+	display: inline-block;
+	min-width: 4.5em;
+	font-variant-numeric: tabular-nums;
+}
