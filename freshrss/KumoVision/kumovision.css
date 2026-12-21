@@ -881,14 +881,14 @@ html:lang(en) #sidebar .category.all .title::before {
 	color: var(--kumo-text);
 }
 
-.nav_menu .stick .dropdown-toggle .icon {
+.nav_menu .mark-read-menu .dropdown-toggle .icon {
 	width: 1rem;
 	height: 1rem;
 }
 
 /* Sort and refresh sit together as one group */
-.nav_menu #nav_menu_sort > .btn:last-child,
-.nav_menu #nav_menu_sort > .dropdown:last-child > .btn {
+.nav_menu #nav_menu_sort:has(+ #nav_menu_actualize) > .dropdown > .btn,
+.nav_menu #nav_menu_sort:has(+ #nav_menu_actualize) .stick > .btn {
 	border-top-right-radius: 0;
 	border-bottom-right-radius: 0;
 }
@@ -899,6 +899,15 @@ html:lang(en) #sidebar .category.all .title::before {
 
 .nav_menu #nav_menu_actualize .btn {
 	border-radius: 0 var(--kumo-radius) var(--kumo-radius) 0;
+}
+
+/* The Quick Collapse extension adds its button after the sort button: same line icons as the rest */
+#toggle-collapse .uncollapse {
+	content: url("icons/expand-all.svg");
+}
+
+#toggle-collapse .collapse {
+	content: url("icons/collapse-all.svg");
 }
 
 /* The sidebar button sits in the sidebar's top corner while the sidebar is open */
@@ -1281,6 +1290,12 @@ html:lang(en) #sidebar .category.all .title::before {
 
 	.nav_menu #nav_menu_actualize {
 		margin-left: calc(-0.4rem - 1px);
+	}
+
+	/* Narrower buttons, so the toolbar stays on two rows */
+	.nav_menu .btn {
+		padding-left: 0.45rem;
+		padding-right: 0.45rem;
 	}
 
 	/* Only the tick button is left of this group on phones */
