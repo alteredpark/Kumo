@@ -11,15 +11,18 @@ Add-ons for self-hosted apps by alteredpark, ready to use, with a folder per app
 
 ## FreshRSS
 
-Extensions for [FreshRSS](https://freshrss.org) 1.31.0 or later, in [`freshrss/`](freshrss). Each works on its own: install only the ones you want.
+A theme and extensions for [FreshRSS](https://freshrss.org) 1.31.0 or later, in [`freshrss/`](freshrss). Each works on its own: install only the ones you want.
 
-| Extension | Type | What it does |
+![FreshRSS with the KumoVision theme, dark](freshrss/KumoVision/screenshots/dark-list.png)
+
+| Add-on | Type | What it does |
 | --- | --- | --- |
+| [KumoVision](freshrss/KumoVision/README.md) | Theme | A calm near-black blue look in dark and light, with a compact sidebar and article list |
 | [KumoStash](freshrss/xExtension-KumoStash/README.md) | User | Sends starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, filters, a retry queue and back-fill |
 | [KumoReader](freshrss/xExtension-KumoReader/README.md) | User | Drops YouTube Shorts, lists video chapters, pauses videos you leave, adds a published-date column and aligns the star and read buttons; each has its own switch |
 | [KumoFavicons](freshrss/xExtension-KumoFavicons/README.md) | System | Refreshes ageing feed icons after scheduled refreshes, so pages never wait for an icon download |
 
-A **user** extension is enabled by each user for themselves. A **system** extension is enabled by an administrator for the whole instance.
+Each user chooses their own **theme**. A **user** extension is enabled by each user for themselves. A **system** extension is enabled by an administrator for the whole instance.
 
 ### Install
 
@@ -29,9 +32,11 @@ A **user** extension is enabled by each user for themselves. A **system** extens
    git clone https://github.com/alteredpark/Kumo.git
    ```
 
-2. Copy the folders you want from `freshrss/` into the `extensions/` folder of FreshRSS, for example `freshrss/xExtension-KumoStash`.
+2. Copy the extension folders you want from `freshrss/` into the `extensions/` folder of FreshRSS, for example `freshrss/xExtension-KumoStash`.
    With Docker, that is the folder mounted at `/var/www/FreshRSS/extensions/`.
 3. In FreshRSS, open **Settings → Extensions** and enable them. KumoStash and KumoReader then have settings to fill in (gear icon).
+
+The theme goes in a different folder: see [Install KumoVision](freshrss/KumoVision/README.md#install).
 
 To update, download again and replace the folders. Your settings are kept, because FreshRSS stores them outside the extension folders.
 

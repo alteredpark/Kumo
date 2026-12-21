@@ -1,0 +1,1310 @@
+@charset "UTF-8";
+
+/* KumoVision: a FreshRSS theme by alteredpark, in dark and light.
+   Loaded after FreshRSS's shared base (frss.css). Inspired by Gravity by Frank Yonnetti. */
+
+/*=== PALETTE */
+/*============*/
+
+/* Dark: the default */
+:root {
+	color-scheme: dark;
+
+	/* Surfaces: page, frame (sidebar, buttons), hover or selected, raised */
+	--kumo-page: #05070d;
+	--kumo-frame: #0e121c;
+	--kumo-hover: #171c2a;
+	--kumo-raised: #1f2638;
+
+	--kumo-line-faint: #0f131e;
+	--kumo-line: #2a3450;
+	--kumo-line-strong: #56607e;
+
+	--kumo-text: #f2f4fa;
+	--kumo-text-soft: #a7afc4;
+	--kumo-text-muted: #7f88a3;
+
+	/* Fill = blue behind white text; accent = blue used as text, on icons and bars */
+	--kumo-fill: #0d41aa;
+	--kumo-fill-hover: #0a3388;
+	--kumo-on-fill: #fff;
+	--kumo-accent: #8fa6f0;
+	--kumo-accent-hover: #a9bbf5;
+	--kumo-selection: rgb(143 166 240 / 0.3);
+
+	--kumo-good: #7fd6a4;
+	--kumo-warn: #f0b95a;
+	--kumo-bad: #f0808c;
+	--kumo-bad-fill: #a3273a;
+	--kumo-bad-fill-hover: #86202f;
+
+	--kumo-shadow: rgb(0 0 0 / 0.55);
+	--kumo-overlay: rgb(0 0 0 / 0.6);
+
+	/* The icon files are #a7afc4; these recolour them */
+	--kumo-icon: none;
+	--kumo-icon-strong: brightness(1.4);
+	--kumo-icon-accent: brightness(0) saturate(100%) invert(69%) sepia(15%) saturate(2899%) hue-rotate(193deg) brightness(101%) contrast(88%);
+	--kumo-icon-on-fill: brightness(0) invert(1);
+
+	/* Corners: boxes, and controls inside them */
+	--kumo-radius: 9px;
+	--kumo-radius-small: 6px;
+
+	/* FreshRSS's own variables, for everything its shared base styles */
+	--frss-font-color-dark: var(--kumo-text);
+	--frss-font-color-grey-dark: var(--kumo-text-soft);
+	--frss-font-color-grey-light: var(--kumo-text-muted);
+	--frss-font-color-light: var(--kumo-text);
+	--frss-font-color-disabled: var(--kumo-text-muted);
+	--frss-font-color-error: var(--kumo-bad);
+	--frss-background-color-error-transparent: rgb(240 128 140 / 0.15);
+
+	--frss-background-color: var(--kumo-page);
+	--frss-background-color-transparent: color-mix(in srgb, var(--kumo-frame) 85%, transparent);
+	--frss-background-color-middle: var(--kumo-hover);
+	--frss-background-color-dark: var(--kumo-raised);
+	--frss-noThumbnailImage-background-color: var(--kumo-hover);
+
+	--frss-border-color: var(--kumo-line);
+	--frss-border-color-error: var(--kumo-bad);
+	--frss-switch-accent-color: var(--kumo-fill);
+
+	--frss-dragdrop-color: var(--kumo-raised);
+	--frss-dragdrop-color-transparent: var(--kumo-selection);
+	--frss-darken-background-hover-transparent: var(--kumo-selection);
+	--frss-modal-background-color-transparent: var(--kumo-overlay);
+	--frss-box-shadow-color-transparent: var(--kumo-shadow);
+
+	--frss-scrollbar-handle: var(--kumo-line);
+	--frss-scrollbar-handle-hover: var(--kumo-line-strong);
+	--frss-scrollbar-track: transparent;
+	--frss-scrollbar-track-hover: transparent;
+}
+
+/* Light: automatic dark mode on, and the device set to light */
+
+@media (prefers-color-scheme: light) {
+	:root.darkMode_auto {
+		color-scheme: light;
+
+		--kumo-page: #f4f6fb;
+		--kumo-frame: #fff;
+		--kumo-hover: #e5eaf6;
+		--kumo-raised: #d9e1f4;
+
+		--kumo-line-faint: #e6eaf4;
+		--kumo-line: #c9d2e6;
+		--kumo-line-strong: #7f8bac;
+
+		--kumo-text: #0b1020;
+		--kumo-text-soft: #434d6b;
+		--kumo-text-muted: #636d8b;
+
+		--kumo-accent: #0d41aa;
+		--kumo-accent-hover: #0a3388;
+		--kumo-selection: rgb(13 65 170 / 0.18);
+
+		--kumo-good: #17683c;
+		--kumo-warn: #8a5300;
+		--kumo-bad: #b3243a;
+
+		--kumo-shadow: rgb(11 16 32 / 0.18);
+		--kumo-overlay: rgb(11 16 32 / 0.45);
+
+		--kumo-icon: brightness(0.5);
+		--kumo-icon-strong: brightness(0.15);
+		--kumo-icon-accent: brightness(0) saturate(100%) invert(17%) sepia(93%) saturate(2560%) hue-rotate(215deg) brightness(84%) contrast(99%);
+	}
+}
+
+/*=== GENERAL */
+/*============*/
+html, body {
+	background-color: var(--kumo-page);
+	color: var(--kumo-text);
+	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+}
+
+::selection {
+	background-color: var(--kumo-selection);
+}
+
+h1, h2, h3 {
+	font-weight: 400;
+}
+
+a, button.as-link {
+	color: var(--kumo-accent);
+	outline: none;
+}
+
+a:hover {
+	color: var(--kumo-accent-hover);
+}
+
+a:focus-visible,
+button:focus-visible,
+.btn:focus-visible,
+input[type="checkbox"]:focus-visible {
+	outline: 2px solid var(--kumo-accent);
+	outline-offset: -2px;
+}
+
+.icon {
+	filter: var(--kumo-icon);
+}
+
+.help {
+	color: var(--kumo-text-soft);
+}
+
+.help .icon {
+	filter: var(--kumo-icon);
+}
+
+kbd {
+	color: var(--kumo-text);
+	border-radius: var(--kumo-radius-small);
+}
+
+hr {
+	border: 0;
+	border-top: 1px solid var(--kumo-line);
+}
+
+/*=== Forms */
+legend {
+	margin: 1.5rem 0 0.5rem;
+	padding: 0.25rem 0;
+	font-size: 1.4rem;
+}
+
+label {
+	min-height: 1.5rem;
+	padding: 0.25rem 0;
+	cursor: pointer;
+}
+
+input, select, textarea {
+	min-height: 2.125rem;
+	background-color: var(--kumo-hover);
+	color: var(--kumo-text);
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius-small);
+	accent-color: var(--kumo-fill);
+}
+
+select {
+	background-color: var(--kumo-page);
+}
+
+option, optgroup {
+	background-color: var(--kumo-frame);
+	color: var(--kumo-text);
+}
+
+input:hover, select:hover, textarea:hover {
+	border-color: var(--kumo-line-strong);
+}
+
+input:focus, select:focus, textarea:focus {
+	border-color: var(--kumo-accent);
+	outline: none;
+}
+
+input:user-invalid, select:user-invalid {
+	border-color: var(--kumo-bad);
+}
+
+input::placeholder, textarea::placeholder {
+	color: var(--kumo-text-muted);
+	opacity: 1;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+	appearance: none;
+	position: relative;
+	margin: 0 0.375rem 0 0.25rem;
+	padding: 0;
+	width: 1.125rem !important;
+	height: 1.125rem;
+	min-height: 1.125rem !important;
+	background-color: var(--kumo-raised);
+	border: 1px solid var(--kumo-line-strong);
+	border-radius: 5px;
+	cursor: pointer;
+}
+
+input[type="radio"] {
+	border-radius: 50%;
+}
+
+input[type="checkbox"]:checked,
+input[type="radio"]:checked {
+	background-color: var(--kumo-fill);
+	border-color: var(--kumo-accent);
+}
+
+input[type="checkbox"]:checked::after {
+	content: "";
+	position: absolute;
+	top: 0.125rem;
+	left: 0.35rem;
+	width: 0.25rem;
+	height: 0.55rem;
+	border: solid var(--kumo-on-fill);
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+input[type="radio"]:checked::after {
+	content: "";
+	position: absolute;
+	inset: 0.25rem;
+	background-color: var(--kumo-on-fill);
+	border-radius: 50%;
+}
+
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+	min-width: 0;
+	opacity: 0.4;
+	cursor: not-allowed;
+}
+
+.form-group {
+	padding: 0.25rem 0;
+}
+
+.form-group .group-name {
+	padding: 0.625rem 0;
+}
+
+.form-group .group-controls {
+	padding: 0.4rem 0;
+	min-height: 1.75rem;
+}
+
+.form-group.form-actions {
+	padding: 0.4rem 0;
+	background-color: var(--kumo-page);
+	backdrop-filter: none;
+}
+
+.form-group.form-actions .btn {
+	margin-right: 0.5rem;
+}
+
+/*=== Tables */
+table {
+	border-collapse: collapse;
+}
+
+tr {
+	border-bottom: 1px solid var(--kumo-line);
+}
+
+th {
+	background-color: var(--kumo-frame);
+	font-weight: 400;
+}
+
+.config-articleicons td,
+.config-articleicons th {
+	text-align: center;
+}
+
+/*=== COMPONENTS */
+/*===============*/
+
+/*=== Buttons */
+.btn {
+	margin: 0;
+	padding: 0.3rem 0.7rem;
+	min-height: 1.5rem;
+	background-color: var(--kumo-frame);
+	color: var(--kumo-text);
+	font-size: 0.875rem;
+	line-height: 1.7;
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius);
+	vertical-align: middle;
+	transition: background-color 0.15s ease;
+}
+
+.btn:hover {
+	background-color: var(--kumo-hover);
+	color: var(--kumo-text);
+	text-decoration: none;
+}
+
+.btn:hover .icon {
+	filter: var(--kumo-icon-strong);
+}
+
+.btn.active,
+.btn:active,
+.dropdown-target:target ~ .btn.dropdown-toggle {
+	background-color: var(--kumo-raised);
+}
+
+.btn.active .icon {
+	filter: var(--kumo-icon-strong);
+}
+
+.btn-important {
+	background-color: var(--kumo-fill);
+	color: var(--kumo-on-fill);
+	font-weight: 400;
+	border-color: var(--kumo-fill);
+}
+
+.btn-important:hover,
+.btn-important:active {
+	background-color: var(--kumo-fill-hover);
+	color: var(--kumo-on-fill);
+}
+
+.btn-important .icon,
+.btn-important:hover .icon,
+.btn-attention .icon,
+.btn-attention:hover .icon {
+	filter: var(--kumo-icon-on-fill);
+}
+
+.btn-attention {
+	background-color: var(--kumo-bad-fill);
+	color: var(--kumo-on-fill);
+	border-color: var(--kumo-bad-fill);
+}
+
+.btn-attention:hover,
+.btn-attention:active {
+	background-color: var(--kumo-bad-fill-hover);
+	color: var(--kumo-on-fill);
+}
+
+/* Joined controls: only the outer corners are round, and neighbours share a border */
+.stick > *:not(:first-child),
+.stick > .dropdown > .btn,
+.group > *:not(:first-child),
+.group > .dropdown > .btn {
+	margin-left: -1px;
+}
+
+.stick > .btn:not(:first-child, :last-child),
+.stick > input:not(:first-child, :last-child),
+.group > .btn:not(:first-child, :last-child),
+.group > .dropdown:not(:first-child, :last-child) > .btn {
+	border-radius: 0;
+}
+
+.stick .mark-read-menu > .btn:first-child,
+.stick > .btn:first-child:not(:last-child),
+.stick > input:first-child:not(:last-child),
+.group > .btn:first-child:not(:last-child),
+.group > .dropdown:first-child:not(:last-child) > .btn {
+	border-radius: var(--kumo-radius) 0 0 var(--kumo-radius);
+}
+
+.stick > .btn:last-child:not(:first-child),
+.stick > input:last-child:not(:first-child),
+.stick .mark-read-menu > .dropdown > .btn,
+.stick > .dropdown:last-child > .btn,
+.group > .btn:last-child:not(:first-child),
+.group > .dropdown:last-child:not(:first-child) > .btn {
+	border-radius: 0 var(--kumo-radius) var(--kumo-radius) 0;
+}
+
+.switch.active {
+	background-color: var(--kumo-fill);
+}
+
+.switch::before {
+	background-color: var(--kumo-page);
+}
+
+/*=== Settings navigation */
+.nav-list .nav-header,
+.nav-list .item {
+	margin-bottom: 1px;
+	font-size: 0.875rem;
+	line-height: 2.5;
+}
+
+.nav-list .nav-header {
+	color: var(--kumo-text-soft);
+}
+
+.nav-list .item > a,
+.nav-list .item .as-link,
+.nav-list .item > span {
+	padding: 0 0.5rem;
+	color: var(--kumo-text);
+	box-sizing: border-box;
+	border-radius: var(--kumo-radius-small);
+}
+
+.nav-list .item > a:hover,
+.nav-list .item .as-link:hover {
+	background-color: var(--kumo-hover);
+	text-decoration: none;
+}
+
+.nav-list .item.active > a,
+.nav-list .item.active > .as-link {
+	background-color: var(--kumo-fill);
+	color: var(--kumo-on-fill);
+}
+
+.nav-list .item.active > a .icon {
+	filter: var(--kumo-icon-on-fill);
+}
+
+.nav-list .nav-form {
+	padding: 0.25rem;
+	text-align: center;
+}
+
+/*=== Dropdown menus */
+.dropdown-menu {
+	margin: 0.4rem 0 0;
+	padding: 0.4rem;
+	background-color: var(--kumo-frame);
+	font-size: 0.85rem;
+	text-align: left;
+	border-radius: var(--kumo-radius);
+	box-shadow: 0 8px 24px var(--kumo-shadow);
+}
+
+.dropdown-menu::after {
+	display: none;
+}
+
+.dropdown-header,
+.dropdown-section-title {
+	padding: 0.3rem 0.6rem;
+	color: var(--kumo-text-muted);
+	font-size: 0.8rem;
+	text-align: left;
+}
+
+.dropdown-section > ul {
+	list-style: none;
+}
+
+.dropdown-menu .item > a,
+.dropdown-menu .item > span,
+.dropdown-menu .item .as-link {
+	padding: 0 0.6rem;
+	color: var(--kumo-text);
+	line-height: 2.2;
+	border-radius: var(--kumo-radius-small);
+}
+
+.dropdown-menu .item > a:hover,
+.dropdown-menu .item .as-link:hover {
+	background-color: var(--kumo-hover);
+	color: var(--kumo-text);
+}
+
+.dropdown-menu > .item[aria-checked="true"] > a::before {
+	margin-right: 0.4rem;
+	color: var(--kumo-accent);
+}
+
+.item ~ .dropdown-header,
+.dropdown-section ~ .dropdown-section,
+.item.separator {
+	border-top-color: var(--kumo-line);
+}
+
+.dropdown-menu .input select,
+.dropdown-menu .input input {
+	margin: 0 auto 0.3rem;
+}
+
+/*=== Alerts and notifications */
+.alert {
+	background-color: var(--kumo-frame);
+	color: var(--kumo-text);
+	font-size: 0.9rem;
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius);
+	box-sizing: border-box;
+}
+
+.alert > a {
+	text-decoration: underline;
+}
+
+.alert-warn {
+	border-left: 4px solid var(--kumo-warn);
+}
+
+.alert-info {
+	border-left: 4px solid var(--kumo-accent);
+}
+
+.alert-success {
+	border-left: 4px solid var(--kumo-good);
+}
+
+.alert-error {
+	border-left: 4px solid var(--kumo-bad);
+}
+
+.notification {
+	background-color: var(--kumo-raised);
+	color: var(--kumo-text);
+	font-weight: 400;
+	border-radius: var(--kumo-radius);
+	box-shadow: 0 8px 24px var(--kumo-shadow);
+}
+
+.notification.good {
+	border-color: var(--kumo-good);
+}
+
+.notification.bad {
+	border-color: var(--kumo-bad);
+}
+
+.notification .close:hover .icon {
+	filter: var(--kumo-icon-strong);
+}
+
+/*=== Pagination */
+.pagination .item.active {
+	color: var(--kumo-accent);
+}
+
+.pagination .item a {
+	line-height: 2.5;
+	border-radius: var(--kumo-radius-small);
+}
+
+.pagination .item a:hover {
+	background-color: var(--kumo-hover);
+}
+
+/*=== Boxes */
+.box {
+	background-color: var(--kumo-frame);
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius);
+}
+
+.box .box-title {
+	padding: 0.5rem 1rem;
+	border-bottom: 1px solid var(--kumo-line);
+}
+
+.box .box-title h2,
+.box .box-title .title {
+	color: var(--kumo-text);
+	font-size: 1.1rem;
+	font-weight: 400;
+}
+
+.box .box-content .item a {
+	color: var(--kumo-text-soft);
+}
+
+.box .box-content .item a:hover {
+	color: var(--kumo-text);
+}
+
+.box .box-title .configure:not([data-cat-position=""])::after,
+#stream.global .box.category .title:not([data-unread="0"])::after,
+#stream.global .feed .item-title:not([data-unread="0"])::after {
+	background: none;
+	color: var(--kumo-text-soft);
+	border: 0;
+}
+
+/*=== STRUCTURE */
+/*===============*/
+
+/*=== Header: only the settings menu, over the top right corner. Search is in the toolbar. */
+.header {
+	position: absolute;
+	top: 0;
+	right: 0;
+	z-index: 90;
+	display: block;
+	width: auto;
+	height: auto;
+}
+
+.header > .item {
+	padding: 1rem 1.25rem 0 0;
+	display: block;
+	width: auto !important;
+}
+
+.header > .item.title,
+.header > .item.search {
+	display: none;
+}
+
+.header > .item.configure .btn {
+	background-color: transparent;
+	border-color: transparent;
+}
+
+.header > .item.configure > .dropdown > .btn .icon {
+	width: 1.25rem;
+	height: 1.25rem;
+}
+
+/* Sign-in and other pages without a sidebar keep the logo */
+body:not(:has(.aside, .nav_menu)) .header {
+	position: static;
+}
+
+body:not(:has(.aside, .nav_menu)) .header > .item.title {
+	padding: 1rem;
+	display: block;
+	text-align: center;
+}
+
+body:not(:has(.aside, .nav_menu)) .header > .item.configure {
+	position: absolute;
+	top: 0;
+	right: 0;
+}
+
+#global {
+	height: 100vh;
+}
+
+/*=== Sidebar */
+.aside {
+	background-color: var(--kumo-frame);
+	border-right: 1px solid var(--kumo-line);
+}
+
+.aside:not(.aside_feed) {
+	padding: 4rem 2rem 1rem 1rem;
+}
+
+.aside.aside_feed {
+	padding: 1rem 0;
+	text-align: left;
+}
+
+.aside .configure-feeds {
+	margin: 0 0 0.25rem 0.55rem;
+}
+
+.aside .configure-feeds .btn {
+	background-color: var(--kumo-frame);
+	color: var(--kumo-text);
+	border-color: var(--kumo-line);
+}
+
+.aside .configure-feeds .btn:hover {
+	background-color: var(--kumo-hover);
+}
+
+.aside .configure-feeds .btn .icon {
+	filter: var(--kumo-icon-strong);
+}
+
+/* Shorter English labels that fit beside the sidebar button */
+html:lang(en) .aside #btn-subscription {
+	font-size: 0;
+}
+
+html:lang(en) .aside #btn-subscription::before {
+	content: "Feed Manager";
+	font-size: 0.875rem;
+}
+
+html:lang(en) #sidebar .category.all .title {
+	font-size: 0;
+}
+
+html:lang(en) #sidebar .category.all .title::before {
+	content: "All";
+	font-size: 0.875rem;
+}
+
+#sidebar {
+	--frss-padding-top-bottom: 0.15rem;
+
+	margin: 0;
+}
+
+#sidebar .tree-folder-title {
+	position: relative;
+	padding: 0.1rem 0.625rem;
+	color: var(--kumo-text-soft);
+	font-size: 0.875rem;
+	line-height: 1.9;
+	text-decoration: none;
+}
+
+#sidebar .tree-folder-title .title {
+	color: inherit;
+	font-weight: 400;
+}
+
+#sidebar .tree-folder-title .icon {
+	margin-right: 0.35rem;
+}
+
+#sidebar .tree-folder-title:hover,
+#sidebar .feed:hover {
+	background-color: var(--kumo-hover);
+	color: var(--kumo-text);
+}
+
+#sidebar .category.favorites {
+	padding-bottom: 0.25rem;
+}
+
+/* "Important feeds" only takes up a line when it has something to read */
+#sidebar .category.important:not(.active):has(.title[data-unread="0"]) {
+	display: none;
+}
+
+#sidebar .tree-folder-items.active {
+	padding-bottom: 0.25rem;
+}
+
+#sidebar .feed {
+	font-size: 0.8125rem;
+	line-height: 1.6;
+}
+
+#sidebar .feed .item-title {
+	color: var(--kumo-text-soft);
+	font-weight: 400;
+	text-decoration: none;
+}
+
+#sidebar .feed:hover .item-title {
+	color: var(--kumo-text);
+}
+
+#sidebar .feed .favicon {
+	margin: 1px 0.5rem 2px 0;
+	width: 1.125rem;
+	height: 1.125rem;
+	border-radius: 3px;
+	object-fit: cover;
+}
+
+#sidebar .feed.empty .item-title {
+	color: var(--kumo-warn);
+}
+
+#sidebar .feed.error .item-title {
+	color: var(--kumo-bad);
+}
+
+/* Unread counts: plain numbers on the right */
+.aside .category .tree-folder-title .title:not([data-unread="0"])::after,
+.aside .feed .item-title:not([data-unread="0"])::after {
+	background: none;
+	color: inherit;
+	font-size: 0.875rem;
+	font-weight: 400;
+	border: 0;
+}
+
+/* Where you are: accent text and a bar */
+#sidebar .category.active > .tree-folder-title,
+#sidebar .feed.active .item-title {
+	color: var(--kumo-accent);
+}
+
+#sidebar .category.active > .tree-folder-title > .icon {
+	filter: var(--kumo-icon-accent);
+}
+
+#sidebar .feed.active {
+	background-color: var(--kumo-hover);
+	box-shadow: inset 3px 0 0 0 var(--kumo-accent);
+}
+
+/*=== Toolbar */
+.nav_menu {
+	padding: 1rem 4rem 1rem 3.5rem;
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.6rem;
+}
+
+.nav_menu .group,
+.nav_menu .stick {
+	margin: 0;
+}
+
+.nav_menu .mark-read-menu {
+	align-items: stretch;
+}
+
+.nav_menu .mark-read-menu > .dropdown {
+	margin-left: -1px;
+}
+
+/* The search box opens from the toolbar on every screen size, not only on phones */
+.nav_menu #dropdown-search-wrapper {
+	display: inline-block !important;
+}
+
+.nav_menu .btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 1.5rem;
+	height: 1.5rem;
+	box-sizing: content-box;
+}
+
+.nav_menu .btn .icon {
+	width: 1.375rem;
+	height: 1.375rem;
+}
+
+.nav_menu .btn.read_all {
+	color: var(--kumo-text-soft);
+}
+
+.nav_menu .btn.read_all:hover {
+	color: var(--kumo-text);
+}
+
+.nav_menu .stick .dropdown-toggle .icon {
+	width: 1rem;
+	height: 1rem;
+}
+
+/* Sort and refresh sit together as one group */
+.nav_menu #nav_menu_sort > .btn:last-child,
+.nav_menu #nav_menu_sort > .dropdown:last-child > .btn {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+
+.nav_menu #nav_menu_actualize {
+	margin-left: calc(-0.6rem - 1px);
+}
+
+.nav_menu #nav_menu_actualize .btn {
+	border-radius: 0 var(--kumo-radius) var(--kumo-radius) 0;
+}
+
+/* The sidebar button sits in the sidebar's top corner while the sidebar is open */
+.nav_menu #nav_menu_toggle_aside {
+	left: 0.75rem;
+}
+
+.aside:not(.is-hidden) ~ main .nav_menu #nav_menu_toggle_aside,
+.aside:not(.is-hidden) ~ .nav_menu #nav_menu_toggle_aside {
+	left: -3.25rem;
+}
+
+#nav_menu_toggle_aside .btn {
+	padding: 0.3rem 0.5rem;
+	background-color: transparent;
+	border-color: transparent;
+}
+
+#nav_menu_toggle_aside .icon {
+	width: 1.375rem;
+	height: 1.375rem;
+	filter: var(--kumo-icon-strong);
+}
+
+/*=== Article list */
+#stream {
+	padding: 0 2rem;
+}
+
+#stream:not(.reader) {
+	--frss-padding-top-bottom: 0.25rem;
+}
+
+#new-article {
+	margin: 0 0 0.5rem;
+	background-color: var(--kumo-fill);
+	font-size: 0.9rem;
+	text-align: center;
+	border-radius: var(--kumo-radius);
+}
+
+#new-article > a {
+	color: var(--kumo-on-fill);
+}
+
+/* One continuous list, without a heading for each day */
+#stream:not(.reader) .transition {
+	display: none;
+}
+
+.transition {
+	padding: 0.5rem 0.75rem;
+	color: var(--kumo-text-soft);
+}
+
+#stream:not(.reader) .flux {
+	border-bottom: 1px solid var(--kumo-line-faint);
+}
+
+.flux_header {
+	font-size: 0.8125rem;
+	cursor: pointer;
+}
+
+#stream:not(.reader) .flux_header:hover {
+	background-color: var(--kumo-frame);
+}
+
+#stream:not(.reader) .flux.current > .flux_header {
+	background-color: var(--kumo-hover);
+}
+
+.flux .flux_header .item .item-element {
+	line-height: 1.425rem;
+}
+
+.flux_header .item a {
+	color: var(--kumo-text);
+	text-decoration: none;
+}
+
+.flux .flux_header .item .title {
+	color: var(--kumo-text-muted);
+	font-size: 0.875rem;
+	font-weight: 400;
+}
+
+.flux.not_read .flux_header .item .title,
+.flux.current .flux_header .item .title {
+	color: var(--kumo-text);
+	font-weight: 400;
+}
+
+.flux .flux_header .item .summary,
+.flux .flux_header .item .title .author,
+.flux .flux_header .item .date {
+	color: var(--kumo-text-muted);
+}
+
+.flux_header > .item.website {
+	padding-left: 0.5rem;
+}
+
+.flux .website .favicon {
+	margin-right: 0.5rem;
+	width: 1.25rem;
+	height: 1.25rem;
+	border-radius: 4px;
+	object-fit: cover;
+}
+
+/* Star and read buttons at the end of the row */
+#stream:not(.reader) .flux_header > .item.manage {
+	order: 10;
+}
+
+.flux .bookmark:hover .icon,
+.flux .read:hover .icon,
+.flux .item.link a:hover .icon,
+.flux .item.share a:hover .icon,
+.flux .item.labels a:hover .icon {
+	filter: var(--kumo-icon-accent);
+}
+
+/*=== Article */
+.content {
+	min-height: 0;
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+.content > header {
+	padding-top: 1rem;
+	color: var(--kumo-text-soft);
+}
+
+.content > header h1 {
+	font-size: 1.6rem;
+	line-height: 1.35;
+}
+
+.content > header h1 a,
+.content > header .website a,
+.content > header a.author,
+.content > header .author a {
+	color: var(--kumo-text);
+	text-decoration: none;
+}
+
+.content > header h1 a:hover {
+	color: var(--kumo-accent);
+}
+
+.content .text a {
+	color: var(--kumo-accent);
+	text-decoration: none;
+}
+
+.content .text a:hover {
+	color: var(--kumo-accent-hover);
+	text-decoration: underline;
+}
+
+.content .text a.btn-important {
+	color: var(--kumo-on-fill);
+}
+
+.content .text img,
+.content .text video,
+.content .text iframe {
+	border-radius: var(--kumo-radius-small);
+}
+
+.content pre {
+	margin: 1rem 0;
+	padding: 0.75rem 1rem;
+	background-color: var(--kumo-frame);
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius-small);
+}
+
+.content code {
+	background-color: var(--kumo-frame);
+	border-radius: 4px;
+}
+
+.content blockquote {
+	margin: 1rem 0;
+	padding: 0.25rem 1rem;
+	color: var(--kumo-text-soft);
+	font-style: italic;
+	border-left: 4px solid var(--kumo-line);
+}
+
+.content > footer .subtitle {
+	border-top-color: var(--kumo-line);
+}
+
+.flux .flux_content .bottom {
+	color: var(--kumo-text-soft);
+	font-size: 0.85rem;
+}
+
+.flux .flux_content .bottom a,
+.flux .flux_content .bottom .as-link {
+	color: var(--kumo-text-soft);
+	text-decoration: none;
+}
+
+.flux .flux_content .bottom a:hover,
+.flux .flux_content .bottom .as-link:hover {
+	color: var(--kumo-text);
+}
+
+/* Attachments: no second preview image, and no extra download link beside the player */
+.content .enclosure-thumbnail,
+.content .enclosure-content > a[download] {
+	display: none;
+}
+
+/*=== End of the list: one button */
+.stream-footer {
+	border-top: 0;
+}
+
+/* Hides the sentence "There are no more articles"; the button sets its own size */
+.stream-footer .stream-footer-inner {
+	font-size: 0;
+}
+
+#bigMarkAsRead,
+#bigMarkAsRead.big {
+	margin: 1.25rem auto 0;
+	padding: 0.55rem 1.4rem;
+	display: flex;
+	width: fit-content;
+	color: var(--kumo-text);
+	font-size: 0.95rem;
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius);
+	align-items: center;
+	justify-content: center;
+	gap: 0.5rem;
+	background-color: var(--kumo-page);
+	line-height: 1.2;
+	cursor: pointer;
+}
+
+#bigMarkAsRead:hover {
+	background-color: var(--kumo-hover);
+	border-color: var(--kumo-accent);
+	text-decoration: none;
+}
+
+#bigMarkAsRead.big .bigTick,
+#bigMarkAsRead.small .bigTick,
+#bigMarkAsRead .markAllRead {
+	padding: 0;
+	background: none;
+	color: inherit;
+	font-size: inherit;
+	line-height: inherit;
+	border: 0;
+}
+
+/* FreshRSS hides the label once nothing is unread: hide the whole button with it */
+#bigMarkAsRead:has(.markAllRead[style*="hidden"]),
+#bigMarkAsRead br,
+#bigMarkAsRead .jumpNext {
+	display: none;
+}
+
+#load_more {
+	font-size: 0.95rem;
+}
+
+#nav_entries {
+	background-color: var(--kumo-frame);
+	border-top: 1px solid var(--kumo-line);
+}
+
+/*=== READER VIEW */
+/*================*/
+#stream.reader .flux .flux_content {
+	background-color: transparent;
+	border: 0;
+}
+
+#stream.reader .flux + .flux {
+	border-top: 1px solid var(--kumo-line);
+}
+
+/*=== GLOBAL VIEW */
+/*================*/
+#stream.global .box .box-title .title {
+	text-decoration: none;
+}
+
+#panel {
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius);
+}
+
+/*=== SETTINGS AND STATISTICS */
+/*============================*/
+.post {
+	padding: 1rem 2rem;
+}
+
+#slider {
+	border-left: 1px solid var(--kumo-line);
+}
+
+#popup-content {
+	border: 1px solid var(--kumo-line);
+	border-radius: var(--kumo-radius);
+}
+
+.theme-preview-list {
+	overflow: hidden;
+	border-radius: var(--kumo-radius-small);
+}
+
+.stat {
+	margin: 1rem 0;
+}
+
+.log-item.log-warning {
+	background-color: rgb(240 185 90 / 0.1);
+}
+
+.prompt {
+	background-color: transparent;
+}
+
+.prompt input {
+	margin: 0.25rem 0 0.75rem;
+}
+
+/*=== MOBILE */
+/*===========*/
+
+@media (max-width: 840px) {
+	#stream {
+		padding: 0 0.25rem;
+	}
+
+	.aside:not(.aside_feed) {
+		padding: 0;
+	}
+
+	.aside:not(.aside_feed).visible {
+		padding: 0 1rem 1rem;
+		box-sizing: border-box;
+	}
+
+	.aside.aside_feed {
+		padding: 0;
+	}
+
+	.aside:not(.visible) {
+		border-right: 0;
+	}
+
+	.aside .toggle_aside,
+	#overlay .close,
+	.dropdown-menu .toggle_aside,
+	#slider .toggle_aside {
+		background-color: var(--kumo-frame);
+	}
+
+	.aside .configure-feeds {
+		margin-top: 0.75rem;
+	}
+
+	.nav_menu {
+		gap: 0.4rem;
+		padding: 0.75rem 3rem 0.75rem 0.5rem;
+	}
+
+	.nav_menu #nav_menu_actualize {
+		margin-left: calc(-0.4rem - 1px);
+	}
+
+	/* Only the tick button is left of this group on phones */
+	.nav_menu .stick .mark-read-menu > .dropdown > .btn {
+		border-radius: var(--kumo-radius);
+	}
+
+	/* The feed name is hidden here, so its cut-off mark would show as a stray dot */
+	.flux_header > .item.website .item-element {
+		text-overflow: clip;
+	}
+
+	.header > .item {
+		padding: 0.75rem 0.25rem 0 0;
+	}
+
+	.content header,
+	.content .text,
+	.content footer {
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+	}
+
+	.dropdown-target:target ~ .dropdown-toggle::after {
+		display: none;
+	}
+}
