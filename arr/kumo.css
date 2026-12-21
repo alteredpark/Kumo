@@ -1,0 +1,64 @@
+/* Kumo theme for Sonarr, Radarr, Lidarr and Prowlarr, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D.
+   A theme option for theme.park (https://theme-park.dev), which supplies the base stylesheets. Dark. */
+
+:root {
+  --main-bg-color: #05070D;
+
+  --modal-bg-color: #0E121C;
+  --modal-header-color: #0E121C;
+  --modal-footer-color: #0E121C;
+
+  --drop-down-menu-bg: #171C2A;
+
+  --button-color: #0D41AA;
+  --button-color-hover: #0A3388;
+  --button-text: #FFFFFF;
+  --button-text-hover: #FFFFFF;
+
+  --accent-color: 143, 166, 240;
+  --accent-color-hover: rgba(169, 187, 245, 0.6);
+  --link-color: #8FA6F0;
+  --link-color-hover: #A9BBF5;
+  --label-text-color: #05070D;
+
+  --text: #F2F4FA;
+  --text-hover: #FFFFFF;
+  --text-muted: #A7AFC4;
+
+  --arr-queue-color: #4CC38A;
+  --plex-poster-unwatched: #F0B44C;
+  --petio-spinner: none;
+  --gitea-color-primary-dark-4: 143, 166, 240;
+  --overseerr-gradient: #05070D;
+}
+
+/* Surfaces: frame #0E121C (header, sidebar), card #171C2A (poster bars, active menu item).
+   theme.park's rgba(0,0,0,.x) overlays vanish on a near-black page, so these are set outright. */
+[class*="PageHeader-header-"],
+[class*="PageSidebar-sidebarContainer-"] { background: #0E121C !important; }
+[class*="PageSidebarItem-isActiveParentLink-"] { background: #171C2A !important; }
+[class*="IndexPoster-content-"] { background-color: #171C2A !important; }
+[class*="PageContentFooter-contentFooter-"] { background: #0E121C !important; }
+[class*="Poster-title-"], [class*="IndexPoster-nextAiring-"], [class*="PosterInfo-info-"] { background: #171C2A !important; }   /* no white overlay on the poster bars */
+
+/* 9px corners for panels and modals, 6px for controls nested in them */
+[class*="Modal-modal-"], [class*="ModalContent-modalContent-"], [class*="Card-card-"], [class*="FieldSet-legend-"] ~ * [class*="Card-card-"] { border-radius: 9px !important; }
+[class*="Button-button-"], [class*="SpinnerButton-button-"], [class*="TextInput-input-"], [class*="SelectInput-select-"],
+[class*="EnhancedSelectInput-enhancedSelect-"], [class*="Menu-menuContent-"], [class*="Alert-alert-"] { border-radius: 6px !important; }
+
+/* theme.park draws cards, panels, tables and hovers with rgba(0,0,0,x) "darken" overlays, which vanish on a
+   near-black page. Redefine them as a light-blue lift: .13 of #8FA6F0 on #05070D = #171C2A,
+   and nested layers (an input inside a card) stack a step lighter. */
+:root {
+  --transparency-dark-05: rgba(143, 166, 240, .04);
+  --transparency-dark-10: rgba(143, 166, 240, .07);
+  --transparency-dark-15: rgba(143, 166, 240, .10);
+  --transparency-dark-25: rgba(143, 166, 240, .13);
+  --transparency-dark-35: rgba(143, 166, 240, .13);
+  --transparency-dark-40: rgba(143, 166, 240, .16);
+  --transparency-dark-45: rgba(143, 166, 240, .13);
+  --transparency-dark-50: rgba(143, 166, 240, .16);
+  --transparency-dark-55: rgba(143, 166, 240, .16);
+  --transparency-dark-60: rgba(143, 166, 240, .16);
+}
