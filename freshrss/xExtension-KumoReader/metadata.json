@@ -1,0 +1,9 @@
+{
+	"name": "KumoReader",
+	"author": "alteredpark",
+	"description": "Reading tweaks, each switched on separately: drop YouTube Shorts, list video chapters, pause videos you leave, a published-date column, and aligned star and read buttons.",
+	"version": "1.0.0",
+	"entrypoint": "KumoReader",
+	"type": "user",
+	"compatibility": "1.31.0"
+}

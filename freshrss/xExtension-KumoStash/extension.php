@@ -3,10 +3,27 @@
 declare(strict_types=1);
 
 /**
- * KumoStash: sends starred articles to Karakeep, Linkwarden, Linkding and/or a webhook.
- * One-way: nothing is ever deleted remotely. Used by KumoModsExtension; constants live there.
+ * KumoStash: sends articles to Karakeep, Linkwarden, Linkding and/or a webhook when they are starred.
+ * One-way: nothing is ever deleted remotely.
  */
-trait KumoStash {
+final class KumoStashExtension extends Minz_Extension {
+	public const DEFAULT_TAGS = 'freshrss';
+	private const HTTP_TIMEOUT = 10;
+	private const HTTP_CONNECT_TIMEOUT = 5;
+	private const MAX_ATTEMPTS = 5;
+	private const CHUNK = 5;
+	private const MAX_UNSTAR_DAYS = 3650;
+	/** id => [label, enabled-by-default, url key, token key, token required] */
+	private const SERVICES = [
+		'karakeep' => ['Karakeep', true, 'karakeep_url', 'token', true],
+		'linkwarden' => ['Linkwarden', false, 'linkwarden_url', 'linkwarden_token', true],
+		'linkding' => ['Linkding', false, 'linkding_url', 'linkding_token', true],
+		'webhook' => ['Webhook', false, 'webhook_url', 'webhook_token', false],
+	];
+
+	/** Values exposed to configure.phtml
+	 * @var array<string,mixed> */
+	public array $v = [];
 
 	/** @var array<string,array<string,string>|null> Karakeep list name (lowercase) => id, per instance */
 	private array $listCache = [];
@@ -14,10 +31,25 @@ trait KumoStash {
 	/** @var array<string,array<string,int>> Linkwarden collection name (lowercase) => id, per instance */
 	private array $collectionCache = [];
 
-	/** Hooks of KumoStash: only registered when the feature is switched on */
-	private function stashInit(): void {
+	#[\Override]
+	public function init(): void {
+		parent::init();
+		$this->registerTranslates();
 		$this->registerHook(Minz_HookType::EntriesFavorite, [$this, 'onFavorite']);
 		$this->registerHook(Minz_HookType::FeedsAfterActualize, [$this, 'onActualize']);
+
+		// "KumoStash" entry for the Share menu: sends one article now, without starring it
+		$this->registerController('kumoStash');
+		$this->registerViews();
+		FreshRSS_Share::register([
+			'type' => 'kumostash',
+			'url' => Minz_Url::display(['c' => 'kumoStash', 'a' => 'send'], 'php') . '&id=~ID~',
+			'transform' => [],
+			'form' => 'simple',
+			'method' => 'GET',
+			'HTMLtag' => 'button',
+		]);
+		Minz_View::appendScript($this->getFileUrl('kumo-stash.js'));
 	}
 
 	/**
@@ -25,12 +57,12 @@ trait KumoStash {
 	 * @return array{good:bool,message:string}
 	 */
 	public function sendNow(string $id): array {
-		if (!$this->isOn() || $this->activeServices() === []) {
-			return ['good' => false, 'message' => _t('ext.kumomods.no_service')];
+		if ($this->activeServices() === []) {
+			return ['good' => false, 'message' => _t('ext.kumostash.no_service')];
 		}
 		$entry = ctype_digit($id) ? FreshRSS_Factory::createEntryDao()->searchById($id) : null;
 		if ($entry === null) {
-			return ['good' => false, 'message' => _t('ext.kumomods.share_not_found')];
+			return ['good' => false, 'message' => _t('ext.kumostash.share_not_found')];
 		}
 		$result = $this->deliver([$entry], true);
 		$this->recordStatus($result, 'share: ');
@@ -44,16 +76,16 @@ trait KumoStash {
 			}
 		}
 		if ($failed !== []) {
-			$message = _t('ext.kumomods.share_failed', implode(', ', $failed));
+			$message = _t('ext.kumostash.share_failed', implode(', ', $failed));
 			if ($sent !== []) {
-				$message = _t('ext.kumomods.share_sent', implode(', ', $sent)) . ' ' . $message;
+				$message = _t('ext.kumostash.share_sent', implode(', ', $sent)) . ' ' . $message;
 			}
 			return ['good' => false, 'message' => $message];
 		}
 		if ($sent === []) {
-			return ['good' => false, 'message' => _t('ext.kumomods.share_not_found')];
+			return ['good' => false, 'message' => _t('ext.kumostash.share_not_found')];
 		}
-		return ['good' => true, 'message' => _t('ext.kumomods.share_sent', implode(', ', $sent))];
+		return ['good' => true, 'message' => _t('ext.kumostash.share_sent', implode(', ', $sent))];
 	}
 
 	// ---------------------------------------------------------------- hooks
@@ -72,7 +104,7 @@ trait KumoStash {
 			}
 			return;
 		}
-		if (!$this->isOn() || $this->activeServices() === []) {
+		if ($this->activeServices() === []) {
 			return;
 		}
 		if ($this->flag('async', false)) {
@@ -89,9 +121,6 @@ trait KumoStash {
 
 	/** Runs after every feed refresh (cron or manual): works through the retry queue. */
 	public function onActualize(array $feeds = [], int $nbNewArticles = 0): void {
-		if (!$this->isOn()) {
-			return;
-		}
 		if ($this->getQueue() !== [] && $this->activeServices() !== []) {
 			$this->processQueue(25, 20.0);
 		}
@@ -389,8 +418,8 @@ trait KumoStash {
 
 	// ------------------------------------------------------------ settings
 
-	private function isOn(): bool {
-		return $this->flag('stash', false);
+	private function flag(string $key, bool $default): bool {
+		return $this->getUserConfigurationBool($key) ?? $default;
 	}
 
 	/** @return array<string,mixed> */
@@ -476,8 +505,21 @@ trait KumoStash {
 
 	// ------------------------------------------------------ configure page
 
-	/** @return array<string,mixed> Values of the KumoStash part of the settings page */
-	private function stashValues(): array {
+	#[\Override]
+	public function handleConfigureAction(): void {
+		$this->registerTranslates();
+
+		if (Minz_Request::isPost()) {
+			if (FreshRSS_Auth::requestReauth()) {
+				return;
+			}
+			$this->handlePost();
+		}
+		$this->v = $this->values();
+	}
+
+	/** @return array<string,mixed> Values for the settings page */
+	private function values(): array {
 		$v = [];
 		foreach (self::SERVICES as $id => [$label, $default, $urlKey, $tokenKey]) {
 			$v['use_' . $id] = $this->flag('use_' . $id, $default);
@@ -510,12 +552,12 @@ trait KumoStash {
 		return $v;
 	}
 
-	private function stashHandlePost(): void {
+	private function handlePost(): void {
 		$urls = [];
 		foreach (self::SERVICES as $id => [, , $urlKey]) {
 			$urls[$urlKey] = rtrim(trim(Minz_Request::paramString($urlKey)), '/');
 			if ($urls[$urlKey] !== '' && preg_match('#^https?://#i', $urls[$urlKey]) !== 1) {
-				Minz_Request::setBadNotification(_t('ext.kumomods.invalid_url'));
+				Minz_Request::setBadNotification(_t('ext.kumostash.invalid_url'));
 				return;
 			}
 		}
@@ -556,36 +598,36 @@ trait KumoStash {
 			case 'process':
 				$r = $this->processQueue(100, 25.0);
 				$this->processPendingUnstar();
-				$msg = _t('ext.kumomods.queue_processed', $r['processed'], $r['failed'], $r['remaining']);
+				$msg = _t('ext.kumostash.queue_processed', $r['processed'], $r['failed'], $r['remaining']);
 				if ($r['gaveUp'] > 0) {
-					$msg .= ' ' . _t('ext.kumomods.queue_gave_up', $r['gaveUp'], self::MAX_ATTEMPTS);
+					$msg .= ' ' . _t('ext.kumostash.queue_gave_up', $r['gaveUp'], self::MAX_ATTEMPTS);
 				}
 				Minz_Request::setGoodNotification($msg);
 				break;
 			case 'clear_queue':
 				$this->saveQueue([]);
-				Minz_Request::setGoodNotification(_t('ext.kumomods.queue_cleared'));
+				Minz_Request::setGoodNotification(_t('ext.kumostash.queue_cleared'));
 				break;
 			default:
-				Minz_Request::setGoodNotification(_t('ext.kumomods.saved'));
+				Minz_Request::setGoodNotification(_t('ext.kumostash.saved'));
 		}
 	}
 
 	private function backfill(): void {
 		if ($this->activeServices() === []) {
-			Minz_Request::setBadNotification(_t('ext.kumomods.no_service'));
+			Minz_Request::setBadNotification(_t('ext.kumostash.no_service'));
 			return;
 		}
 		$ids = FreshRSS_Factory::createEntryDao()->listIdsWhere('Z', 0, FreshRSS_Entry::STATE_ALL | FreshRSS_Entry::STATE_FAVORITE,
 			null, order: 'ASC', limit: 0) ?? [];
 		$added = $this->enqueue($ids, 0);
-		Minz_Request::setGoodNotification(_t('ext.kumomods.backfill_queued', $added, count($ids)));
+		Minz_Request::setGoodNotification(_t('ext.kumostash.backfill_queued', $added, count($ids)));
 	}
 
 	private function notifyTestResults(): void {
 		$services = $this->activeServices();
 		if ($services === []) {
-			Minz_Request::setBadNotification(_t('ext.kumomods.no_service'));
+			Minz_Request::setBadNotification(_t('ext.kumostash.no_service'));
 			return;
 		}
 		$lines = [];
@@ -593,10 +635,10 @@ trait KumoStash {
 		foreach ($services as $s) {
 			[$error, $who] = $this->testService($s);
 			if ($error === null) {
-				$lines[] = $who !== '' ? _t('ext.kumomods.test_ok_as', $s['label'], $who) : _t('ext.kumomods.test_ok', $s['label']);
+				$lines[] = $who !== '' ? _t('ext.kumostash.test_ok_as', $s['label'], $who) : _t('ext.kumostash.test_ok', $s['label']);
 			} else {
 				$anyFailed = true;
-				$lines[] = _t('ext.kumomods.test_fail', $s['label'], $error);
+				$lines[] = _t('ext.kumostash.test_fail', $s['label'], $error);
 			}
 		}
 		$message = implode(' ', $lines);

@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /** View model for the Share menu action: carries the JSON result */
-final class KumoModsView extends FreshRSS_View {
+final class KumoStashView extends FreshRSS_View {
 	/** @var array{good:bool,message:string} */
 	public array $result = ['good' => false, 'message' => ''];
 }
@@ -12,22 +12,22 @@ final class KumoModsView extends FreshRSS_View {
  * Share menu → KumoStash: sends one article to every ticked service.
  * POST only; FreshRSS rejects any POST without a valid CSRF token before it gets here.
  */
-final class FreshExtension_kumoMods_Controller extends Minz_ActionController {
+final class FreshExtension_kumoStash_Controller extends Minz_ActionController {
 	/**
-	 * @var KumoModsView
+	 * @var KumoStashView
 	 * @phpstan-ignore property.phpDocType
 	 */
 	protected $view;
 
 	public function __construct() {
-		parent::__construct(KumoModsView::class);
+		parent::__construct(KumoStashView::class);
 	}
 
 	public function sendAction(): void {
 		$this->view->_layout(null);
 		header('Content-Type: application/json; charset=UTF-8');
-		$extension = Minz_ExtensionManager::findExtension('KumoMods');
-		if (!Minz_Request::isPost() || !FreshRSS_Auth::hasAccess() || !($extension instanceof KumoModsExtension)) {
+		$extension = Minz_ExtensionManager::findExtension('KumoStash');
+		if (!Minz_Request::isPost() || !FreshRSS_Auth::hasAccess() || !($extension instanceof KumoStashExtension)) {
 			$this->view->result = ['good' => false, 'message' => _t('feedback.access.denied')];
 			return;
 		}

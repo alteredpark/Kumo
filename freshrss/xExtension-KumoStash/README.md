@@ -1,4 +1,4 @@
-# StarStash
+# KumoStash
 
 A [FreshRSS](https://freshrss.org) extension that sends an article to your bookmark manager when you star it.
 
@@ -31,16 +31,17 @@ Tick any combination: each ticked service receives every starred article.
 
 ## Install
 
-1. Download this repository ([zip](https://github.com/alteredpark/freshrss-kit/archive/refs/heads/main.zip)) or `git clone` it.
-2. Copy the `xExtensions/xExtension-StarStash` folder into the `extensions/` folder of FreshRSS.
+1. Download this repository ([zip](https://github.com/alteredpark/Kumo/archive/refs/heads/main.zip)) or `git clone` it.
+2. Copy the `freshrss/xExtension-KumoStash` folder into the `extensions/` folder of FreshRSS.
    With Docker, that is the folder mounted at `/var/www/FreshRSS/extensions/`.
-3. In FreshRSS, open **Settings → Extensions** and enable **StarStash**.
+3. In FreshRSS, open **Settings → Extensions** and enable **KumoStash**.
 
-StarStash is a user extension: each user enables and configures it for themselves.
+It is a user extension: each user enables and configures it for themselves.
+Nothing is sent until you tick a service and fill in its details.
 
 ## Set up
 
-Open **Settings → Extensions → StarStash** (gear icon).
+Open **Settings → Extensions → KumoStash** (gear icon).
 
 | Service | URL | API key |
 | --- | --- | --- |
@@ -49,9 +50,8 @@ Open **Settings → Extensions → StarStash** (gear icon).
 | Linkding | Your Linkding address | Linkding → **Settings → Integrations → REST API** |
 | Webhook | The full URL that receives the `POST` | Optional, sent as `Authorization: Bearer <key>` |
 
-1. Tick **Send favourites to the services below**.
-2. Tick each service you want and fill in its URL and API key.
-3. Press **Save and test connection**. Each service reports `connected as <your account>`, or the error it gave.
+1. Tick each service you want and fill in its URL and API key.
+2. Press **Save and test connection**. Each service reports `connected as <your account>`, or the error it gave.
 
 Saved keys are never shown again. Leave a key field blank to keep the saved key, or tick **Remove the saved key**.
 
@@ -84,8 +84,8 @@ Unstarring an article yourself cancels its pending removal, and starring it agai
 To send any article on demand (starred or not):
 
 1. Open **Settings → Integration**.
-2. Add **StarStash** to the sharing services and save.
-3. Use **Share → StarStash** on any article.
+2. Add **KumoStash** to the sharing services and save.
+3. Use **Share → KumoStash** on any article.
 
 It sends to every ticked service at once and reports the result.
 It ignores the filters, does not change the star, and does not use the queue.
@@ -93,13 +93,13 @@ It ignores the filters, does not change the star, and does not use the queue.
 ## Services on your own network
 
 FreshRSS blocks requests to internal addresses (such as `127.0.0.1`, `10.x.x.x`, `192.168.x.x` or Docker container names), to protect against server-side request forgery.
-StarStash uses the same rule. A service on your own network fails with `internal address blocked` until an administrator allows it, in either place:
+KumoStash uses the same rule. A service on your own network fails with `internal address blocked` until an administrator allows it, in either place:
 
 - `data/config.php`: `'internal_host_allowlist' => ['karakeep:3000'],`
 - Docker: the environment variable `INTERNAL_HOST_ALLOWLIST=karakeep:3000`; separate several with spaces
 
 Each entry is `host:port` or an address range such as `10.0.0.0/8`.
-Use the same `host:port` as in the StarStash URL.
+Use the same `host:port` as in the KumoStash URL.
 
 ## Webhook
 
@@ -124,7 +124,7 @@ Any `2xx` answer counts as success.
 
 ## What is sent, and where
 
-StarStash only contacts the services you tick, at the URLs you enter. It sends:
+KumoStash only contacts the services you tick, at the URLs you enter. It sends:
 
 - the article's link, title and tags;
 - the excerpt, if **Excerpt length** is above 0;
@@ -141,7 +141,7 @@ API keys are stored in your FreshRSS user configuration, are never shown back in
 | --- | --- |
 | The article is already bookmarked | Karakeep and Linkding keep a single copy. Linkwarden keeps one copy when its **Prevent duplicate links** setting is on, otherwise it adds another. |
 | A Karakeep list in **Category destinations** does not exist | The bookmark is still saved, without a list. Create the list in Karakeep first. |
-| A Linkwarden collection in **Category destinations** does not exist | Linkwarden creates it the first time and StarStash reuses it after that. |
+| A Linkwarden collection in **Category destinations** does not exist | Linkwarden creates it the first time and KumoStash reuses it after that. |
 | Tags longer than 50 characters | Shortened for Linkwarden, which refuses longer tags |
 | A service fails | The article keeps its star, and is retried if **Retry failed articles** is on. After 5 failed attempts it is dropped from the queue and keeps its star. |
 | A service answers with a redirect | Treated as an error: use the service's final address (often `https://`) |

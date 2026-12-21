@@ -1,0 +1,45 @@
+<!-- markdownlint-disable MD033 MD041 -->
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/kumo-banner-dark.svg">
+  <img src="assets/kumo-banner-light.svg" alt="KUMO">
+</picture>
+<!-- markdownlint-enable MD033 MD041 -->
+
+# Kumo
+
+Add-ons for self-hosted apps by alteredpark, ready to use, with a folder per app.
+
+## FreshRSS
+
+Extensions for [FreshRSS](https://freshrss.org) 1.31.0 or later, in [`freshrss/`](freshrss). Each works on its own: install only the ones you want.
+
+| Extension | Type | What it does |
+| --- | --- | --- |
+| [KumoStash](freshrss/xExtension-KumoStash/README.md) | User | Sends starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, filters, a retry queue and back-fill |
+| [KumoReader](freshrss/xExtension-KumoReader/README.md) | User | Drops YouTube Shorts, lists video chapters, pauses videos you leave, adds a published-date column and aligns the star and read buttons; each has its own switch |
+| [KumoFavicons](freshrss/xExtension-KumoFavicons/README.md) | System | Refreshes ageing feed icons after scheduled refreshes, so pages never wait for an icon download |
+
+A **user** extension is enabled by each user for themselves. A **system** extension is enabled by an administrator for the whole instance.
+
+### Install
+
+1. Download this repository ([zip](https://github.com/alteredpark/Kumo/archive/refs/heads/main.zip)), or clone it:
+
+   ```sh
+   git clone https://github.com/alteredpark/Kumo.git
+   ```
+
+2. Copy the folders you want from `freshrss/` into the `extensions/` folder of FreshRSS, for example `freshrss/xExtension-KumoStash`.
+   With Docker, that is the folder mounted at `/var/www/FreshRSS/extensions/`.
+3. In FreshRSS, open **Settings → Extensions** and enable them. KumoStash and KumoReader then have settings to fill in (gear icon).
+
+To update, download again and replace the folders. Your settings are kept, because FreshRSS stores them outside the extension folders.
+
+## Issues and security
+
+Report bugs and ideas in [Issues](https://github.com/alteredpark/Kumo/issues).
+Report security problems privately, as described in [SECURITY.md](SECURITY.md).
+
+## Licence
+
+[AGPL-3.0](LICENSE), like FreshRSS.

@@ -3,55 +3,64 @@
 declare(strict_types=1);
 
 /**
- * KumoIcons: refreshes ageing feed icons after scheduled feed refreshes.
+ * KumoFavicons: refreshes ageing feed icons after scheduled feed refreshes.
  *
  * p/f.php downloads a new icon when a page asks for one that is 15-20 days old, so that page waits on the
  * feed's website. This refreshes icons from 12 days old, with the same download functions as f.php,
  * so pages always find a fresh copy. It only runs from the command line (cron), never during a web request.
- * Feed icons are shared by the whole instance, so only an administrator can switch it on.
- * Used by KumoModsExtension; constants live there.
+ * A system extension, because feed icons are shared by the whole instance.
  */
-trait KumoIcons
-{
-	/** Runs once per process: the refresh script fires the hook once per user */
-	private static bool $iconsRan = false;
+final class KumoFaviconsExtension extends Minz_Extension {
+	/** Younger than the 15 days at which f.php starts refreshing on request */
+	private const MAX_AGE_DAYS = 12;
+	/** Per run, so a scheduled refresh is not held up for long */
+	private const MAX_PER_RUN = 20;
+	private const BUDGET_SECONDS = 30.0;
+	/** A feed with no icon yet whose download failed is tried again after a day, not on every run */
+	private const NO_ICON_RETRY_SECONDS = 86400;
+	private const FAILURES_FILE = CACHE_PATH . '/kumofavicons.json';
 
-	private function iconsInit(): void {
-		$this->registerHook(Minz_HookType::FeedsAfterActualize, $this->refreshIcons(...));
+	/** Runs once per process: the refresh script fires the hook once per user */
+	private static bool $ran = false;
+
+	#[\Override]
+	public function init(): void {
+		parent::init();
+		$this->registerHook(Minz_HookType::FeedsAfterActualize, $this->refresh(...));
 	}
 
 	/** @param array<FreshRSS_Feed> $feeds */
-	public function refreshIcons(array $feeds = [], int $nbNewArticles = 0): void {
-		if (self::$iconsRan || PHP_SAPI !== 'cli') {
+	public function refresh(array $feeds = [], int $nbNewArticles = 0): void {
+		if (self::$ran || PHP_SAPI !== 'cli') {
 			return;
 		}
-		self::$iconsRan = true;
+		self::$ran = true;
 
 		// One run at a time, across processes
-		$lock = @fopen(TMP_PATH . '/kumoicons.lock', 'c');
+		$lock = @fopen(TMP_PATH . '/kumofavicons.lock', 'c');
 		if ($lock === false || !flock($lock, LOCK_EX | LOCK_NB)) {
 			return;
 		}
 		try {
-			$this->refreshStaleIcons();
+			$this->refreshStale();
 		} finally {
 			flock($lock, LOCK_UN);
 			fclose($lock);
 		}
 	}
 
-	private function refreshStaleIcons(): void {
+	private function refreshStale(): void {
 		require_once LIB_PATH . '/favicons.php';
-		$cutoff = time() - self::ICONS_MAX_AGE_DAYS * 86400;
+		$cutoff = time() - self::MAX_AGE_DAYS * 86400;
 
 		// Same test as f.php, with an earlier age: no icon yet, icon older than its source, or icon too old.
 		// An .ico without a .txt is a custom icon uploaded by a user, which f.php never refreshes either.
-		$failures = $this->loadIconFailures();
+		$failures = $this->loadFailures();
 		$stale = [];
 		foreach (glob(FAVICONS_DIR . '*.txt') ?: [] as $txt) {
 			$ico = substr($txt, 0, -4) . '.ico';
 			$icoMtime = @filemtime($ico) ?: 0;
-			if ($icoMtime === 0 && ($failures[basename($txt)] ?? 0) > time() - self::ICONS_NO_ICON_RETRY_SECONDS) {
+			if ($icoMtime === 0 && ($failures[basename($txt)] ?? 0) > time() - self::NO_ICON_RETRY_SECONDS) {
 				continue;
 			}
 			if ($icoMtime === 0 || $icoMtime < (@filemtime($txt) ?: 0) || $icoMtime < $cutoff) {
@@ -65,8 +74,8 @@ trait KumoIcons
 
 		$start = microtime(true);
 		$refreshed = $failed = 0;
-		foreach (array_slice($stale, 0, self::ICONS_MAX_PER_RUN, true) as $txt => $icoMtime) {
-			if (microtime(true) - $start > self::ICONS_BUDGET_SECONDS) {
+		foreach (array_slice($stale, 0, self::MAX_PER_RUN, true) as $txt => $icoMtime) {
+			if (microtime(true) - $start > self::BUDGET_SECONDS) {
 				break;
 			}
 			$ico = substr($txt, 0, -4) . '.ico';
@@ -83,14 +92,14 @@ trait KumoIcons
 				$failed++;
 			}
 		}
-		$this->saveIconFailures($failures);
-		Minz_Log::notice(sprintf('KumoIcons: %d refreshed, %d failed (old icon kept), %d still to do',
+		$this->saveFailures($failures);
+		Minz_Log::notice(sprintf('KumoFavicons: %d refreshed, %d failed (old icon kept), %d still to do',
 			$refreshed, $failed, count($stale) - $refreshed - $failed), ADMIN_LOG);
 	}
 
 	/** @return array<string,int> icon .txt file name => time of the last failed download */
-	private function loadIconFailures(): array {
-		$data = json_decode((string)@file_get_contents(self::ICONS_FAILURES_FILE), true);
+	private function loadFailures(): array {
+		$data = json_decode((string)@file_get_contents(self::FAILURES_FILE), true);
 		$out = [];
 		foreach (is_array($data) ? $data : [] as $name => $time) {
 			// Forget failures of feeds that are gone, and old ones
@@ -102,7 +111,7 @@ trait KumoIcons
 	}
 
 	/** @param array<string,int> $failures */
-	private function saveIconFailures(array $failures): void {
-		@file_put_contents(self::ICONS_FAILURES_FILE, json_encode($failures) ?: '{}', LOCK_EX);
+	private function saveFailures(array $failures): void {
+		@file_put_contents(self::FAILURES_FILE, json_encode($failures) ?: '{}', LOCK_EX);
 	}
 }

@@ -1,9 +1,0 @@
-{
-	"name": "KumoMods",
-	"author": "alteredpark",
-	"description": "Kumo add-ons, each switched on separately: send starred articles to Karakeep, Linkwarden, Linkding or a webhook; drop YouTube Shorts, show video chapters, pause videos you leave; date and icon columns; keep feed icons fresh.",
-	"version": "1.0.0",
-	"entrypoint": "KumoMods",
-	"type": "user",
-	"compatibility": "1.31.0"
-}

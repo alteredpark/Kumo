@@ -3,41 +3,13 @@ declare(strict_types=1);
 $v = $this->v;
 $e = static fn (mixed $s): string => (string)Minz_Helper::htmlspecialchars_utf8($s);
 $chk = static fn (bool $b): string => $b ? ' checked="checked"' : '';
-$tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumomods.token_saved')) : '';
+$tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumostash.token_saved')) : '';
 ?>
 <form action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post" data-auto-leave-validation="1">
 	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
 
-	<legend><?= _t('ext.kumomods.features') ?></legend>
-	<p class="help"><?= _t('ext.kumomods.features_help') ?></p>
-	<?php
-	$groups = [
-		'KumoStash' => ['stash'],
-		'KumoReader' => ['reader_shorts', 'reader_chapters', 'reader_pause', 'reader_dates', 'reader_columns'],
-	];
-	if ($v['is_admin']) {
-		$groups['KumoIcons'] = ['icons'];
-	}
-	foreach ($groups as $group => $keys) { ?>
-	<div class="form-group">
-		<label class="group-name"><?= $group ?></label>
-		<div class="group-controls">
-			<?php foreach ($keys as $key) { ?>
-			<label class="checkbox" for="<?= $key ?>">
-				<input type="checkbox" name="<?= $key ?>" id="<?= $key ?>" value="1"<?= $chk($v[$key]) ?> />
-				<?= _t('ext.kumomods.feature_' . $key) ?>
-			</label>
-			<p class="help"><?= _t('ext.kumomods.feature_' . $key . '_help') ?></p>
-			<?php } ?>
-		</div>
-	</div>
-	<?php } ?>
-
-	<h2>KumoStash</h2>
-	<p class="help"><?= _t('ext.kumomods.stash_intro') ?></p>
-
-	<legend><?= _t('ext.kumomods.services') ?></legend>
-	<p class="help"><?= _t('ext.kumomods.services_help') ?></p>
+	<legend><?= _t('ext.kumostash.services') ?></legend>
+	<p class="help"><?= _t('ext.kumostash.services_help') ?></p>
 
 	<?php
 	$services = [
@@ -56,13 +28,13 @@ $tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumomods.
 		</div>
 	</div>
 	<div class="form-group">
-		<label class="group-name" for="<?= $urlKey ?>"><?= _t('ext.kumomods.url', $label) ?></label>
+		<label class="group-name" for="<?= $urlKey ?>"><?= _t('ext.kumostash.url', $label) ?></label>
 		<div class="group-controls">
 			<input type="url" name="<?= $urlKey ?>" id="<?= $urlKey ?>" placeholder="<?= $placeholder ?>" value="<?= $e($v[$urlKey]) ?>" />
 		</div>
 	</div>
 	<div class="form-group">
-		<label class="group-name" for="<?= $tokenKey ?>"><?= _t('ext.kumomods.token', $label) ?></label>
+		<label class="group-name" for="<?= $tokenKey ?>"><?= _t('ext.kumostash.token', $label) ?></label>
 		<div class="group-controls">
 			<?php /* new-password + ignore hints: stop password managers filling in a login password */ ?>
 			<input type="password" name="<?= $tokenKey ?>" id="<?= $tokenKey ?>" autocomplete="new-password" value=""
@@ -71,85 +43,85 @@ $tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumomods.
 			<?php if ($v['has_' . $tokenKey]) { ?>
 			<label class="checkbox" for="clear_<?= $tokenKey ?>">
 				<input type="checkbox" name="clear_<?= $tokenKey ?>" id="clear_<?= $tokenKey ?>" value="1" />
-				<?= _t('ext.kumomods.token_clear') ?>
+				<?= _t('ext.kumostash.token_clear') ?>
 			</label>
 			<?php } ?>
-			<p class="help"><?= _t('ext.kumomods.' . $tokenHelp) ?></p>
+			<p class="help"><?= _t('ext.kumostash.' . $tokenHelp) ?></p>
 		</div>
 	</div>
 	<?php if ($id === 'linkwarden') { ?>
 	<div class="form-group">
-		<label class="group-name" for="linkwarden_collection"><?= _t('ext.kumomods.collection') ?></label>
+		<label class="group-name" for="linkwarden_collection"><?= _t('ext.kumostash.collection') ?></label>
 		<div class="group-controls">
 			<input type="text" name="linkwarden_collection" id="linkwarden_collection" value="<?= $e($v['linkwarden_collection']) ?>" />
-			<p class="help"><?= _t('ext.kumomods.collection_help') ?></p>
+			<p class="help"><?= _t('ext.kumostash.collection_help') ?></p>
 		</div>
 	</div>
 	<?php } ?>
 	<?php } ?>
 
-	<legend><?= _t('ext.kumomods.options') ?></legend>
+	<legend><?= _t('ext.kumostash.options') ?></legend>
 
 	<div class="form-group">
-		<label class="group-name" for="tags"><?= _t('ext.kumomods.tags') ?></label>
+		<label class="group-name" for="tags"><?= _t('ext.kumostash.tags') ?></label>
 		<div class="group-controls">
 			<input type="text" name="tags" id="tags" value="<?= $e($v['tags']) ?>" />
-			<p class="help"><?= _t('ext.kumomods.tags_help') ?></p>
+			<p class="help"><?= _t('ext.kumostash.tags_help') ?></p>
 			<label class="checkbox" for="feed_tag">
 				<input type="checkbox" name="feed_tag" id="feed_tag" value="1"<?= $chk($v['feed_tag']) ?> />
-				<?= _t('ext.kumomods.feed_tag') ?>
+				<?= _t('ext.kumostash.feed_tag') ?>
 			</label>
 			<label class="checkbox" for="category_tag">
 				<input type="checkbox" name="category_tag" id="category_tag" value="1"<?= $chk($v['category_tag']) ?> />
-				<?= _t('ext.kumomods.category_tag') ?>
+				<?= _t('ext.kumostash.category_tag') ?>
 			</label>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="group-name" for="excerpt_length"><?= _t('ext.kumomods.excerpt_length') ?></label>
+		<label class="group-name" for="excerpt_length"><?= _t('ext.kumostash.excerpt_length') ?></label>
 		<div class="group-controls">
 			<input type="number" name="excerpt_length" id="excerpt_length" min="0" max="2000" step="50" value="<?= (int)$v['excerpt_length'] ?>" />
-			<p class="help"><?= _t('ext.kumomods.excerpt_help') ?></p>
+			<p class="help"><?= _t('ext.kumostash.excerpt_help') ?></p>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="group-name" for="mapping"><?= _t('ext.kumomods.mapping') ?></label>
+		<label class="group-name" for="mapping"><?= _t('ext.kumostash.mapping') ?></label>
 		<div class="group-controls">
 			<textarea name="mapping" id="mapping" rows="4" placeholder="Tech = Reading list"><?= $e($v['mapping']) ?></textarea>
-			<p class="help"><?= _t('ext.kumomods.mapping_help') ?></p>
+			<p class="help"><?= _t('ext.kumostash.mapping_help') ?></p>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="group-name" for="unstar_days"><?= _t('ext.kumomods.unstar_days') ?></label>
+		<label class="group-name" for="unstar_days"><?= _t('ext.kumostash.unstar_days') ?></label>
 		<div class="group-controls">
 			<input type="number" name="unstar_days" id="unstar_days" min="0" max="3650" step="1" value="<?= (int)$v['unstar_days'] ?>" />
-			<?= _t('ext.kumomods.unstar_days_unit') ?>
-			<p class="help"><?= _t('ext.kumomods.unstar_help') ?></p>
+			<?= _t('ext.kumostash.unstar_days_unit') ?>
+			<p class="help"><?= _t('ext.kumostash.unstar_help') ?></p>
 			<?php if ($v['unstar_pending'] > 0) { ?>
-			<p class="help"><?= _t('ext.kumomods.unstar_pending', (int)$v['unstar_pending']) ?></p>
+			<p class="help"><?= _t('ext.kumostash.unstar_pending', (int)$v['unstar_pending']) ?></p>
 			<?php } ?>
 		</div>
 	</div>
 
-	<legend><?= _t('ext.kumomods.filters') ?></legend>
-	<p class="help"><?= _t('ext.kumomods.filters_help') ?></p>
+	<legend><?= _t('ext.kumostash.filters') ?></legend>
+	<p class="help"><?= _t('ext.kumostash.filters_help') ?></p>
 
 	<div class="form-group">
-		<label class="group-name" for="filter_categories"><?= _t('ext.kumomods.only_categories') ?></label>
+		<label class="group-name" for="filter_categories"><?= _t('ext.kumostash.only_categories') ?></label>
 		<div class="group-controls">
 			<select name="filter_categories[]" id="filter_categories" multiple="multiple" size="<?= max(3, min(8, count($v['categories']))) ?>">
 				<?php foreach ($v['categories'] as $cat) { ?>
 				<option value="<?= (int)$cat['id'] ?>"<?= in_array((int)$cat['id'], $v['filter_categories'], true) ? ' selected="selected"' : '' ?>><?= $e($cat['name']) ?></option>
 				<?php } ?>
 			</select>
-			<p class="help"><?= _t('ext.kumomods.only_categories_help') ?></p>
+			<p class="help"><?= _t('ext.kumostash.only_categories_help') ?></p>
 		</div>
 	</div>
 	<div class="form-group">
-		<label class="group-name" for="skip_feeds"><?= _t('ext.kumomods.skip_feeds') ?></label>
+		<label class="group-name" for="skip_feeds"><?= _t('ext.kumostash.skip_feeds') ?></label>
 		<div class="group-controls">
 			<select name="skip_feeds[]" id="skip_feeds" multiple="multiple" size="8">
 				<?php foreach ($v['categories'] as $cat) { ?>
@@ -163,46 +135,46 @@ $tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumomods.
 		</div>
 	</div>
 
-	<legend><?= _t('ext.kumomods.reliability') ?></legend>
+	<legend><?= _t('ext.kumostash.reliability') ?></legend>
 
 	<div class="form-group">
 		<div class="group-controls">
 			<label class="checkbox" for="retry">
 				<input type="checkbox" name="retry" id="retry" value="1"<?= $chk($v['retry']) ?> />
-				<?= _t('ext.kumomods.retry') ?>
+				<?= _t('ext.kumostash.retry') ?>
 			</label>
-			<p class="help"><?= _t('ext.kumomods.retry_help') ?></p>
+			<p class="help"><?= _t('ext.kumostash.retry_help') ?></p>
 			<label class="checkbox" for="async">
 				<input type="checkbox" name="async" id="async" value="1"<?= $chk($v['async']) ?> />
-				<?= _t('ext.kumomods.async') ?>
+				<?= _t('ext.kumostash.async') ?>
 			</label>
-			<p class="help"><?= _t('ext.kumomods.async_help') ?></p>
+			<p class="help"><?= _t('ext.kumostash.async_help') ?></p>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="group-name"><?= _t('ext.kumomods.queue') ?></label>
+		<label class="group-name"><?= _t('ext.kumostash.queue') ?></label>
 		<div class="group-controls">
-			<p><?= _t('ext.kumomods.queue_size', (int)$v['queue_size']) ?></p>
-			<button type="submit" name="action" value="process" class="btn"><?= _t('ext.kumomods.process_queue') ?></button>
-			<button type="submit" name="action" value="clear_queue" class="btn"><?= _t('ext.kumomods.clear_queue') ?></button>
+			<p><?= _t('ext.kumostash.queue_size', (int)$v['queue_size']) ?></p>
+			<button type="submit" name="action" value="process" class="btn"><?= _t('ext.kumostash.process_queue') ?></button>
+			<button type="submit" name="action" value="clear_queue" class="btn"><?= _t('ext.kumostash.clear_queue') ?></button>
 			<button type="submit" name="action" value="backfill" class="btn"
-				onclick="return confirm(<?= $e(json_encode(_t('ext.kumomods.backfill_confirm'), JSON_UNESCAPED_UNICODE)) ?>);"><?= _t('ext.kumomods.backfill') ?></button>
-			<p class="help"><?= _t('ext.kumomods.backfill_help') ?></p>
+				onclick="return confirm(<?= $e(json_encode(_t('ext.kumostash.backfill_confirm'), JSON_UNESCAPED_UNICODE)) ?>);"><?= _t('ext.kumostash.backfill') ?></button>
+			<p class="help"><?= _t('ext.kumostash.backfill_help') ?></p>
 		</div>
 	</div>
 
 	<div class="form-group">
-		<label class="group-name"><?= _t('ext.kumomods.last_status') ?></label>
+		<label class="group-name"><?= _t('ext.kumostash.last_status') ?></label>
 		<div class="group-controls">
-			<p><?= $v['last_status'] !== '' ? $e($v['last_status']) : _t('ext.kumomods.never') ?></p>
+			<p><?= $v['last_status'] !== '' ? $e($v['last_status']) : _t('ext.kumostash.never') ?></p>
 		</div>
 	</div>
 
 	<div class="form-group form-actions">
 		<div class="group-controls">
-			<button type="submit" name="action" value="save" class="btn btn-important"><?= _t('ext.kumomods.save') ?></button>
-			<button type="submit" name="action" value="test" class="btn"><?= _t('ext.kumomods.test') ?></button>
+			<button type="submit" name="action" value="save" class="btn btn-important"><?= _t('ext.kumostash.save') ?></button>
+			<button type="submit" name="action" value="test" class="btn"><?= _t('ext.kumostash.test') ?></button>
 		</div>
 	</div>
 </form>

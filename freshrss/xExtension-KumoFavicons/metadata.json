@@ -1,0 +1,9 @@
+{
+	"name": "KumoFavicons",
+	"author": "alteredpark",
+	"description": "Refreshes ageing feed icons in the background after scheduled feed refreshes, so pages never wait for an icon download.",
+	"version": "1.0.0",
+	"entrypoint": "KumoFavicons",
+	"type": "system",
+	"compatibility": "1.31.0"
+}

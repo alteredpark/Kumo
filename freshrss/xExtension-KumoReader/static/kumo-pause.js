@@ -1,6 +1,6 @@
 'use strict';
 /* KumoReader: pause YouTube videos in articles you leave, and when another video starts.
-   Uses the player's iframe API via postMessage; KumoMods adds enablejsapi=1 to the embed URL. */
+   Uses the player's iframe API via postMessage; KumoReader adds enablejsapi=1 to the embed URL. */
 
 (function () {
 	const YT_EMBED = /^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\//;

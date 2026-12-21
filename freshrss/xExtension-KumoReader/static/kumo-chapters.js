@@ -1,6 +1,6 @@
 'use strict';
 /* KumoReader: chapter links under a YouTube player seek the video (the link itself opens YouTube at that time
-   as a fallback). Uses the player's iframe API via postMessage; KumoMods adds enablejsapi=1 to the embed URL. */
+   as a fallback). Uses the player's iframe API via postMessage; KumoReader adds enablejsapi=1 to the embed URL. */
 
 (function () {
 	const YT_EMBED = /^https:\/\/www\.youtube(?:-nocookie)?\.com\/embed\//;

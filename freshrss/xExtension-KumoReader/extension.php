@@ -3,27 +3,37 @@
 declare(strict_types=1);
 
 /**
- * KumoReader: reading tweaks, each switched on separately on the settings page.
+ * KumoReader: reading tweaks, each switched on separately on the settings page (all off by default).
  *
  * - Drop YouTube Shorts when feeds refresh (entry_before_insert): a /shorts/ link is a Short; for a /watch link,
  *   it is a Short only if https://www.youtube.com/shorts/<id> answers 200 AND the video is at most 180 s long
  *   (YouTube's Shorts limit). /shorts/ also answers 200 for private/removed videos, so the length is required.
- *   Answers are cached per user (data/users/<user>/extensions/KumoMods/shorts-cache.json).
+ *   Answers are cached per user (data/users/<user>/extensions/KumoReader/shorts-cache.json).
  * - Video chapters and pausing (entry_before_display, after the "YouTube Video Feed" extension built the player):
  *   enables the iframe JS API on the player, and lists the video's chapters under it, parsed from the description.
  * - Published-date column and even star/read columns in the article list (static CSS and JS).
- * Used by KumoModsExtension; constants live there.
  */
-trait KumoReader
-{
+final class KumoReaderExtension extends Minz_Extension {
+	/** Switches on the settings page */
+	public const TWEAKS = ['shorts', 'chapters', 'pause', 'dates', 'columns'];
+
+	private const CACHE_FILE = 'shorts-cache.json';
+	private const CACHE_MAX = 5000;
+	private const ID_RE = '[A-Za-z0-9_-]{11}';
+	/** Shorts can be up to 3 minutes long (YouTube, since 2024-10-15) */
+	private const SHORT_MAX_SECONDS = 180;
+
 	/** @var array<string,array{0:bool,1:int}>|null video id => [isShort, checked at] */
 	private ?array $shortsCache = null;
 
 	/** Registers only the tweaks that are switched on */
-	private function readerInit(): void {
-		$chapters = $this->flag('reader_chapters', false);
-		$pause = $this->flag('reader_pause', false);
-		if ($this->flag('reader_shorts', false)) {
+	#[\Override]
+	public function init(): void {
+		parent::init();
+		$this->registerTranslates();
+		$chapters = $this->isOn('chapters');
+		$pause = $this->isOn('pause');
+		if ($this->isOn('shorts')) {
 			$this->registerHook(Minz_HookType::EntryBeforeInsert, $this->dropShorts(...), -100);
 		}
 		if ($chapters || $pause) {
@@ -36,13 +46,30 @@ trait KumoReader
 		if ($pause) {
 			Minz_View::appendScript($this->getFileUrl('kumo-pause.js'));
 		}
-		if ($this->flag('reader_dates', false)) {
+		if ($this->isOn('dates')) {
 			Minz_View::appendStyle($this->getFileUrl('kumo-dates.css'));
 			Minz_View::appendScript($this->getFileUrl('kumo-dates.js'));
 		}
-		if ($this->flag('reader_columns', false)) {
+		if ($this->isOn('columns')) {
 			Minz_View::appendStyle($this->getFileUrl('kumo-columns.css'));
 		}
+	}
+
+	/** Whether a tweak is switched on; also used by configure.phtml */
+	public function isOn(string $tweak): bool {
+		return $this->getUserConfigurationBool($tweak) ?? false;
+	}
+
+	#[\Override]
+	public function handleConfigureAction(): void {
+		$this->registerTranslates();
+		if (!Minz_Request::isPost()) {
+			return;
+		}
+		foreach (self::TWEAKS as $tweak) {
+			$this->setUserConfigurationValue($tweak, Minz_Request::paramBoolean($tweak));
+		}
+		Minz_Request::setGoodNotification(_t('ext.kumoreader.saved'));
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
@@ -50,11 +77,11 @@ trait KumoReader
 
 	public function dropShorts(FreshRSS_Entry $entry): ?FreshRSS_Entry {
 		$link = htmlspecialchars_decode($entry->link(), ENT_QUOTES);
-		if (preg_match('#^https?://(?:www\.|m\.)?youtube\.com/shorts/(' . self::READER_ID_RE . ')#', $link, $m) === 1) {
+		if (preg_match('#^https?://(?:www\.|m\.)?youtube\.com/shorts/(' . self::ID_RE . ')#', $link, $m) === 1) {
 			Minz_Log::notice('KumoReader: dropped Short ' . $m[1] . ' (shorts link): ' . $entry->title());
 			return null;
 		}
-		if (preg_match('#^https?://(?:www\.|m\.)?youtube\.com/watch\?(?:.*&)?v=(' . self::READER_ID_RE . ')#', $link, $m) !== 1) {
+		if (preg_match('#^https?://(?:www\.|m\.)?youtube\.com/watch\?(?:.*&)?v=(' . self::ID_RE . ')#', $link, $m) !== 1) {
 			return $entry;
 		}
 		if ($this->isShort($m[1]) === true) {
@@ -110,7 +137,7 @@ trait KumoReader
 			if ($seconds === null) {
 				return null;	// private, removed, upcoming or blocked: no length, so no decision (the entry is kept)
 			}
-			return $seconds <= self::READER_SHORT_MAX_SECONDS;
+			return $seconds <= self::SHORT_MAX_SECONDS;
 		}
 		if ($code >= 300 && $code < 400 && str_contains($location, '/watch')) {
 			return false;
@@ -147,7 +174,7 @@ trait KumoReader
 	/** @return array<string,array{0:bool,1:int}> */
 	private function loadCache(): array {
 		if ($this->shortsCache === null) {
-			$json = $this->getFile(self::READER_CACHE_FILE);
+			$json = $this->getFile(self::CACHE_FILE);
 			$data = $json === null ? null : json_decode($json, true);
 			$this->shortsCache = is_array($data) ? $data : [];
 		}
@@ -158,11 +185,11 @@ trait KumoReader
 		if ($this->shortsCache === null) {
 			return;
 		}
-		if (count($this->shortsCache) > self::READER_CACHE_MAX) {
+		if (count($this->shortsCache) > self::CACHE_MAX) {
 			uasort($this->shortsCache, static fn(array $a, array $b): int => $b[1] <=> $a[1]);
-			$this->shortsCache = array_slice($this->shortsCache, 0, self::READER_CACHE_MAX, true);
+			$this->shortsCache = array_slice($this->shortsCache, 0, self::CACHE_MAX, true);
 		}
-		$this->saveFile(self::READER_CACHE_FILE, json_encode($this->shortsCache, JSON_UNESCAPED_SLASHES) ?: '{}');
+		$this->saveFile(self::CACHE_FILE, json_encode($this->shortsCache, JSON_UNESCAPED_SLASHES) ?: '{}');
 	}
 
 	//------------------------------------------------------------------------------------------------------------------
@@ -190,10 +217,10 @@ trait KumoReader
 			}
 		}
 		// FreshRSS stores the description HTML-escaped (&quot; &amp;): decode it, chaptersHtml() escapes the titles again
-		$chapters = $this->flag('reader_chapters', false)
+		$chapters = $this->isOn('chapters')
 			? self::parseChapters(html_entity_decode($description, ENT_QUOTES | ENT_HTML5, 'UTF-8'))
 			: [];
-		if (count($chapters) > 0 && preg_match('#youtube(?:-nocookie)?\.com/embed/(' . self::READER_ID_RE . ')#', $content, $m) === 1) {
+		if (count($chapters) > 0 && preg_match('#youtube(?:-nocookie)?\.com/embed/(' . self::ID_RE . ')#', $content, $m) === 1) {
 			$content = self::insertAfterPlayer($content, self::chaptersHtml($m[1], $chapters));
 		}
 

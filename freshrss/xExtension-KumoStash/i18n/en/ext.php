@@ -1,24 +1,7 @@
 <?php
 
 return [
-	'kumomods' => [
-		'features' => 'Features',
-		'features_help' => 'Switch on the parts you want. Everything is off until you switch it on.',
-		'feature_stash' => 'Send starred articles to bookmark services',
-		'feature_stash_help' => 'Karakeep, Linkwarden, Linkding or a webhook: set them up under KumoStash below.',
-		'feature_reader_shorts' => 'Drop YouTube Shorts',
-		'feature_reader_shorts_help' => 'Shorts are removed when feeds refresh, so they never reach your unread list. Asks youtube.com about each new video once.',
-		'feature_reader_chapters' => 'Show video chapters',
-		'feature_reader_chapters_help' => 'Lists a YouTube video\'s chapters under the player; clicking one jumps to it. Needs the YouTube Video Feed extension.',
-		'feature_reader_pause' => 'Pause videos you leave',
-		'feature_reader_pause_help' => 'Pauses a video when you open another article or collapse its own, and when another video starts. Needs the YouTube Video Feed extension.',
-		'feature_reader_dates' => 'Published-date column',
-		'feature_reader_dates_help' => 'Adds the date and time an article was published as the last column of the article list.',
-		'feature_reader_columns' => 'Even icon columns',
-		'feature_reader_columns_help' => 'Gives the star and read/unread icons equal-width columns in the article list, star first.',
-		'feature_icons' => 'Refresh ageing feed icons',
-		'feature_icons_help' => 'After each scheduled feed refresh, refreshes up to 20 feed icons from 12 days old, so pages never wait for an icon download. Works for the whole instance; only administrators see this.',
-		'stash_intro' => 'Used when "Send starred articles to bookmark services" is switched on.',
+	'kumostash' => [
 		'services' => 'Services',
 		'services_help' => 'Tick any combination. A service is only used when it is ticked and has a URL (and an API key where needed).',
 		'url' => '%s URL',
@@ -68,7 +51,7 @@ return [
 		'save' => 'Save',
 		'test' => 'Save and test connection',
 		'saved' => 'Settings saved.',
-		'no_service' => 'KumoStash: nothing to send to. Switch on "Send starred articles to bookmark services" and set up a service in KumoMods.',
+		'no_service' => 'KumoStash: no service to use. Tick one and fill in its URL and API key.',
 		'test_ok' => '%s: connected.',
 		'test_ok_as' => '%s: connected as %s.',
 		'share_sent' => 'Sent to %s.',

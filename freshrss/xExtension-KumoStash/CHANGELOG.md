@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.5.0 (2026-12-20)
+## 1.0.0 (2026-12-21)
 
 First public release.
 
@@ -10,6 +10,6 @@ First public release.
 - Filters by category and feed.
 - Retry queue: up to 5 attempts, only to the services that failed.
 - Background mode, and back-fill of existing favourites.
-- **Share → StarStash** button to send any article on demand.
+- **Share → KumoStash** button to send any article on demand.
 - **Save and test connection** shows the account each service is connected as.
 - Requests use the HTTP client of FreshRSS: internal addresses need `internal_host_allowlist`, and the instance proxy settings apply.
