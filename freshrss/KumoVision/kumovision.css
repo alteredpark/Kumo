@@ -50,36 +50,6 @@
 	/* Corners: boxes, and controls inside them */
 	--kumo-radius: 9px;
 	--kumo-radius-small: 6px;
-
-	/* FreshRSS's own variables, for everything its shared base styles */
-	--frss-font-color-dark: var(--kumo-text);
-	--frss-font-color-grey-dark: var(--kumo-text-soft);
-	--frss-font-color-grey-light: var(--kumo-text-muted);
-	--frss-font-color-light: var(--kumo-text);
-	--frss-font-color-disabled: var(--kumo-text-muted);
-	--frss-font-color-error: var(--kumo-bad);
-	--frss-background-color-error-transparent: rgb(240 128 140 / 0.15);
-
-	--frss-background-color: var(--kumo-page);
-	--frss-background-color-transparent: color-mix(in srgb, var(--kumo-frame) 85%, transparent);
-	--frss-background-color-middle: var(--kumo-hover);
-	--frss-background-color-dark: var(--kumo-raised);
-	--frss-noThumbnailImage-background-color: var(--kumo-hover);
-
-	--frss-border-color: var(--kumo-line);
-	--frss-border-color-error: var(--kumo-bad);
-	--frss-switch-accent-color: var(--kumo-fill);
-
-	--frss-dragdrop-color: var(--kumo-raised);
-	--frss-dragdrop-color-transparent: var(--kumo-selection);
-	--frss-darken-background-hover-transparent: var(--kumo-selection);
-	--frss-modal-background-color-transparent: var(--kumo-overlay);
-	--frss-box-shadow-color-transparent: var(--kumo-shadow);
-
-	--frss-scrollbar-handle: var(--kumo-line);
-	--frss-scrollbar-handle-hover: var(--kumo-line-strong);
-	--frss-scrollbar-track: transparent;
-	--frss-scrollbar-track-hover: transparent;
 }
 
 /* Dark: automatic dark mode on, and the device set to dark */
@@ -116,6 +86,76 @@
 		--kumo-icon-strong: brightness(1.4);
 		--kumo-icon-accent: brightness(0) saturate(100%) invert(69%) sepia(15%) saturate(2899%) hue-rotate(193deg) brightness(101%) contrast(88%);
 	}
+}
+
+/* The sidebar is dark in both */
+.aside {
+	color-scheme: dark;
+
+	--kumo-page: #05070d;
+	--kumo-frame: #0e121c;
+	--kumo-hover: #171c2a;
+	--kumo-raised: #1f2638;
+
+	--kumo-line-faint: #0f131e;
+	--kumo-line: #2a3450;
+	--kumo-line-strong: #56607e;
+
+	--kumo-text: #f2f4fa;
+	--kumo-text-soft: #a7afc4;
+	--kumo-text-muted: #7f88a3;
+
+	--kumo-accent: #8fa6f0;
+	--kumo-accent-hover: #a9bbf5;
+	--kumo-selection: rgb(143 166 240 / 0.3);
+
+	--kumo-good: #7fd6a4;
+	--kumo-warn: #f0b95a;
+	--kumo-bad: #f0808c;
+
+	--kumo-shadow: rgb(0 0 0 / 0.55);
+	--kumo-overlay: rgb(0 0 0 / 0.6);
+
+	--kumo-icon: none;
+	--kumo-icon-strong: brightness(1.4);
+	--kumo-icon-accent: brightness(0) saturate(100%) invert(69%) sepia(15%) saturate(2899%) hue-rotate(193deg) brightness(101%) contrast(88%);
+
+	background-color: var(--kumo-frame);
+	color: var(--kumo-text);
+	border-right: 1px solid var(--kumo-line);
+}
+
+/* FreshRSS's own variables, for everything its shared base styles */
+:root,
+.aside {
+	--frss-font-color-dark: var(--kumo-text);
+	--frss-font-color-grey-dark: var(--kumo-text-soft);
+	--frss-font-color-grey-light: var(--kumo-text-muted);
+	--frss-font-color-light: var(--kumo-text);
+	--frss-font-color-disabled: var(--kumo-text-muted);
+	--frss-font-color-error: var(--kumo-bad);
+	--frss-background-color-error-transparent: rgb(240 128 140 / 0.15);
+
+	--frss-background-color: var(--kumo-page);
+	--frss-background-color-transparent: color-mix(in srgb, var(--kumo-frame) 85%, transparent);
+	--frss-background-color-middle: var(--kumo-hover);
+	--frss-background-color-dark: var(--kumo-raised);
+	--frss-noThumbnailImage-background-color: var(--kumo-hover);
+
+	--frss-border-color: var(--kumo-line);
+	--frss-border-color-error: var(--kumo-bad);
+	--frss-switch-accent-color: var(--kumo-fill);
+
+	--frss-dragdrop-color: var(--kumo-raised);
+	--frss-dragdrop-color-transparent: var(--kumo-selection);
+	--frss-darken-background-hover-transparent: var(--kumo-selection);
+	--frss-modal-background-color-transparent: var(--kumo-overlay);
+	--frss-box-shadow-color-transparent: var(--kumo-shadow);
+
+	--frss-scrollbar-handle: var(--kumo-line);
+	--frss-scrollbar-handle-hover: var(--kumo-line-strong);
+	--frss-scrollbar-track: transparent;
+	--frss-scrollbar-track-hover: transparent;
 }
 
 /*=== GENERAL */
@@ -682,11 +722,6 @@ body:not(:has(.aside, .nav_menu)) .header > .item.configure {
 }
 
 /*=== Sidebar */
-.aside {
-	background-color: var(--kumo-frame);
-	border-right: 1px solid var(--kumo-line);
-}
-
 .aside:not(.aside_feed) {
 	padding: 4rem 2rem 1rem 1rem;
 }
@@ -930,6 +965,19 @@ html:lang(en) #sidebar .category.all .title::before {
 	width: 1.375rem;
 	height: 1.375rem;
 	filter: var(--kumo-icon-strong);
+}
+
+/* There it needs the sidebar's colours. On phones it is in the toolbar instead. */
+
+@media (min-width: 841px) {
+	.aside:not(.is-hidden) ~ main #nav_menu_toggle_aside,
+	.aside:not(.is-hidden) ~ .nav_menu #nav_menu_toggle_aside,
+	.aside:not(.is-hidden) #nav_menu_toggle_aside {
+		--kumo-text: #f2f4fa;
+		--kumo-hover: #171c2a;
+		--kumo-raised: #1f2638;
+		--kumo-icon-strong: brightness(1.4);
+	}
 }
 
 /*=== Article list */

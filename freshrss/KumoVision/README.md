@@ -16,7 +16,7 @@ The published-date column in the screenshots comes from the [KumoReader](../xExt
 
 | Part | What you get |
 | --- | --- |
-| **Sidebar** | Compact rows, plain unread numbers on the right, and a blue accent on where you are; **Important feeds** only shows when it has something unread |
+| **Sidebar** | Dark in both versions, with compact rows, plain unread numbers on the right, and a blue accent on where you are; **Important feeds** only shows when it has something unread |
 | **Toolbar** | One centred row of joined buttons, with search on every screen size; there is no logo bar above it |
 | **Article list** | One compact line per article, read titles dimmed, star and read buttons at the end of the row, and no heading for each day |
 | **Articles** | Clear text on a plain page, blue links, and no duplicate preview image or download link beside the player |
@@ -57,13 +57,18 @@ Set **Automatic dark mode** in **Settings → Display**:
 
 ## Change the colours
 
-Every colour is a variable at the top of [`kumovision.css`](kumovision.css), once for dark and once for light.
+Every colour is a variable at the top of [`kumovision.css`](kumovision.css), once for light, once for dark and once for the sidebar.
 To change one without editing the theme, enable the **User CSS** extension that comes with FreshRSS and set it there, for example:
 
 ```css
 /* Light */
 :root {
   --kumo-accent: #17683c;
+}
+
+/* Sidebar */
+.aside {
+  --kumo-accent: #7fd6a4;
 }
 
 /* Dark */
