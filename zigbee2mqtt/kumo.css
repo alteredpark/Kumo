@@ -1,0 +1,59 @@
+/* Kumo theme for Zigbee2MQTT, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark and light; replaces the "dark" and "light" themes, the other themes stay as they are. */
+
+:root:not([data-theme]),
+:root[data-theme="light"] {
+  --color-base-100: #FFFFFF;
+  --color-base-200: #F4F6FB;
+  --color-base-300: #E3E8F3;
+  --color-base-content: #0B1020;
+  --color-primary: #0D41AA;
+  --color-primary-content: #FFFFFF;
+  --color-secondary: #525A70;
+  --color-secondary-content: #FFFFFF;
+  --color-neutral: #0D41AA;
+  --color-neutral-content: #FFFFFF;
+  --color-accent: #0D41AA;
+  --color-accent-content: #FFFFFF;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5625rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    --color-base-100: #0E121C;
+    --color-base-200: #05070D;
+    --color-base-300: #171C2A;
+    --color-base-content: #F2F4FA;
+    --color-primary: #8FA6F0;
+    --color-primary-content: #05070D;
+    --color-secondary: #A7AFC4;
+    --color-secondary-content: #05070D;
+    --color-accent: #8FA6F0;
+    --color-accent-content: #05070D;
+    --color-neutral: #171C2A;
+    --color-neutral-content: #F2F4FA;
+    --radius-selector: 0.375rem;
+    --radius-field: 0.375rem;
+    --radius-box: 0.5625rem;
+  }
+}
+
+:root[data-theme="dark"] {
+  --color-base-100: #0E121C;
+  --color-base-200: #05070D;
+  --color-base-300: #171C2A;
+  --color-base-content: #F2F4FA;
+  --color-primary: #8FA6F0;
+  --color-primary-content: #05070D;
+  --color-secondary: #A7AFC4;
+  --color-secondary-content: #05070D;
+  --color-accent: #8FA6F0;
+  --color-accent-content: #05070D;
+  --color-neutral: #171C2A;
+  --color-neutral-content: #F2F4FA;
+  --radius-selector: 0.375rem;
+  --radius-field: 0.375rem;
+  --radius-box: 0.5625rem;
+}

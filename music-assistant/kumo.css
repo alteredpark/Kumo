@@ -1,0 +1,105 @@
+/* Kumo theme for Music Assistant, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark and light. */
+
+:root {
+  --radius: 0.5625rem;
+  --background: #F4F6FB;
+  --foreground: #0B1020;
+  --card: #FFFFFF;
+  --card-foreground: #0B1020;
+  --popover: #FFFFFF;
+  --popover-foreground: #0B1020;
+  --primary: #0D41AA;
+  --primary-foreground: #FFFFFF;
+  --secondary: #E8ECF6;
+  --secondary-foreground: #0B1020;
+  --muted: #E8ECF6;
+  --muted-foreground: #525A70;
+  --accent: #E8ECF6;
+  --accent-foreground: #0B1020;
+  --border: #D5DCEC;
+  --input: #D5DCEC;
+  --ring: #0D41AA;
+  --chart-1: #0D41AA;
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #0B1020;
+  --sidebar-primary: #0D41AA;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #E8ECF6;
+  --sidebar-accent-foreground: #0B1020;
+  --sidebar-border: #D5DCEC;
+  --sidebar-ring: #0D41AA;
+}
+
+.dark {
+  --background: #05070D;
+  --foreground: #F2F4FA;
+  --card: #0E121C;
+  --card-foreground: #F2F4FA;
+  --popover: #171C2A;
+  --popover-foreground: #F2F4FA;
+  --primary: #8FA6F0;
+  --primary-foreground: #05070D;
+  --secondary: #171C2A;
+  --secondary-foreground: #F2F4FA;
+  --muted: #171C2A;
+  --muted-foreground: #A7AFC4;
+  --accent: #1F2638;
+  --accent-foreground: #F2F4FA;
+  --border: #2A3450;
+  --input: #2A3450;
+  --ring: #8FA6F0;
+  --chart-1: #8FA6F0;
+  --sidebar: #0E121C;
+  --sidebar-foreground: #F2F4FA;
+  --sidebar-primary: #8FA6F0;
+  --sidebar-primary-foreground: #05070D;
+  --sidebar-accent: #171C2A;
+  --sidebar-accent-foreground: #F2F4FA;
+  --sidebar-border: #2A3450;
+  --sidebar-ring: #8FA6F0;
+}
+
+/* The same colours for the parts built with Vuetify, which takes them as rgb triplets */
+.v-theme--light {
+  --v-theme-background: 244, 246, 251 !important;
+  --v-theme-surface: 255, 255, 255 !important;
+  --v-theme-primary: 13, 65, 170 !important;
+  --v-theme-on-primary: 255, 255, 255 !important;
+  --v-theme-overlay: 255, 255, 255 !important;   /* player bar */
+}
+
+.v-theme--dark {
+  --v-theme-background: 5, 7, 13 !important;
+  --v-theme-surface: 14, 18, 28 !important;
+  --v-theme-primary: 143, 166, 240 !important;
+  --v-theme-on-primary: 5, 7, 13 !important;
+  --v-theme-overlay: 14, 18, 28 !important;   /* player bar */
+}
+
+/* Sign-in and first-run pages: they follow the device, not the theme setting */
+.login-background {
+  --fg: #0B1020 !important;
+  --background: #F4F6FB !important;
+  --panel: #FFFFFF !important;
+  --primary: #0D41AA !important;
+  --text-secondary: #525A70 !important;
+  --text-tertiary: #6B748C !important;
+  --border: #D5DCEC !important;
+  --input-bg: #F4F6FB !important;
+  --input-focus-bg: #FFFFFF !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  .login-background {
+    --fg: #F2F4FA !important;
+    --background: #05070D !important;
+    --panel: #0E121C !important;
+    --primary: #0D41AA !important;
+    --text-secondary: #A7AFC4 !important;
+    --text-tertiary: #7F88A3 !important;
+    --border: #2A3450 !important;
+    --input-bg: #171C2A !important;
+    --input-focus-bg: #1F2638 !important;
+  }
+}

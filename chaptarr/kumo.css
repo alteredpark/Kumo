@@ -1,0 +1,102 @@
+/* Kumo theme for Chaptarr, by alteredpark: https://github.com/alteredpark/Kumo
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark, whichever theme is chosen in its settings. */
+
+:root {
+  color-scheme: dark;
+  --textColor: #F2F4FA !important;
+  --defaultColor: #F2F4FA !important;
+  --linkColor: #F2F4FA !important;
+  --sidebarColor: #F2F4FA !important;
+  --toolbarColor: #F2F4FA !important;
+  --toolbarLabelColor: #F2F4FA !important;
+  --defaultButtonTextColor: #F2F4FA !important;
+  --menuItemColor: #F2F4FA !important;
+  --alertDangerColor: #F2F4FA !important;
+  --alertInfoColor: #F2F4FA !important;
+  --alertSuccessColor: #F2F4FA !important;
+  --alertWarningColor: #F2F4FA !important;
+  --calendarTextDim: #F2F4FA !important;
+  --calendarTextDimAlternate: #F2F4FA !important;
+  --helpTextColor: #A7AFC4 !important;
+  --darkGray: #A7AFC4 !important;
+  --gray: #A7AFC4 !important;
+  --lightGray: #A7AFC4 !important;
+  --iconButtonHoverColor: #A7AFC4 !important;
+  --modalCloseButtonHoverColor: #A7AFC4 !important;
+  --disabledColor: #7F88A3 !important;
+  --dimColor: #7F88A3 !important;
+  --disabledLabelColor: #7F88A3 !important;
+  --iconButtonDisabledColor: #7F88A3 !important;
+  --disabledInputColor: #7F88A3 !important;
+  --primaryColor: #8FA6F0 !important;
+  --infoColor: #8FA6F0 !important;
+  --chaptarrRed: #8FA6F0 !important;
+  --themeRed: #8FA6F0 !important;
+  --themeAlternateRed: #8FA6F0 !important;
+  --linkHoverColor: #8FA6F0 !important;
+  --menuItemHoverColor: #8FA6F0 !important;
+  --toobarButtonHoverColor: #8FA6F0 !important;
+  --toobarButtonSelectedColor: #8FA6F0 !important;
+  --inputFocusBorderColor: #8FA6F0 !important;
+  --sliderAccentColor: #8FA6F0 !important;
+  --selectedColor: #8FA6F0 !important;
+  --pageBackground: #05070D !important;
+  --pageHeaderBackgroundColor: #0E121C !important;
+  --sidebarBackgroundColor: #0E121C !important;
+  --modalBackgroundColor: #0E121C !important;
+  --cardCenterBackgroundColor: #0E121C !important;
+  --inputReadOnlyBackgroundColor: #0E121C !important;
+  --popoverBodyBackgroundColor: #0E121C !important;
+  --calendarBackgroundColor: #0E121C !important;
+  --addSeriesBackgroundColor: #0E121C !important;
+  --seriesBackgroundColor: #0E121C !important;
+  --searchIconContainerBackgroundColor: #0E121C !important;
+  --collapseButtonBackgroundColor: #0E121C !important;
+  --episodesBackgroundColor: #0E121C !important;
+  --logEventsBackgroundColor: #0E121C !important;
+  --pageFooterBackgroud: #0E121C !important;   /* spelled like this in Chaptarr */
+  --sidebarActiveBackgroundColor: #171C2A !important;
+  --toolbarBackgroundColor: #171C2A !important;
+  --toolbarMenuItemBackgroundColor: #171C2A !important;
+  --cardBackgroundColor: #171C2A !important;
+  --cardAlternateBackgroundColor: #171C2A !important;
+  --inputBackgroundColor: #171C2A !important;
+  --popoverTitleBackgroundColor: #171C2A !important;
+  --seasonBackgroundColor: #171C2A !important;
+  --calendarTodayBackgroundColor: #171C2A !important;
+  --themeDarkColor: #171C2A !important;
+  --alertInfoBackgroundColor: #171C2A !important;
+  --toolbarMenuItemHoverBackgroundColor: #1F2638 !important;
+  --defaultBackgroundColor: #1F2638 !important;
+  --menuItemHoverBackgroundColor: #1F2638 !important;
+  --inputHoverBackgroundColor: #1F2638 !important;
+  --inputSelectedBackgroundColor: #1F2638 !important;
+  --themeLightColor: #1F2638 !important;
+  --popoverTitleBackgroundInverseColor: #1F2638 !important;
+  --tableRowHoverBackgroundColor: #1F2638 !important;
+  --progressBarBackgroundColor: #1F2638 !important;
+  --borderColor: #2A3450 !important;
+  --defaultBorderColor: #2A3450 !important;
+  --defaultHoverBackgroundColor: #2A3450 !important;
+  --popoverTitleBorderColor: #2A3450 !important;
+  --popoverArrowBorderColor: #2A3450 !important;
+  --popoverTitleBorderInverseColor: #2A3450 !important;
+  --popoverArrowBorderInverseColor: #2A3450 !important;
+  --calendarBorderColor: #2A3450 !important;
+  --alertInfoBorderColor: #2A3450 !important;
+  --scrollbarBackgroundColor: #2A3450 !important;
+  --themeDarkRed: #2A3450 !important;
+  --inputBorderColor: #56607E !important;
+  --defaultHoverBorderColor: #56607E !important;
+  --scrollbarHoverBackgroundColor: #56607E !important;
+  --primaryBackgroundColor: #0D41AA !important;
+  --primaryBorderColor: #0D41AA !important;
+  --primaryHoverBackgroundColor: #0A3388 !important;
+  --primaryHoverBorderColor: #0A3388 !important;
+  --inputBoxShadowColor: transparent !important;
+  --cardShadowColor: transparent !important;
+}
+
+/* 9px corners for panels and dialogs, 6px for controls inside them */
+[class*="Modal-modal-"], [class*="ModalContent-modalContent-"], [class*="Card-card-"] { border-radius: 9px !important; }
+[class*="Button-button-"], [class*="TextInput-input-"], [class*="SelectInput-select-"], [class*="EnhancedSelectInput-enhancedSelect-"], [class*="Menu-menuContent-"], [class*="Alert-alert-"] { border-radius: 6px !important; }
