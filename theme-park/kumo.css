@@ -1,6 +1,7 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 /* Kumo theme for the apps styled by theme.park, by alteredpark: https://github.com/alteredpark/Kumo
    Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D.
-   A theme option for theme.park (https://theme-park.dev), which supplies the base stylesheets. Dark. */
+   A theme option for theme.park (https://theme-park.dev), which supplies the base stylesheets. Dark; qBittorrent also light. */
 
 :root {
   --main-bg-color: #05070D;
@@ -63,25 +64,386 @@
   --transparency-dark-60: rgba(143, 166, 240, .16);
 }
 
-/* SABnzbd: its own grey top bar, and white text on the light accent */
-.navbar.navbar-inverse.main-navbar { background: #0E121C !important; border: 1px solid #2A3450 !important; }
-body .col2 > h3, body nav.navbar.navbar-default ul.nav.navbar-nav > li > a.active, body nav.navbar.navbar-default ul.nav.navbar-nav > li > a.active:hover { background-color: #0D41AA !important; color: #FFFFFF !important; }
+/* SABnzbd (Glitter, Night or Auto): laid out like Kumo's Homepage. Every rule is limited to SABnzbd's pages
+   (the ones with its top bar), so the other apps that share this file are not touched. Panels are cards #171C2A with no border,
+   buttons and inputs one step up (#1F2638 / #0E121C), and the only blue fill is the selected tab. */
+:root { --clr-surface-alt: #171C2A !important; --clr-toggle-active: #0D41AA !important; --clr-toggle-inactive: #2A3450 !important; }   /* switches: on = the fill blue, off = the line colour */
+body:has(.main-navbar), body:has(nav.navbar-default) { font-family: "Inter", "Noto Sans", system-ui, sans-serif !important; -webkit-font-smoothing: antialiased; }
+/* Main page top bar: the same as the settings pages, one bar the full width of the window, flush with the top, 62px high */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) div.container.main-navbar, body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.navbar-inverse.main-navbar { margin-top: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.navbar-inverse.main-navbar { background: #0E121C !important; border: 0 !important; border-radius: 0 !important; min-height: 62px !important; padding: 6px 0 !important; box-shadow: none !important; border-image: conic-gradient(#0E121C 0 0) fill 0 / 0 / 0 100vmax !important; }   /* colour stretched sideways only, so menus can still drop below the bar */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.navbar-default { background: #0E121C !important; border: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.navbar-default ul.nav.navbar-nav > li > a { margin: 11px 2px !important; padding: 0 14px !important; height: 40px !important; line-height: 40px !important; border-radius: 6px !important; color: #F2F4FA !important; background: transparent !important; box-shadow: none !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.navbar-default ul.nav.navbar-nav > li > a:hover { background: #171C2A !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.navbar-default ul.nav.navbar-nav > li > a.active, body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.navbar-default ul.nav.navbar-nav > li > a.active:hover { background: #0D41AA !important; color: #FFFFFF !important; font-weight: 600 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher .nav-tabs { display: flex !important; width: fit-content; gap: 2px; padding: 4px !important; background: #0E121C !important; border: 0 !important; border-radius: 9px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher .nav-tabs > li > a { margin: 0 !important; padding: 6px 16px !important; border: 0 !important; border-radius: 6px !important; background: transparent !important; color: #F2F4FA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher .nav-tabs > li > a:hover { background: #171C2A !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher .nav-tabs > li.active > a, body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher .nav-tabs > li.active > a:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher .nav-tabs > li.active > a:focus { background: #0D41AA !important; color: #FFFFFF !important; font-weight: 600 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .badge { background-color: #2A3450 !important; color: #F2F4FA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .nav-tabs > li.active > a .badge { background-color: rgba(255, 255, 255, .2) !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-tab, body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-tab, body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-messages, body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .section { background: #171C2A !important; border: 0 !important; border-radius: 9px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .section table, body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .section tr, body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-tab table, body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-tab tr, body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-tab table, body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-tab tr, body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-messages table, body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-messages td { background: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .table-striped > tbody > tr:nth-of-type(odd), body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-table > tbody > tr:nth-of-type(odd), body:is(:has(.main-navbar), :has(nav.navbar-default)) .catTable > tbody > tr:nth-of-type(odd) { background: #1F2638 !important; }
+/* Warnings: rows on the card itself, split by thin lines, not a lighter box inside the card */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-messages table { margin: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-messages tr, body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-messages td { background: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #queue-messages tr + tr td { border-top: 1px solid #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .queue-table > tbody.no-downloads > tr, body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-table > tbody.no-downloads > tr { background: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .queue-table > tbody.no-downloads a.hover-button { color: #8FA6F0 !important; }
+/* Dividers: every line in the settings is one 1px line in the line colour (SABnzbd draws grey row borders and 2px rules) */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .field-pair { background: transparent !important; border: 0 !important; border-bottom: 1px solid #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .field-pair input[type="checkbox"] { margin-top: 0 !important; }   /* switches start level with the boxes in the other rows */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content fieldset > .field-pair:last-child { border-bottom: 0 !important; padding-bottom: 9px !important; }   /* no line under the last row of a card */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content hr { border: 0 !important; border-top: 1px solid #2A3450 !important; height: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .col2 > h3 { background: transparent !important; color: #8FA6F0 !important; font-weight: 600 !important; border: 0 !important; padding-left: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), body:is(:has(.main-navbar), :has(nav.navbar-default)) select, body:is(:has(.main-navbar), :has(nav.navbar-default)) textarea, body:is(:has(.main-navbar), :has(nav.navbar-default)) .form-control:not(.advanced-button) { background-color: #0E121C !important; border: 1px solid #2A3450 !important; color: #F2F4FA !important; border-radius: 6px !important; box-shadow: none !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn-default, body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn-default:focus, body:is(:has(.main-navbar), :has(nav.navbar-default)) .navbar-btn { background: #1F2638 !important; border: 1px solid #2A3450 !important; color: #F2F4FA !important; box-shadow: none !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn-default:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn-default:active, body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn-default.active, body:is(:has(.main-navbar), :has(nav.navbar-default)) .open > .dropdown-toggle.btn-default { background: #2A3450 !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn-default .glyphicon, body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn-default .fa, body:is(:has(.main-navbar), :has(nav.navbar-default)) .navbar-btn .glyphicon { color: #8FA6F0 !important; }
+/* Settings pages: the same 16px gap under the top menu (62px high) and between every card */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content.container { padding-top: 78px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .colmask { margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .section { margin-top: 0 !important; margin-bottom: 16px !important; }
+/* Tooltips: a raised card with a thin border, in place of Bootstrap's black box; the icons in the top bar keep the accent on hover */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .tooltip, body:is(:has(.main-navbar), :has(nav.navbar-default)) .tooltip.in { opacity: 1 !important; background: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .tooltip-inner { background: #1F2638 !important; color: #F2F4FA !important; border: 1px solid #2A3450 !important; border-radius: 6px !important; padding: 6px 10px !important; box-shadow: 0 4px 12px rgba(0, 0, 0, .5) !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .tooltip.top .tooltip-arrow { border-top-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .tooltip.bottom .tooltip-arrow { border-bottom-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .tooltip.left .tooltip-arrow { border-left-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .tooltip.right .tooltip-arrow { border-right-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a:focus, body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a:hover .glyphicon { color: #A9BBF5 !important; background: transparent !important; }
+/* Main page (normal and compact layout): the tab bar lines up with the cards, 16px under the top bar and 16px above the queue card */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) div.container.main-navbar, body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar.main-navbar { margin-bottom: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher { margin-top: 16px !important; margin-bottom: 0 !important; }   /* also in Glitter's compact layout */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .history-queue-swicher .nav-tabs { margin-left: 0 !important; margin-bottom: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-content { padding-top: 16px !important; }
+/* The RSS icon in the top bar: drawn in the accent like the other icons, not white on its own square */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .rss-icon-svg .rss-button { fill: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .rss-icon-svg .rss-symbol { fill: #8FA6F0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar a:hover .rss-icon-svg .rss-symbol { fill: #A9BBF5 !important; }
+/* Settings rows: half the padding SABnzbd gives them, so the cards are tighter */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .field-pair { padding-top: 7px !important; padding-bottom: 5px !important; }   /* 7px over the line = the text leading under it, so both look the same */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #content .section .col2 { padding-top: 6px !important; padding-bottom: 6px !important; }
+/* Drop-downs: no grey glow when open, the chosen option in the fill blue; the open menu button keeps no square behind it */
+html body:is(:has(.main-navbar), :has(nav.navbar-default)) select:focus, html body:is(:has(.main-navbar), :has(nav.navbar-default)) .form-control.form-control:focus, html body:is(:has(.main-navbar), :has(nav.navbar-default)) input[type="submit"]:focus, html body:is(:has(.main-navbar), :has(nav.navbar-default)) button.btn:focus { box-shadow: none !important; outline: none !important; border-color: #0D41AA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) select option { background-color: #0E121C !important; color: #F2F4FA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) select option:checked { background-color: #0D41AA !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > .open > a, body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > .open > a:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > .open > a:focus { background: transparent !important; color: #A9BBF5 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > .open > a .icon-bar { background-color: #A9BBF5 !important; }
+/* Pop-ups (Add NZB, Status and interface options, Search indexers): darken the page behind, card colours inside */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal-backdrop, body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal-backdrop.in { background: #05070D !important; opacity: .75 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal.fade, body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal.in { background: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal-content { background: #171C2A !important; border: 1px solid #2A3450 !important; border-radius: 9px !important; box-shadow: 0 12px 40px rgba(0, 0, 0, .6) !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal-header, body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal-footer { background: transparent !important; border-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal legend, body:is(:has(.main-navbar), :has(nav.navbar-default)) #content legend { color: #F2F4FA !important; border-bottom: 1px solid #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal .nav-tabs { border-bottom: 1px solid #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal .nav-tabs > li > a { background: transparent !important; color: #A7AFC4 !important; border: 0 !important; border-radius: 6px 6px 0 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal .nav-tabs > li > a:hover { color: #F2F4FA !important; background: #1F2638 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal .nav-tabs > li.active > a, body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal .nav-tabs > li.active > a:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal .nav-tabs > li.active > a:focus { background: #0D41AA !important; color: #FFFFFF !important; font-weight: 600 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .input-group-addon { background: #1F2638 !important; border: 1px solid #2A3450 !important; color: #8FA6F0 !important; }
+/* Notices: dark cards with a coloured edge, in place of Bootstrap's light boxes */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .alert { background: #1F2638 !important; border: 1px solid #2A3450 !important; border-left: 3px solid #8FA6F0 !important; border-radius: 6px !important; color: #F2F4FA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .alert-warning { border-left-color: #F0AD4E !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .alert-danger { border-left-color: #D9534F !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .alert-success { border-left-color: #4CC38A !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .alert a { color: #8FA6F0 !important; }
+/* Menus and the top bar: line colour borders and dividers */
+html body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .btn-default, html body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-btn { border-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .dropdown-menu { background: #171C2A !important; border: 1px solid #2A3450 !important; border-radius: 9px !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .5) !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .dropdown-menu .divider { background-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .dropdown-menu > li > a:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .dropdown-menu > li > a:focus { background: #1F2638 !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .table { border-color: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .modal hr { border: 0 !important; border-top: 1px solid #2A3450 !important; height: 0 !important; }
+html body:is(:has(.main-navbar), :has(nav.navbar-default)) .form-control, html body:is(:has(.main-navbar), :has(nav.navbar-default)) select.form-control, html body:is(:has(.main-navbar), :has(nav.navbar-default)) #content select, html body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn.btn-default:not(.saveButton) { border-color: #2A3450 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .input-group { background: transparent !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .advanced-buttonSeperator { background: #2A3450 !important; }
+/* Top bar icons: all 18px high, centred on the same line */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a .glyphicon { font-size: 18px !important; line-height: 18px !important; top: 0 !important; vertical-align: middle !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a .nzbsearch-icon-svg, body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a .rss-icon-svg { width: 18px !important; height: 18px !important; margin: 0 !important; vertical-align: middle !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a .icon-bar { width: 20px !important; height: 3px !important; border-radius: 2px !important; }
+/* Settings pages: the logo centred in the 62px bar, as on the main page (SABnzbd sets it 6px high there) */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) nav.navbar-default .navbar-logo { display: flex !important; align-items: center !important; height: 62px !important; margin-top: 0 !important; margin-bottom: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+/* Top bar icons, sized by eye so they look the same: the solid circle a little smaller, the search glass a little bigger */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a .glyphicon-plus-sign { font-size: 16px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a .nzbsearch-icon-svg { width: 20px !important; height: 20px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-nav > li > a .rss-icon-svg { width: 22px !important; height: 22px !important; }   /* its symbol fills 3/4 of the box: about 17px, like the others */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-right > li.main-menu-link > a .icon-bar { width: 18px !important; height: 2.5px !important; }
+/* Top bar: buttons, the speed box and the icons all centred on the middle of the 50px bar, in normal and compact layout */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .btn-group > .btn-group { display: flex !important; align-items: center !important; height: 50px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-btn { margin-top: 0 !important; margin-bottom: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-right > li > a { display: flex !important; align-items: center !important; height: 50px !important; padding-top: 0 !important; padding-bottom: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-right > li.main-menu-link > a { flex-direction: column !important; justify-content: center !important; gap: 4px; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-navbar .navbar-right > li.main-menu-link > a .icon-bar { margin: 0 !important; display: block !important; }
+/* History toolbar: switches that are on (Show Archive, Show Failed) get the blue fill and a white icon, in place of SABnzbd's green and red;
+   the count is a slate label, the page numbers are dark buttons with the current page in blue, and tick boxes are dark */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .hover-button { display: inline-flex !important; align-items: center; justify-content: center; min-width: 30px; height: 30px; border-radius: 6px !important; color: #8FA6F0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .hover-button:hover { background: #1F2638 !important; color: #A9BBF5 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .archive-icon { fill: currentColor !important; width: 16px; height: 16px; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .history-options-show-failed, body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .history-options-show-failed:hover { background: #0D41AA !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .history-options-show-failed .archive-icon { fill: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .label, body:is(:has(.main-navbar), :has(nav.navbar-default)) #history-options .badge { background-color: #2A3450 !important; color: #F2F4FA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li > a, body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li > span, body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li > span:hover { background: #1F2638 !important; border: 1px solid #2A3450 !important; color: #F2F4FA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li > a:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li > a:focus { background: #2A3450 !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li.active > a, body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li.active > span, body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li.active > a:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .pagination > li.active > span:hover { background: #0D41AA !important; border-color: #0D41AA !important; color: #FFFFFF !important; font-weight: 600 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-content input[type="checkbox"] { appearance: none !important; -webkit-appearance: none !important; width: 16px !important; height: 16px !important; margin: 0 !important; vertical-align: middle; background: #0E121C !important; border: 1px solid #56607E !important; border-radius: 4px !important; cursor: pointer; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .main-content input[type="checkbox"]:checked { background: #0D41AA url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat !important; border-color: #0D41AA !important; }
+/* Main menu: the "On queue finish" drop-down lines up with the menu items (20px in) instead of running edge to edge;
+   drop-downs ask the browser for its dark list and the Kumo blue as the highlight */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .menu-options > li > select.form-control { width: calc(100% - 40px) !important; margin: 4px 20px 10px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .menu-options .dropdown-header { color: #A7AFC4 !important; padding-left: 20px !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) select { color-scheme: dark; accent-color: #0D41AA; }
+/* Lists you pick several from (Affected Categories): the chosen rows in the fill blue, not the system highlight, and a thin border */
+html body:is(:has(.main-navbar), :has(nav.navbar-default)) select[multiple], html body:is(:has(.main-navbar), :has(nav.navbar-default)) select[multiple]:focus { border: 1px solid #2A3450 !important; outline: none !important; box-shadow: none !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) select[multiple]:focus { border-color: #0D41AA !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) select[multiple] option { color: #F2F4FA !important; border-radius: 0 !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) select[multiple] option:checked, body:is(:has(.main-navbar), :has(nav.navbar-default)) select[multiple]:focus option:checked { background: #0D41AA linear-gradient(#0D41AA, #0D41AA) !important; color: #FFFFFF !important; -webkit-text-fill-color: #FFFFFF; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) select:focus, body:is(:has(.main-navbar), :has(nav.navbar-default)) input:focus, body:is(:has(.main-navbar), :has(nav.navbar-default)) textarea:focus { outline: none !important; border-color: #0D41AA !important; }
+/* Server priority labels: one colour, in place of SABnzbd's green, teal and so on per priority */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .label.label-primary[style*="background-color"] { background-color: #2A3450 !important; color: #F2F4FA !important; }
+/* Save Changes is the one main action: the fill blue, in place of theme.park's green when it is pointed at or clicked */
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn.btn-default.saveButton, body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn.btn-default.saveButton:focus { background: #0D41AA !important; border-color: #0D41AA !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn.btn-default.saveButton:hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn.btn-default.saveButton:active { background: #0A3388 !important; border-color: #0A3388 !important; color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .btn.btn-default.saveButton .glyphicon { color: #FFFFFF !important; }
+body:is(:has(.main-navbar), :has(nav.navbar-default)) .form-control.advanced-button.config-hover, body:is(:has(.main-navbar), :has(nav.navbar-default)) .form-control.advanced-button.config-hover:hover { background: #1F2638 !important; border: 1px solid #2A3450 !important; border-radius: 6px !important; color: #F2F4FA !important; }
 
-/* qBittorrent: selected rows, icons and lines use its own blue and grey */
-:root {
-  --color-accent-blue: #8FA6F0 !important;
-  --color-text-blue: #8FA6F0 !important;
-  --color-background-blue: #0D41AA !important;
-  --color-background-hover: #1F2638 !important;
-  --color-background-popup: #171C2A !important;
-  --color-border-blue: #0D41AA !important;
-  --color-border-default: #2A3450 !important;
+/* qBittorrent (5.x web UI): laid out like the SABnzbd theme, in dark and light. qBittorrent marks dark mode with
+   class="dark" on <html> (Options, Behaviour, Color scheme: Auto follows the system). Top bar and sidebar on the frame colour,
+   cards one step up, lines in the line colour; the only blue fills are selections (filter, row, tab).
+   Every rule is limited to qBittorrent's pages (the main page and the pages inside its dialogs all link qbittorrent-base.css),
+   so the other apps that share this file are not touched. */
+html:has(link[href*="qbittorrent-base.css"]) {
+  --kq-page: #05070D; --kq-frame: #0E121C; --kq-card: #171C2A; --kq-raised: #1F2638; --kq-line: #2A3450; --kq-line-strong: #56607E;
+  --kq-text: #F2F4FA; --kq-soft: #A7AFC4; --kq-accent: #8FA6F0; --kq-fill: #0D41AA; --kq-on-fill: #FFFFFF;
+  --color-accent-blue: var(--kq-accent) !important;
+  --color-text-blue: var(--kq-accent) !important;
+  --color-text-default: var(--kq-text) !important;
+  --color-background-blue: var(--kq-fill) !important;
+  --color-background-default: var(--kq-raised) !important;
+  --color-background-primary: var(--kq-page) !important;
+  --color-background-hover: var(--kq-raised) !important;
+  --color-background-popup: var(--kq-card) !important;
+  --color-border-blue: var(--kq-fill) !important;
+  --color-border-default: var(--kq-line) !important;
+  --kq-icon: brightness(0) saturate(100%) invert(66%) sepia(13%) saturate(1335%) hue-rotate(190deg) brightness(98%) contrast(92%);   /* turns a one-colour icon into the accent colour */
+  --kq-icon-white: brightness(0) invert(1);
 }
+/* Light: the Kumo light colours, and theme.park's own colours turned light for this page only */
+html:has(link[href*="qbittorrent-base.css"]):not(.dark) {
+  --kq-page: #F4F6FB; --kq-frame: #FFFFFF; --kq-card: #FFFFFF; --kq-raised: #E5EAF6; --kq-line: #C9D2E6; --kq-line-strong: #7F8BAC;
+  --kq-text: #0B1020; --kq-soft: #434D6B; --kq-accent: #0D41AA;
+  --kq-icon: brightness(0) saturate(100%) invert(15%) sepia(100%) saturate(2322%) hue-rotate(216deg) brightness(101%) contrast(98%);
+  --main-bg-color: #F4F6FB !important; --modal-bg-color: #FFFFFF !important; --modal-header-color: #FFFFFF !important; --modal-footer-color: #FFFFFF !important;
+  --drop-down-menu-bg: #FFFFFF !important; --text: #0B1020 !important; --text-hover: #0B1020 !important; --text-muted: #434D6B !important;
+  --link-color: #0D41AA !important; --link-color-hover: #0A3388 !important; --accent-color: 13, 65, 170 !important; --label-text-color: #FFFFFF !important;
+  --transparency-dark-05: rgba(11, 16, 32, .03) !important; --transparency-dark-10: rgba(11, 16, 32, .05) !important; --transparency-dark-15: rgba(11, 16, 32, .07) !important;
+  --transparency-dark-25: rgba(11, 16, 32, .09) !important; --transparency-dark-35: rgba(11, 16, 32, .11) !important; --transparency-dark-40: rgba(11, 16, 32, .13) !important;
+  --transparency-dark-45: rgba(11, 16, 32, .13) !important; --transparency-dark-50: rgba(11, 16, 32, .15) !important; --transparency-dark-55: rgba(11, 16, 32, .15) !important;
+  --transparency-dark-60: rgba(11, 16, 32, .15) !important;
+  --transparency-light-05: rgba(11, 16, 32, .03) !important; --transparency-light-10: rgba(11, 16, 32, .05) !important; --transparency-light-15: rgba(11, 16, 32, .07) !important;
+  --transparency-light-20: rgba(11, 16, 32, .09) !important; --transparency-light-25: rgba(11, 16, 32, .11) !important; --transparency-light-30: rgba(11, 16, 32, .13) !important;
+  --transparency-light-35: rgba(11, 16, 32, .15) !important; --transparency-light-40: rgba(11, 16, 32, .17) !important; --transparency-light-45: rgba(11, 16, 32, .19) !important;
+  --transparency-light-50: rgba(11, 16, 32, .21) !important;
+}
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar > ul > li > a:hover, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar > ul > li > a.focus { background: var(--kq-raised) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopHeader { background: var(--kq-frame) !important; border-bottom: 1px solid var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar { background: transparent !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar ul ul, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .contextMenu { background: var(--kq-card) !important; border: 1px solid var(--kq-line) !important; border-radius: 9px !important; box-shadow: 0 8px 24px rgba(0, 0, 0, .5) !important; padding: 4px 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar ul ul a, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .contextMenu a { color: var(--kq-text) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar ul ul a:hover, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .contextMenu a:hover, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .contextMenu li:hover > a { background: var(--kq-raised) !important; color: var(--kq-on-fill) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar li.divider, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .contextMenu .separator { border-color: var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #Filters { background: var(--kq-frame) !important; border-right: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #filtersColumn_handle { background: var(--kq-frame) !important; border: 0 !important; box-shadow: inset -1px 0 var(--kq-line) !important; }   /* the 8px drag strip: sidebar colour, one 1px line like the status bar's */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #Filters .filterTitle { color: var(--kq-accent) !important; font-weight: 600 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #Filters .filterList > li { margin: 1px 8px !important; border-radius: 6px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #Filters .filterList > li > .link { border-radius: 6px !important; }   /* the selected row's blue is drawn here too: round it the same */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #Filters .filterList > li:hover { background: var(--kq-raised) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #Filters .filterList > li.selectedFilter { background: var(--kq-fill) !important; color: var(--kq-on-fill) !important; font-weight: 600 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #transferList, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #torrentsTableDiv { background: var(--kq-page) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTableFixedHeaderDiv th, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable th { background: var(--kq-card) !important; color: var(--kq-text) !important; border-color: var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable tbody tr { background: transparent !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTableDiv.altRowColors .dynamicTable tbody tr:nth-child(odd) { background: var(--kq-frame) !important; }   /* stripes: frame colour on page colour, in dark and light */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable tbody tr:hover { background: var(--kq-raised) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable tbody tr.selected, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable tbody tr.selected:hover { background: var(--kq-fill) !important; color: var(--kq-on-fill) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_header { background: var(--kq-frame) !important; border-top: 1px solid var(--kq-line) !important; border-bottom: 1px solid var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel { background: var(--kq-frame) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .tab-menu li a, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesTabs a { color: var(--kq-soft) !important; border-radius: 6px !important; background: transparent !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .tab-menu li a:hover { background: var(--kq-raised) !important; color: var(--kq-text) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .tab-menu li.selected a, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesTabs li.selected a { background: var(--kq-fill) !important; color: var(--kq-on-fill) !important; font-weight: 600 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mainWindowTabs { background: transparent !important; padding: 0 !important; margin-top: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body fieldset { border: 1px solid var(--kq-line) !important; border-radius: 9px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body legend { color: var(--kq-accent) !important; font-weight: 600 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #progress, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #availability { border-color: var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopFooterWrapper, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopFooter { background: var(--kq-frame) !important; border-top: 1px solid var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="text"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="search"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="password"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="number"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body select, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body textarea { background-color: var(--kq-frame) !important; border: 1px solid var(--kq-line) !important; border-radius: 6px !important; color: var(--kq-text) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input:focus, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body select:focus, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body textarea:focus { outline: none !important; border-color: var(--kq-fill) !important; box-shadow: none !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="checkbox"] { appearance: none !important; -webkit-appearance: none !important; width: 14px !important; height: 14px !important; background: var(--kq-frame) !important; border: 1px solid var(--kq-line-strong) !important; border-radius: 4px !important; vertical-align: -2px; cursor: pointer; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="checkbox"]:checked { background: var(--kq-fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 11px no-repeat !important; border-color: var(--kq-fill) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mocha { border-radius: 9px !important; overflow: hidden; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContentBorder { border-color: var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaTitlebar, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mocha .mochaTitlebar { background: var(--kq-frame) !important; border-bottom: 1px solid var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mocha .mochaContentWrapper, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mocha .mochaContent { background: var(--kq-card) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .tooltip, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .tip { background: var(--kq-raised) !important; color: var(--kq-text) !important; border: 1px solid var(--kq-line) !important; border-radius: 6px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body hr { border: 0 !important; border-top: 1px solid var(--kq-line) !important; background: transparent !important; }
 
-/* SABnzbd: striped rows on the settings pages, the selected tab of the Night scheme, and the counters */
-:root { --clr-surface-alt: #171C2A !important; }
-body .nav-tabs > li.active > a, body .nav-tabs > li.active > a:hover, body .nav-tabs > li.active > a:focus { background: #0D41AA !important; color: #FFFFFF !important; border-color: #0D41AA !important; }
-body .badge { background-color: #2A3450 !important; color: #F2F4FA !important; }
+/* qBittorrent: even spacing and alignment */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar { height: 30px !important; display: flex; align-items: center; }   /* File, Edit, View, Tools, Help: room above and below */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar > ul { padding: 0 4px !important; height: auto !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #desktopNavbar > ul > li > a { padding: 4px 12px !important; border-radius: 6px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body td.statusBarSeparator { background-image: linear-gradient(var(--kq-line), var(--kq-line)) !important; background-size: 1px 16px !important; background-position: center !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .filterTitle img { filter: var(--kq-icon) !important; }   /* sidebar chevrons in the heading colour */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable th, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .dynamicTable td { padding-left: 8px !important; padding-right: 8px !important; }   /* column names and values clear of the column lines */
+/* qBittorrent toolbar: Lucide line icons (https://lucide.dev, ISC licence) in the Kumo colours, all one size, even gaps */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar { display: flex !important; align-items: center; gap: 6px; padding: 0 8px 8px 7px !important; margin-top: 0 !important; min-height: 34px; font-size: 0 !important; }   /* font-size 0 hides the two spaces qBittorrent puts before the first icon */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar > * { font-size: 12px; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar > * { flex: none; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #queueingButtons { display: inline-flex !important; align-items: center; gap: 6px; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar #torrentsFilterToolbar { order: 1; margin-left: auto; display: flex; align-items: center; gap: 6px; float: none !important; }   /* filter box and tabs stay on the right */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar #mainWindowTabs { order: 2; margin-left: 10px; float: none !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img.mochaToolButton { width: 22px !important; height: 22px !important; padding: 4px !important; margin: 0 !important; border-radius: 6px; box-sizing: content-box; vertical-align: middle; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar a:hover img.mochaToolButton, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar label:hover img.mochaToolButton { background: var(--kq-raised); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar .divider { background-image: none !important; padding: 0 !important; }   /* "divider" marks the button after a white bar: no bar and no extra gap */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mainWindowTabs img { width: 16px !important; height: 16px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/list-add.svg"] { content: url("../icons/qbittorrent/dark/list-add.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/insert-link.svg"] { content: url("../icons/qbittorrent/dark/insert-link.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/list-remove.svg"] { content: url("../icons/qbittorrent/dark/list-remove.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/torrent-start.svg"] { content: url("../icons/qbittorrent/dark/torrent-start.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/torrent-stop.svg"] { content: url("../icons/qbittorrent/dark/torrent-stop.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-top.svg"] { content: url("../icons/qbittorrent/dark/go-top.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-up.svg"] { content: url("../icons/qbittorrent/dark/go-up.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-down.svg"] { content: url("../icons/qbittorrent/dark/go-down.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-bottom.svg"] { content: url("../icons/qbittorrent/dark/go-bottom.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/torrent-creator.svg"] { content: url("../icons/qbittorrent/dark/torrent-creator.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/configure.svg"] { content: url("../icons/qbittorrent/dark/configure.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/filter-all.svg"] { content: url("../icons/qbittorrent/dark/filter-all.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/edit-find.svg"] { content: url("../icons/qbittorrent/dark/edit-find.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/application-rss.svg"] { content: url("../icons/qbittorrent/dark/application-rss.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/list-add.svg"] { content: url("../icons/qbittorrent/light/list-add.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/insert-link.svg"] { content: url("../icons/qbittorrent/light/insert-link.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/list-remove.svg"] { content: url("../icons/qbittorrent/light/list-remove.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/torrent-start.svg"] { content: url("../icons/qbittorrent/light/torrent-start.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/torrent-stop.svg"] { content: url("../icons/qbittorrent/light/torrent-stop.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-top.svg"] { content: url("../icons/qbittorrent/light/go-top.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-up.svg"] { content: url("../icons/qbittorrent/light/go-up.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-down.svg"] { content: url("../icons/qbittorrent/light/go-down.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/go-bottom.svg"] { content: url("../icons/qbittorrent/light/go-bottom.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/torrent-creator.svg"] { content: url("../icons/qbittorrent/light/torrent-creator.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/configure.svg"] { content: url("../icons/qbittorrent/light/configure.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/filter-all.svg"] { content: url("../icons/qbittorrent/light/filter-all.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/edit-find.svg"] { content: url("../icons/qbittorrent/light/edit-find.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#mochaToolbar, #mainWindowTabs) img[src$="images/application-rss.svg"] { content: url("../icons/qbittorrent/light/application-rss.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #torrentsFilterRegexBox + label { background: var(--kq-raised) url("../icons/qbittorrent/dark/regex.svg") center / 16px no-repeat !important; border: 1px solid var(--kq-line) !important; border-radius: 6px !important; width: 28px !important; height: 28px !important; box-sizing: border-box; margin: 0 !important; vertical-align: middle; }   /* regular expressions: raised when off */
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body #torrentsFilterRegexBox + label { background-image: url("../icons/qbittorrent/light/regex.svg") !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #torrentsFilterRegexBox:checked + label { background: var(--kq-fill) url("../icons/qbittorrent/white/regex.svg") center / 16px no-repeat !important; border-color: var(--kq-fill) !important; }   /* blue with a white icon when on */
+/* Filter boxes: the magnifier inside the box, clear of the text */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#torrentsFilterInput, #torrentFilesFilterInput, input[type="search"]) { background-image: url("../icons/qbittorrent/dark/edit-find.svg") !important; background-repeat: no-repeat !important; background-position: 8px center !important; background-size: 14px !important; padding-left: 28px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#torrentsFilterInput, #torrentFilesFilterInput, input[type="search"]) { background-image: url("../icons/qbittorrent/light/edit-find.svg") !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #torrentFilesFilterInput { height: 24px !important; margin: 0 !important; line-height: 22px !important; }
+/* Units after a box (minutes, KiB/s): a gap, and on the same line as the number */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContent td > :is(input[type="text"], input[type="number"]) { vertical-align: baseline !important; margin-right: 6px !important; }
+/* Number boxes: the up and down arrows at the end of the box */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="number"] { padding-right: 3px !important; color-scheme: dark; }   /* arrows in line with the drop-down chevrons */
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body input[type="number"] { color-scheme: light; }
+/* Windows: room under the last button, and no line along the bottom */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mocha .mochaContent { padding-bottom: 18px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContentBorder { border-bottom: 0 !important; }
+/* Toolbar: the same 14px between every icon. Each Lucide shape leaves a different margin inside its box, so each icon is pulled in by its own margin */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/list-add.svg"] { margin: 0 -2.75px 0 -2.75px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/insert-link.svg"] { margin: 0 -1.83px 0 -1.83px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/list-remove.svg"] { margin: 0 -1.83px 0 -1.83px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/torrent-start.svg"] { margin: 0 -1.83px 0 -3.67px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/torrent-stop.svg"] { margin: 0 -1.83px 0 -1.83px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/go-top.svg"] { margin: 0 -3.67px 0 -3.67px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/go-up.svg"] { margin: 0 -3.67px 0 -3.67px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/go-down.svg"] { margin: 0 -3.67px 0 -3.67px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/go-bottom.svg"] { margin: 0 -3.67px 0 -3.67px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/torrent-creator.svg"] { margin: 0 -0.92px 0 -1.83px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #mochaToolbar img[src$="images/configure.svg"] { margin: 0 -1.83px 0 -1.83px !important; }
+/* Options and the other windows: tab bar without its tinted strip, tabs evenly spaced, icons in the accent colour */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaToolbarWrapper { background: var(--kq-card) !important; border-bottom: 1px solid var(--kq-line) !important; height: auto !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaToolbarWrapper .toolbarTabs { background: transparent !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaToolbarWrapper .mochaToolbar { height: auto !important; padding: 6px 10px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaToolbar .tab-menu { display: flex !important; flex-wrap: wrap; gap: 2px !important; margin: 0 !important; padding: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaToolbar .tab-menu li { margin: 0 !important; padding: 0 !important; float: none !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaToolbar .tab-menu li a { display: flex !important; align-items: center !important; gap: 6px !important; padding: 5px 9px !important; margin: 0 !important; white-space: nowrap; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .tab-menu li a img { filter: var(--kq-icon) !important; margin: 0 !important; vertical-align: middle !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .tab-menu li.selected a img { filter: var(--kq-icon-white) !important; }
+/* Options: taller by default, so less scrolling inside it (it can still be dragged bigger) */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage { min-height: calc(50vh + 320px); min-width: min(calc(50vw + 345px), 860px); }   /* qBittorrent centres the 730 x 681 window, so this keeps it on screen */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage_overlay { height: 100% !important; width: 100% !important; display: flex; flex-direction: column; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage_titleBar { width: auto !important; flex: none; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage_toolbarWrapper { flex: none; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage_contentBorder { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage_contentWrapper { flex: 1 1 auto; height: auto !important; width: auto !important; min-height: 0; }
+/* Text boxes and drop-downs: one height, one colour, text centred */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="text"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="search"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="password"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="number"], :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body select { box-sizing: border-box !important; height: 28px !important; padding: 0 8px !important; line-height: 26px !important; vertical-align: middle !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body select { padding-right: 26px !important; appearance: none !important; -webkit-appearance: none !important; background-image: linear-gradient(45deg, transparent 50%, var(--kq-text) 50%), linear-gradient(135deg, var(--kq-text) 50%, transparent 50%) !important; background-position: calc(100% - 13px) 12px, calc(100% - 9px) 12px !important; background-size: 4px 4px, 4px 4px !important; background-repeat: no-repeat !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContent select { min-width: 15em; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContent td > select:only-child { width: 100%; }   /* drop-downs in one table share one width */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContent td:first-child:has(> label:only-child) { min-width: 13em; padding-right: 6px; }   /* table labels line up with the rows of settings */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContent .formRow > label:first-child:has(+ select, + input[type="text"], + input[type="number"]) { display: inline-block; min-width: 13em; margin-right: 6px; }   /* labels of a row of settings line up their boxes */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .mochaContent .formRow { margin-bottom: 6px !important; min-height: 28px; display: flex; align-items: center; flex-wrap: wrap; column-gap: 0; }
+/* Dialog pages (Add links, Rename, New category and the rest open in a frame): the card colour */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body:not(:has(#desktop)) { background: var(--kq-card) !important; color: var(--kq-text) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body textarea { padding: 6px 8px !important; }
+/* Buttons: raised, like the rest of Kumo; blue only for the main action of a page (Save, Continue, OK) */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(button, input[type="button"], input[type="submit"]) { background: var(--kq-raised) !important; color: var(--kq-text) !important; border: 1px solid var(--kq-line) !important; border-radius: 6px !important; min-height: 28px; padding: 0 12px; box-shadow: none !important; background-image: none !important; cursor: pointer; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(button, input[type="button"], input[type="submit"]):hover:not(:disabled) { border-color: var(--kq-line-strong) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(button, input[type="button"], input[type="submit"]):disabled { opacity: .5; cursor: default; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(input[type="button"][value="Save"], input[type="submit"], button[type="submit"], #submitButton) { background: var(--kq-fill) !important; color: var(--kq-on-fill) !important; border-color: var(--kq-fill) !important; font-weight: 600; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(input[type="button"][value="Save"], input[type="submit"], button[type="submit"], #submitButton):hover { background: #0A3388 !important; border-color: #0A3388 !important; }
+/* Options sections: the same padding inside every section, and the same 12px under the last setting */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage fieldset { padding: 6px 12px 12px !important; margin: 0 0 12px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage fieldset > :last-child:not(fieldset), :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage fieldset > table:last-child tr:last-child > td { margin-bottom: 0 !important; padding-bottom: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage fieldset > fieldset:last-child, :is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage fieldset > div:last-child > fieldset:last-child { margin-bottom: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage textarea { vertical-align: bottom; }   /* no stray gap under text areas */
+/* Watched folders table: Kumo lines, a card-coloured header, boxes that fit their cells */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #watched_folders_tab { border: 1px solid var(--kq-line) !important; border-collapse: separate !important; border-spacing: 0; border-radius: 6px; overflow: hidden; width: 100%; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #watched_folders_tab th { background: var(--kq-raised) !important; color: var(--kq-text) !important; text-align: left; font-weight: 600; padding: 6px 8px !important; border: 0 !important; border-bottom: 1px solid var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #watched_folders_tab th + th { border-left: 1px solid var(--kq-line) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #watched_folders_tab td { padding: 6px 8px !important; border: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #watched_folders_tab :is(input, select) { width: 100% !important; min-width: 0 !important; margin: 0 !important; }
+/* Menus (File, Edit…, and right-click): one column for icons, every label starting at the same point */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#desktopNavbar ul ul, .contextMenu) :is(li > a, li > .anchor > label) { display: flex !important; align-items: center !important; gap: 8px; color: var(--kq-text) !important; cursor: pointer; padding: 6px 14px 6px 12px !important; line-height: 18px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#desktopNavbar ul ul, .contextMenu) :is(li > a, li > .anchor > label) > img { width: 16px !important; height: 16px !important; margin: 0 !important; padding: 0 !important; flex: none; vertical-align: middle !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#desktopNavbar ul ul, .contextMenu) :is(li > a, li > .anchor > label):not(:has(> img, > span:first-child:empty)) { padding-left: 36px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#desktopNavbar ul ul, .contextMenu) li > a > span:first-child:empty { width: 16px !important; flex: none; margin: 0 !important; }   /* the blank space qBittorrent puts in place of an icon (Resize, Resize All) */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#desktopNavbar ul ul, .contextMenu) img[src$="images/checked-completed.svg"] { content: url("../icons/qbittorrent/dark/checked-completed.svg"); }   /* ticks: Lucide, in the accent colour */
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body :is(#desktopNavbar ul ul, .contextMenu) img[src$="images/checked-completed.svg"] { content: url("../icons/qbittorrent/light/checked-completed.svg"); }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body :is(#desktopNavbar ul ul, .contextMenu) li > .anchor { padding: 0 !important; margin: 0 !important; background: none !important; }   /* Add Torrent File: its label does the spacing, like the links */
+/* Details bar (General, Trackers…): room above and below the tabs, like the Options tabs, and the collapse button centred */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_header { height: 38px !important; display: flex !important; align-items: center; padding: 0 8px !important; box-sizing: border-box; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_headerContent { order: 1; flex: 1 1 auto; padding: 0 !important; display: flex; align-items: center; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_headerContent .toolbarTabs { display: flex; align-items: center; justify-content: space-between; width: 100%; background: transparent !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_headerContent #torrentFilesFilterToolbar { order: 2; float: none !important; margin: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesTabs { display: flex !important; gap: 2px; margin: 0 !important; padding: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesTabs li { float: none !important; margin: 0 !important; padding: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesTabs li a { display: flex !important; align-items: center; gap: 6px; padding: 5px 9px !important; margin: 0 !important; line-height: 18px !important; white-space: nowrap; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesTabs li a img { margin: 0 !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_headerContent .clear { display: none; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_headerCollapseBox { order: 2; float: none !important; display: flex; align-items: center; margin: 0 0 0 8px !important; padding: 0 !important; height: auto !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_collapseToggle { width: 28px !important; height: 28px !important; border-radius: 6px; background: url("../icons/qbittorrent/dark/chevron-down.svg") center / 16px no-repeat !important; cursor: pointer; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_collapseToggle.panel-expand { background-image: url("../icons/qbittorrent/dark/chevron-up.svg") !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body #propertiesPanel_collapseToggle { background-image: url("../icons/qbittorrent/light/chevron-down.svg") !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]):not(.dark), #kumo-qbittorrent) body #propertiesPanel_collapseToggle.panel-expand { background-image: url("../icons/qbittorrent/light/chevron-up.svg") !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #propertiesPanel_collapseToggle:hover { background-color: var(--kq-raised) !important; }
+/* Options settings that sit outside a section: boxed like a section (a run of them shares one box) */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage .PrefTab > .formRow { border: 1px solid var(--kq-line); border-radius: 9px; padding: 8px 12px !important; margin: 0 0 12px !important; min-height: 28px; box-sizing: content-box; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage .PrefTab > .formRow:has(+ .formRow) { border-bottom: 0; border-bottom-left-radius: 0; border-bottom-right-radius: 0; margin-bottom: 0 !important; padding-bottom: 3px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage .PrefTab > .formRow + .formRow { border-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; padding-top: 3px !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage fieldset.settings + div.formRow { margin-top: 0 !important; }
+/* Save at the end of Options: room above and below */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage input[type="button"][value="Save"] { margin: 8px 0 6px !important; min-width: 96px; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body #preferencesPage_content { padding-bottom: 24px !important; height: auto !important; min-height: 100%; box-sizing: border-box; }   /* grows with its settings, so the padding shows under Save */
+/* Radio buttons: drawn like the tick boxes, in the same column */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="radio"] { appearance: none !important; -webkit-appearance: none !important; width: 14px !important; height: 14px !important; border-radius: 50% !important; background: var(--kq-frame) !important; border: 1px solid var(--kq-line-strong) !important; margin: -2px 8px 0 0 !important; vertical-align: middle !important; flex: none; cursor: pointer; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="radio"]:checked { border-color: var(--kq-fill) !important; background: radial-gradient(circle, var(--kq-on-fill) 0 3px, var(--kq-fill) 3.5px) !important; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body label + input[type="radio"] { margin-left: 16px !important; }
+/* Tick boxes: centred on their label */
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body input[type="checkbox"] { vertical-align: middle !important; margin: -2px 8px 0 0 !important; flex: none; }
+:is(html:has(link[href*="qbittorrent-base.css"]), #kumo-qbittorrent) body .formRow > input[type="checkbox"] { margin-top: 0 !important; }
 
-/* Plex: darken the film and series artwork, so those pages match the library (theme.park hides Plex's own dimming) */
-[class*="FullPageBackground-backgroundContainer-"]::after { content: ""; position: absolute; inset: 0; background: rgba(5, 7, 13, .9); pointer-events: none; }
+/* Plex: dim the film and series artwork and fade it into the page at the bottom, so those pages match the library (theme.park hides Plex's own dimming) */
+[class*="FullPageBackground-backgroundContainer-"]::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(5, 7, 13, .6), rgba(5, 7, 13, .75) 50%, #05070D); pointer-events: none; }
+/* Plex: solid top bar and sidebar, so they look the same over artwork as on the library pages */
+[class*="NavBar-container-"], [class*="SourceSidebar-sidebar-"] { background-color: #171C2A !important; }

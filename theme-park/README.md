@@ -1,10 +1,12 @@
 # Kumo theme for theme.park apps
 
-Near-black blue for Sonarr, Radarr, Lidarr, Prowlarr, qBittorrent, SABnzbd and Plex, as a theme option for [theme.park](https://theme-park.dev).
+Near-black blue for Sonarr, Radarr, Lidarr, Prowlarr, qBittorrent, SABnzbd and Plex, as a theme option for [theme.park](https://theme-park.dev). qBittorrent also gets a light version, which follows its own colour scheme setting.
 
 ![Sonarr series page with the Kumo theme](screenshots/sonarr.png)
 
-![qBittorrent with the Kumo theme](screenshots/qbittorrent.png)
+![qBittorrent with the Kumo theme, dark](screenshots/qbittorrent.png)
+
+![qBittorrent with the Kumo theme, light](screenshots/qbittorrent-light.png)
 
 ![SABnzbd settings with the Kumo theme](screenshots/sabnzbd.png)
 
@@ -32,7 +34,7 @@ theme.park supplies the base stylesheet for each app, and [`kumo.css`](kumo.css)
        - 8080:80
    ```
 
-2. Copy `kumo.css` to `theme-park/www/css/theme-options/kumo.css` and restart theme.park. It then creates a Kumo version for every app it supports.
+2. Copy `kumo.css` to `theme-park/www/css/theme-options/kumo.css`, and the [`icons`](icons) folder to `theme-park/www/css/icons`. Restart theme.park. It then creates a Kumo version for every app it supports.
 3. Add the theme.park mod to each app, with the app's own name after `theme.park:`:
 
    ```yaml
@@ -54,9 +56,11 @@ To remove it, take out the three variables and recreate the app.
 
 ## Notes per app
 
-- **qBittorrent:** the theme.park mod downloads qBittorrent's web pages from GitHub each time the container starts, and switches on the alternative web interface in `qBittorrent.conf`. The container needs internet access at that moment. To go back, set `TP_DISABLE_THEME=true` and start it once before you remove the mod.
-- **SABnzbd:** tested with the web interface colour scheme on **Auto** and **Night**. The theme.park documentation recommends **Light**.
-- **Plex:** film and series pages show their artwork darkened, to match the library. Only the web app served by your own server changes. app.plex.tv, phones and TVs do not.
+- **qBittorrent:** dark and light. It follows **Options → Behavior → Color scheme**; on **Auto** it follows the system. The toolbar uses [Lucide](https://lucide.dev) line icons in the Kumo colours, from the `icons` folder (ISC licence, see [`icons/LICENSE-lucide.txt`](icons/LICENSE-lucide.txt)). The theme.park mod downloads qBittorrent's web pages from GitHub each time the container starts, so the container needs internet access at that moment.
+  - If the page still looks like plain qBittorrent after the restart, turn on **Options → Web UI → Use alternative WebUI** with the folder `/themepark`, and save. The mod writes this setting to a place that qBittorrent 5 no longer reads when its settings were made by an older version.
+  - To go back, untick **Use alternative WebUI**, then remove the mod.
+- **SABnzbd:** dark, laid out like the Kumo Homepage theme: cards without borders, one blue fill for the selected tab and for Save Changes, and even 16px gaps. Tested with the Glitter colour scheme on **Night** and **Auto**, in the normal and compact layouts, with **Full width** on and off. The theme.park documentation recommends **Light**.
+- **Plex:** film and series pages show their artwork dimmed and faded into the page further down, to match the library, with a solid top bar and sidebar. Only the web app served by your own server changes. app.plex.tv, phones and TVs do not.
 
 ## Licence
 
