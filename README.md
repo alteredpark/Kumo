@@ -38,7 +38,7 @@ Choose your app. Its page has screenshots, the theme file and the install steps.
 | [Paperless-ngx](paperless/README.md) | Dark and light | A small script at container start |
 | [Plex](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [Prowlarr](theme-park/README.md) | Dark | A theme option for your own theme.park |
-| [qBittorrent](theme-park/README.md) | Dark | A theme option for your own theme.park |
+| [qBittorrent](theme-park/README.md) | Dark and light | A theme option for your own theme.park |
 | [Radarr](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [SABnzbd](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [SearXNG](searxng/README.md) | Dark and light | A small script at container start |
