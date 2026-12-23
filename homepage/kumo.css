@@ -1,5 +1,6 @@
 /* Kumo theme for Homepage, by alteredpark: https://github.com/alteredpark/Kumo
-   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark, with the slate colour. */
+   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark and light, with the slate colour:
+   leave `theme` out of settings.yaml and Homepage shows its light/dark switch, styled here as a square button. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 html, body, button, input, select, textarea {
@@ -9,18 +10,22 @@ html, body, button, input, select, textarea {
   text-rendering: optimizeLegibility;
 }
 
-:root { --kumo-accent: #0D41AA; --kumo-accent-text: #8FA6F0; }
+:root { --kumo-accent: #0D41AA; --kumo-accent-text: #8FA6F0; --kumo-card: #171C2A; --kumo-block: #1F2638; --kumo-bar: #0E121C;
+        --kumo-line: #2A3450; --kumo-text: #F2F4FA; --kumo-soft: #A7AFC4; --kumo-hover: #1F2638; }
+/* Light (Homepage puts class="light" on <html>): the Kumo light colours */
+html:not(.dark) { --kumo-accent-text: #0D41AA; --kumo-card: #FFFFFF; --kumo-block: #F4F6FB; --kumo-bar: #FFFFFF;
+        --kumo-line: #C9D2E6; --kumo-text: #0B1020; --kumo-soft: #434D6B; --kumo-hover: #E5EAF6; }
 
 /* Homepage's theme colour scale (rgb triplets) replaced with blue-blacks */
 :root, html, .theme-slate {
-  --color-50: 248 249 252 !important;  --color-100: 242 244 250 !important; --color-200: 227 231 242 !important;
+  --color-50: 244 246 251 !important;  --color-100: 242 244 250 !important; --color-200: 227 231 242 !important;
   --color-300: 199 206 224 !important; --color-400: 167 175 196 !important; --color-500: 86 96 126 !important;
   --color-600: 23 28 42 !important;    --color-700: 14 18 28 !important;    --color-800: 5 7 13 !important;
   --color-900: 3 5 10 !important;      --color-logo-start: 143 166 240 !important; --color-logo-stop: 13 65 170 !important;
 }
-.service-card { background-color: #171C2A !important; }          /* cards */
-.service-block { background-color: #1F2638 !important; }         /* stat blocks inside cards */
-#myTab { background-color: #0E121C !important; }                 /* tab bar */
+.service-card { background-color: var(--kumo-card) !important; }          /* cards */
+.service-block { background-color: var(--kumo-block) !important; }         /* stat blocks inside cards */
+#myTab { background-color: var(--kumo-bar) !important; }                 /* tab bar */
 .service-description { color: var(--kumo-accent-text) !important; font-weight: 400 !important; }
 .service-group-name { color: var(--kumo-accent-text) !important; font-weight: 600 !important; align-items: center; gap: 0.5rem; }
 .services-group > button > div:first-child img, .services-group > button svg:first-child { filter: none; }
@@ -32,11 +37,35 @@ html, body, button, input, select, textarea {
 .services-list > li.service { display: flex; }
 .services-list > li.service > .service-card { flex: 1; }
 
-/* Every stat block the same width: four equal columns in every tile, whatever the number of blocks */
-.service-card .service-block:not(:has(iframe)) { flex: 0 0 calc(25% - 0.25rem) !important; min-width: 0; margin: 0 0.125rem 0.25rem !important; }
+/* Stat blocks fill the card width: equal shares, at most four in a row */
+.service-card .service-block:not(:has(iframe)) { flex: 1 1 calc(25% - 0.25rem) !important; min-width: 0; margin: 0 0.125rem 0.25rem !important; }
 .service-card div:has(> .service-block) { justify-content: flex-start !important; flex-wrap: wrap; }
 /* Labels on one line so every tile in a row is the same height */
 .service-card .service-block:not(:has(iframe)) > div:last-child { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 0.62rem !important; }
 
 #myTab { border-radius: 9px !important; }
 #myTab button { border-radius: 6px !important; }
+
+/* Light: cards and the tab bar are white on the pale page, so they get a 1px line; text in the dark Kumo colours */
+html:not(.dark) .service-card, html:not(.dark) #myTab { box-shadow: inset 0 0 0 1px var(--kumo-line) !important; }   /* inset: Homepage clips the sides of titled groups */
+html:not(.dark) #myTab button:not([aria-selected="true"]) { color: var(--kumo-soft) !important; }
+html:not(.dark) .service-name, html:not(.dark) .service-title, html:not(.dark) .service-block { color: var(--kumo-text) !important; }
+html:not(.dark) .service-card .service-block:not(:has(iframe)) { box-shadow: inset 0 0 0 1px var(--kumo-line) !important; }   /* light: stat tiles get the line too */
+html:not(.dark) .service-icon img[src*="karakeep"] { filter: brightness(0); }   /* light: the Karakeep logo is plain white, draw it black */
+#myTab button:not([aria-selected="true"]):hover { background: var(--kumo-hover) !important; }
+
+/* Light/dark switch: a square button in the bottom-right corner */
+#theme { position: fixed !important; overflow: hidden; right: 18px; bottom: 18px; z-index: 20; width: 44px; height: 44px; display: grid !important; place-items: center;
+  border-radius: 9px !important; background: var(--kumo-card); border: 1px solid var(--kumo-line); cursor: pointer; }
+#theme:hover { background: var(--kumo-hover); }
+/* Homepage draws a sun, the switch itself (the only part you can click) and a moon: show one icon (sun in dark, moon in light)
+   and stretch the invisible switch over the whole button, so a click anywhere on it switches */
+#theme > svg { position: absolute; inset: 0; margin: auto !important; width: 20px !important; height: 20px !important; color: var(--kumo-text) !important; pointer-events: none; }
+#theme > svg:nth-child(2) { width: 100% !important; height: 100% !important; opacity: 0; pointer-events: auto; }
+html.dark #theme > svg:nth-child(3), html:not(.dark) #theme > svg:nth-child(1) { display: none; }
+
+/* Refresh button: the same square box, just left of the light/dark switch (the icon fills the box, so a click anywhere on it refreshes) */
+#revalidate { position: fixed !important; right: calc(18px + 44px + 8px); bottom: 18px; z-index: 20; width: 44px; height: 44px; margin: 0 !important;
+  display: block !important; border-radius: 9px !important; background: var(--kumo-card); border: 1px solid var(--kumo-line); overflow: hidden; }
+#revalidate:hover { background: var(--kumo-hover); }
+#revalidate > svg { width: 100% !important; height: 100% !important; padding: 11px; margin: 0 !important; color: var(--kumo-text) !important; }
