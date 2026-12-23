@@ -29,7 +29,7 @@ Choose your app. Its page has screenshots, the theme file and the install steps.
 | [Dockhand](dockhand/README.md) | Dark and light | A small script at container start |
 | [FreshRSS](freshrss/KumoVision/README.md) (KumoVision) | Dark and light | A theme folder |
 | [Home Assistant](home-assistant/README.md) | Dark and light | A theme file |
-| [Homepage](homepage/README.md) | Dark | `custom.css` in the config folder |
+| [Homepage](homepage/README.md) | Dark and light | `custom.css` in the config folder |
 | [Immich](immich/README.md) | Dark and light | Paste into the custom CSS setting |
 | [Jellyfin](jellyfin/README.md) | Dark | Paste into the custom CSS setting |
 | [Karakeep](karakeep/README.md) | Dark and light | A small script at container start |
@@ -43,7 +43,7 @@ Choose your app. Its page has screenshots, the theme file and the install steps.
 | [SABnzbd](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [SearXNG](searxng/README.md) | Dark and light | A small script at container start |
 | [Sonarr](theme-park/README.md) | Dark | A theme option for your own theme.park |
-| [Uptime Kuma](uptime-kuma/README.md) status pages | Dark | Paste into the status page's custom CSS |
+| [Uptime Kuma](uptime-kuma/README.md) status pages | Dark and light | Paste into the status page's custom CSS |
 | [Zigbee2MQTT](zigbee2mqtt/README.md) | Dark and light | A small script at container start |
 
 ## The main theme CSS

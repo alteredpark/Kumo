@@ -1,16 +1,22 @@
 /* Kumo theme for Uptime Kuma status pages, by alteredpark: https://github.com/alteredpark/Kumo
    Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D.
-   Compact and transparent, to embed in a dashboard: no big title and no footer. */
+   Compact and transparent, to embed in a dashboard: no big title and no footer.
+   Dark and light: set the status page's theme to Auto and it follows the browser, or the page it is framed in
+   (give the iframe `color-scheme: light` or `dark`). */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
+:root { --kumo-card: #171C2A; --kumo-text: #F2F4FA; --kumo-soft: #A7AFC4; }
+body:not(.dark) { --kumo-card: #FFFFFF; --kumo-text: #0B1020; --kumo-soft: #434D6B; }   /* light */
 html, body, body.dark, #app { background: transparent !important; font-family: "Inter", system-ui, sans-serif !important; }
 .container { max-width: none !important; padding: 0 6px !important; margin-top: 2px !important; }
 .title-flex, .alert-heading:empty, footer { display: none !important; }
 .overall-status { padding: 8px 14px !important; margin-bottom: 12px !important; font-size: 14px !important; }
-.shadow-box { background: #171C2A !important; box-shadow: none !important; border-radius: 6px !important; }
+.shadow-box { background: var(--kumo-card) !important; box-shadow: none !important; border-radius: 6px !important; }
 .mb-5 { margin-bottom: 12px !important; }
-.group-title { font-size: 13px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .04em; color: #A7AFC4 !important; margin: 0 0 4px !important; }
+.group-title { font-size: 13px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .04em; color: var(--kumo-soft) !important; margin: 0 0 4px !important; }
 .monitor-list { margin-top: 4px !important; }
 .monitor-list .item { padding: 3px 12px !important; }
 .item-name { font-size: 13px !important; }
-body, .item-name, .overall-status { color: #F2F4FA !important; }
+body, .item-name, .overall-status { color: var(--kumo-text) !important; }
+/* "Edit Status Page" and "Go to Dashboard" (shown when signed in): not wanted on an embedded page */
+div:has(> [data-testid="edit-button"]) { display: none !important; }
