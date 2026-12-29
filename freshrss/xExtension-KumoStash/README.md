@@ -76,6 +76,10 @@ Saved keys are never shown again. Leave a key field blank to keep the saved key,
 
 The **Queue** section shows waiting articles, with **Send queue now** and **Clear queue**.
 
+KumoStash only sends articles starred while it is set up.
+Articles you starred before are not sent, and never lose their star, until you queue them once: the settings page shows a **First-time setup** box with how many are waiting, with **Queue all current favourites** and **Leave them**.
+The box goes away after either button; **Queue all current favourites** stays under **Queue** for later.
+
 **Queue all current favourites** adds every article you have already starred to the queue.
 If **Remove the star after** is above 0, those articles lose their star that many days after they are sent, so set it to `0` first if you want to keep your stars.
 

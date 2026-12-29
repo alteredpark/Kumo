@@ -1,6 +1,9 @@
-/* KumoReader: YouTube chapters under the player */
+/* KumoReader: YouTube chapters under the player, a size under the article text; a long title wraps under itself, not under
+   the time */
 .kumo-chapters {
 	margin: 0.75rem 0 1rem;
+	font-size: 0.875rem;
+	line-height: 1.4;
 }
 
 .kumo-chapters .kumo-chapters-title {
@@ -17,12 +20,12 @@
 }
 
 .kumo-chapters li {
+	display: grid;
+	grid-template-columns: 3.5rem 1fr;
 	break-inside: avoid;
-	padding: 0.1rem 0;
+	padding: 0.15rem 0;
 }
 
 .kumo-chapters a.kumo-seek {
-	display: inline-block;
-	min-width: 4.5em;
 	font-variant-numeric: tabular-nums;
 }

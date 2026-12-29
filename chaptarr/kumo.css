@@ -1,102 +1,576 @@
 /* Kumo theme for Chaptarr, by alteredpark: https://github.com/alteredpark/Kumo
-   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark, whichever theme is chosen in its settings. */
+   The same design as the Kumo theme for Sonarr, Radarr, Lidarr and Prowlarr (theme-park/kumo.css), in dark and light.
+   Light follows Chaptarr's own setting (Settings > UI > Theme; Auto follows the device). Kumo palette: Void / Night / Slate
+   frame and cards, Ice and Kumo blue, Volt for progress. */
 
-:root {
+/* Inter (the Kumo type). Not an @import: Chaptarr loads this stylesheet itself and treats a failed import as a broken page */
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: local("Inter"), url("https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* Laid out like Kumo's Homepage and the SABnzbd theme, in dark and light. Light follows the app's own setting
+   (Settings > UI > Theme: Auto follows the device); the app marks light on the page with its light page colour.
+   Every rule is limited to these four apps (the pages that load their theme.park base stylesheet). */
+html {
+  --ka-page: #05070D;
+  --ka-frame: #0E121C;
+  --ka-card: #171C2A;
+  --ka-raised: #1F2638;
+  --ka-input: #0E121C;
+  --ka-line: #2A3450;
+  --ka-line-strong: #56607E;
+  --ka-text: #F2F4FA;
+  --ka-strong: #FFFFFF;
+  --ka-soft: #A7AFC4;
+  --ka-accent: #BED5FE;
+  --ka-accent-hover: #DCE9FE;
+  --ka-fill: #0D41AA;
+  --ka-fill-hover: #2561DC;
+  --ka-on-fill: #FFFFFF;
+  --ka-volt: #4682FA;
+  --ka-good: #10B981;
+  --ka-warn: #F59E0B;
+  --ka-bad: #EF4444;
+  --ka-row-hover: #1F2638;
+  --ka-row-selected: #2A3450;
+  --ka-tint: rgb(70 130 250 / .16);
+  --ka-tint-line: rgb(70 130 250 / .35);
+  --ka-tint-text: #BED5FE;
+  --ka-shadow: rgba(0, 0, 0, .5);
+  --ka-track: #0E121C;
+  --ka-glow: linear-gradient(180deg, #0E121C 0%, rgb(14 18 28 / 0) 60%);
   color-scheme: dark;
-  --textColor: #F2F4FA !important;
-  --defaultColor: #F2F4FA !important;
-  --linkColor: #F2F4FA !important;
-  --sidebarColor: #F2F4FA !important;
-  --toolbarColor: #F2F4FA !important;
-  --toolbarLabelColor: #F2F4FA !important;
-  --defaultButtonTextColor: #F2F4FA !important;
-  --menuItemColor: #F2F4FA !important;
-  --alertDangerColor: #F2F4FA !important;
-  --alertInfoColor: #F2F4FA !important;
-  --alertSuccessColor: #F2F4FA !important;
-  --alertWarningColor: #F2F4FA !important;
-  --calendarTextDim: #F2F4FA !important;
-  --calendarTextDimAlternate: #F2F4FA !important;
-  --helpTextColor: #A7AFC4 !important;
-  --darkGray: #A7AFC4 !important;
-  --gray: #A7AFC4 !important;
-  --lightGray: #A7AFC4 !important;
-  --iconButtonHoverColor: #A7AFC4 !important;
-  --modalCloseButtonHoverColor: #A7AFC4 !important;
-  --disabledColor: #7F88A3 !important;
-  --dimColor: #7F88A3 !important;
-  --disabledLabelColor: #7F88A3 !important;
-  --iconButtonDisabledColor: #7F88A3 !important;
-  --disabledInputColor: #7F88A3 !important;
-  --primaryColor: #8FA6F0 !important;
-  --infoColor: #8FA6F0 !important;
-  --chaptarrRed: #8FA6F0 !important;
-  --themeRed: #8FA6F0 !important;
-  --themeAlternateRed: #8FA6F0 !important;
-  --linkHoverColor: #8FA6F0 !important;
-  --menuItemHoverColor: #8FA6F0 !important;
-  --toobarButtonHoverColor: #8FA6F0 !important;
-  --toobarButtonSelectedColor: #8FA6F0 !important;
-  --inputFocusBorderColor: #8FA6F0 !important;
-  --sliderAccentColor: #8FA6F0 !important;
-  --selectedColor: #8FA6F0 !important;
-  --pageBackground: #05070D !important;
-  --pageHeaderBackgroundColor: #0E121C !important;
-  --sidebarBackgroundColor: #0E121C !important;
-  --modalBackgroundColor: #0E121C !important;
-  --cardCenterBackgroundColor: #0E121C !important;
-  --inputReadOnlyBackgroundColor: #0E121C !important;
-  --popoverBodyBackgroundColor: #0E121C !important;
-  --calendarBackgroundColor: #0E121C !important;
-  --addSeriesBackgroundColor: #0E121C !important;
-  --seriesBackgroundColor: #0E121C !important;
-  --searchIconContainerBackgroundColor: #0E121C !important;
-  --collapseButtonBackgroundColor: #0E121C !important;
-  --episodesBackgroundColor: #0E121C !important;
-  --logEventsBackgroundColor: #0E121C !important;
-  --pageFooterBackgroud: #0E121C !important;   /* spelled like this in Chaptarr */
-  --sidebarActiveBackgroundColor: #171C2A !important;
-  --toolbarBackgroundColor: #171C2A !important;
-  --toolbarMenuItemBackgroundColor: #171C2A !important;
-  --cardBackgroundColor: #171C2A !important;
-  --cardAlternateBackgroundColor: #171C2A !important;
-  --inputBackgroundColor: #171C2A !important;
-  --popoverTitleBackgroundColor: #171C2A !important;
-  --seasonBackgroundColor: #171C2A !important;
-  --calendarTodayBackgroundColor: #171C2A !important;
-  --themeDarkColor: #171C2A !important;
-  --alertInfoBackgroundColor: #171C2A !important;
-  --toolbarMenuItemHoverBackgroundColor: #1F2638 !important;
-  --defaultBackgroundColor: #1F2638 !important;
-  --menuItemHoverBackgroundColor: #1F2638 !important;
-  --inputHoverBackgroundColor: #1F2638 !important;
-  --inputSelectedBackgroundColor: #1F2638 !important;
-  --themeLightColor: #1F2638 !important;
-  --popoverTitleBackgroundInverseColor: #1F2638 !important;
-  --tableRowHoverBackgroundColor: #1F2638 !important;
-  --progressBarBackgroundColor: #1F2638 !important;
-  --borderColor: #2A3450 !important;
-  --defaultBorderColor: #2A3450 !important;
-  --defaultHoverBackgroundColor: #2A3450 !important;
-  --popoverTitleBorderColor: #2A3450 !important;
-  --popoverArrowBorderColor: #2A3450 !important;
-  --popoverTitleBorderInverseColor: #2A3450 !important;
-  --popoverArrowBorderInverseColor: #2A3450 !important;
-  --calendarBorderColor: #2A3450 !important;
-  --alertInfoBorderColor: #2A3450 !important;
-  --scrollbarBackgroundColor: #2A3450 !important;
-  --themeDarkRed: #2A3450 !important;
-  --inputBorderColor: #56607E !important;
-  --defaultHoverBorderColor: #56607E !important;
-  --scrollbarHoverBackgroundColor: #56607E !important;
-  --primaryBackgroundColor: #0D41AA !important;
-  --primaryBorderColor: #0D41AA !important;
-  --primaryHoverBackgroundColor: #0A3388 !important;
-  --primaryHoverBorderColor: #0A3388 !important;
-  --inputBoxShadowColor: transparent !important;
-  --cardShadowColor: transparent !important;
+}
+html[style*="--pageBackground: #f5f7fa"] {
+  --ka-page: #F4F6FB;
+  --ka-frame: #FFFFFF;
+  --ka-card: #FFFFFF;
+  --ka-raised: #F0F5FF;
+  --ka-input: #FFFFFF;
+  --ka-line: #C9D2E6;
+  --ka-line-strong: #7F8BAC;
+  --ka-text: #0B1020;
+  --ka-strong: #0B1020;
+  --ka-soft: #434D6B;
+  --ka-accent: #2561DC;
+  --ka-accent-hover: #0D41AA;
+  --ka-fill: #0D41AA;
+  --ka-fill-hover: #022F8C;
+  --ka-on-fill: #FFFFFF;
+  --ka-volt: #4682FA;
+  --ka-good: #047857;
+  --ka-warn: #B45309;
+  --ka-bad: #DC2626;
+  --ka-row-hover: #F0F5FF;
+  --ka-row-selected: #DCE9FE;
+  --ka-tint: #DCE9FE;
+  --ka-tint-line: #BED5FE;
+  --ka-tint-text: #0D41AA;
+  --ka-shadow: rgb(11 16 32 / .10);
+  --ka-track: #DCE9FE;
+  --ka-glow: radial-gradient(2100px 900px at 50% -10%, #DCE9FE, rgb(220 233 254 / 0) 100%);
+  color-scheme: light;
+}
+/* The top bar keeps the dark colours in light, as on Homepage and SABnzbd */
+html[style*="--pageBackground: #f5f7fa"] body [class*="PageHeader-header-"] {
+  --ka-frame: #0E121C; --ka-card: #171C2A; --ka-raised: #1F2638; --ka-input: #171C2A; --ka-line: #2A3450; --ka-line-strong: #56607E;
+  --ka-text: #F2F4FA; --ka-strong: #FFFFFF; --ka-soft: #A7AFC4; --ka-accent: #BED5FE; --ka-accent-hover: #DCE9FE; --ka-fill-hover: #2561DC;
+  --text: #F2F4FA; --text-hover: #FFFFFF; --text-muted: #A7AFC4; color-scheme: dark;
 }
 
-/* 9px corners for panels and dialogs, 6px for controls inside them */
-[class*="Modal-modal-"], [class*="ModalContent-modalContent-"], [class*="Card-card-"] { border-radius: 9px !important; }
-[class*="Button-button-"], [class*="TextInput-input-"], [class*="SelectInput-select-"], [class*="EnhancedSelectInput-enhancedSelect-"], [class*="Menu-menuContent-"], [class*="Alert-alert-"] { border-radius: 6px !important; }
+/* theme.park's colours and the app's own colours, both pointed at the Kumo ones (the app's override its inline values) */
+html {
+  --main-bg-color: var(--ka-page);
+  --modal-bg-color: var(--ka-card);
+  --modal-header-color: var(--ka-card);
+  --modal-footer-color: var(--ka-card);
+  --drop-down-menu-bg: var(--ka-card);
+  --button-color: var(--ka-fill);
+  --button-color-hover: var(--ka-fill-hover);
+  --text: var(--ka-text);
+  --text-hover: var(--ka-strong);
+  --text-muted: var(--ka-soft);
+  --link-color: var(--ka-accent);
+  --link-color-hover: var(--ka-accent-hover);
+  --label-text-color: var(--ka-tint-text);
+  --arr-queue-color: var(--ka-volt);
+  --textColor: var(--ka-text) !important;
+  --defaultColor: var(--ka-text) !important;
+  --helpTextColor: var(--ka-soft) !important;
+  --primaryColor: var(--ka-volt) !important;
+  --infoColor: var(--ka-volt) !important;
+  --successColor: var(--ka-good) !important;
+  --dangerColor: var(--ka-bad) !important;
+  --warningColor: var(--ka-warn) !important;
+  --queueColor: var(--ka-accent) !important;
+  --purple: var(--ka-accent) !important;
+  --linkColor: var(--ka-accent) !important;
+  --linkHoverColor: var(--ka-accent-hover) !important;
+  --pageBackground: var(--ka-page) !important;
+  --borderColor: var(--ka-line) !important;
+  --inputBorderColor: var(--ka-line) !important;
+  --inputFocusBorderColor: var(--ka-volt) !important;
+  --inputFocusBoxShadowColor: rgb(70 130 250 / .35) !important;
+  --inputBackgroundColor: var(--ka-input) !important;
+  --inputReadOnlyBackgroundColor: var(--ka-card) !important;
+  --inputHoverBackgroundColor: var(--ka-row-hover) !important;
+  --inputSelectedBackgroundColor: var(--ka-row-selected) !important;
+  --modalBackgroundColor: var(--ka-card) !important;
+  --modalBackdropBackgroundColor: rgb(5 7 13 / .6) !important;
+  --menuItemColor: var(--ka-text) !important;
+  --menuItemHoverColor: var(--ka-strong) !important;
+  --menuItemHoverBackgroundColor: var(--ka-row-hover) !important;
+  --cardBackgroundColor: var(--ka-card) !important;
+  --cardAlternateBackgroundColor: var(--ka-raised) !important;
+  --cardCenterBackgroundColor: var(--ka-card) !important;
+  --cardShadowColor: var(--ka-shadow) !important;
+  --tableRowHoverBackgroundColor: var(--ka-row-hover) !important;
+  --calendarBackgroundColor: var(--ka-card) !important;
+  --calendarTodayBackgroundColor: var(--ka-raised) !important;
+  --calendarBorderColor: var(--ka-line) !important;
+  --calendarTextDim: var(--ka-soft) !important;
+  --calendarTextDimAlternate: var(--ka-text) !important;
+  --progressBarBackgroundColor: var(--ka-track) !important;
+  --progressBarBackTextColor: var(--ka-text) !important;
+  --scrollbarBackgroundColor: var(--ka-line) !important;
+  --scrollbarHoverBackgroundColor: var(--ka-line-strong) !important;
+  --popoverTitleBackgroundColor: var(--ka-raised) !important;
+  --popoverTitleBorderColor: var(--ka-line) !important;
+  --popoverBodyBackgroundColor: var(--ka-card) !important;
+  --popoverArrowBorderColor: var(--ka-card) !important;
+  --logEventsBackgroundColor: var(--ka-card) !important;
+  --sliderAccentColor: var(--ka-volt) !important;
+  --advancedFormLabelColor: var(--ka-warn) !important;
+  --torrentColor: var(--ka-good) !important;
+  --usenetColor: var(--ka-volt) !important;
+  --selectedColor: var(--ka-accent) !important;
+  --pageHeaderBackgroundColor: var(--ka-frame) !important;
+  --sidebarBackgroundColor: var(--ka-frame) !important;
+  --sidebarActiveBackgroundColor: var(--ka-card) !important;
+  --sidebarColor: var(--ka-text) !important;
+  --toolbarBackgroundColor: var(--ka-frame) !important;
+  --toolbarColor: var(--ka-text) !important;
+  --toolbarLabelColor: var(--ka-soft) !important;
+  --toolbarMenuItemBackgroundColor: var(--ka-card) !important;
+  --toolbarMenuItemHoverBackgroundColor: var(--ka-row-hover) !important;
+  --toobarButtonHoverColor: var(--ka-accent) !important;
+  --toobarButtonSelectedColor: var(--ka-accent) !important;
+  --defaultButtonTextColor: var(--ka-text) !important;
+  --defaultBackgroundColor: var(--ka-raised) !important;
+  --defaultBorderColor: var(--ka-line) !important;
+  --defaultHoverBackgroundColor: var(--ka-row-hover) !important;
+  --defaultHoverBorderColor: var(--ka-line-strong) !important;
+  --primaryBackgroundColor: var(--ka-fill) !important;
+  --primaryBorderColor: var(--ka-fill) !important;
+  --primaryHoverBackgroundColor: var(--ka-fill-hover) !important;
+  --primaryHoverBorderColor: var(--ka-fill-hover) !important;
+  --successBackgroundColor: var(--ka-good) !important;
+  --successBorderColor: var(--ka-good) !important;
+  --dangerBackgroundColor: var(--ka-bad) !important;
+  --dangerBorderColor: var(--ka-bad) !important;
+  --warningBackgroundColor: var(--ka-warn) !important;
+  --warningBorderColor: var(--ka-warn) !important;
+  --pageFooterBackground: var(--ka-frame) !important;
+  --pageFooterBackgroud: var(--ka-frame) !important;   /* older spelling, still used in places */
+  --chaptarrRed: var(--ka-accent) !important;   /* Chaptarr's brand red, used as its accent */
+  --themeRed: var(--ka-accent) !important;
+  --themeAlternateRed: var(--ka-accent) !important;
+  --themeDarkRed: var(--ka-line) !important;
+  --inputBoxShadowColor: transparent !important;
+}
+html[style*="--pageBackground: #f5f7fa"] {
+  --accent-color: 37, 97, 220;
+  --accent-color-hover: rgba(13, 65, 170, 0.6);
+  --transparency-dark-05: rgba(37, 97, 220, .03);
+  --transparency-dark-10: rgba(37, 97, 220, .05);
+  --transparency-dark-15: rgba(37, 97, 220, .07);
+  --transparency-dark-25: rgba(37, 97, 220, .09);
+  --transparency-dark-35: rgba(37, 97, 220, .09);
+  --transparency-dark-40: rgba(37, 97, 220, .11);
+  --transparency-dark-45: rgba(37, 97, 220, .09);
+  --transparency-dark-50: rgba(37, 97, 220, .11);
+  --transparency-dark-55: rgba(37, 97, 220, .11);
+  --transparency-dark-60: rgba(37, 97, 220, .11);
+  --transparency-light-05: rgba(37, 97, 220, .03);
+  --transparency-light-10: rgba(37, 97, 220, .05);
+  --transparency-light-15: rgba(37, 97, 220, .07);
+  --transparency-light-20: rgba(37, 97, 220, .08);
+  --transparency-light-25: rgba(37, 97, 220, .09);
+  --transparency-light-35: rgba(37, 97, 220, .11);
+  --modalBackdropBackgroundColor: rgb(11 16 32 / .35) !important;
+}
+
+/* Type: Inter, like the rest of Kumo */
+html body, html body :is(button, input, select, textarea) { font-family: "Inter", "Noto Sans", system-ui, sans-serif !important; -webkit-font-smoothing: antialiased; }
+html body { background: var(--ka-page) !important; background-image: var(--ka-glow) !important; background-attachment: fixed !important; color: var(--ka-text) !important; }
+html body [class*="Page-main-"], html body [class*="PageContent-content-"], html body [class*="PageContentBody-contentBody-"] { background: transparent !important; }
+
+/* Top bar: Night, a line under it, the search box a box like the other inputs */
+html body [class*="PageHeader-header-"] { background: var(--ka-frame) !important; border-bottom: 1px solid var(--ka-line) !important; box-shadow: none !important; }
+html body [class*="SeriesSearchInput-input-"], html body [class*="MovieSearchInput-input-"], html body [class*="ArtistSearchInput-input-"], html body [class*="IndexerSearchInput-input-"], html body [class*="PageHeader-header-"] input {
+  height: 34px !important; padding: 0 10px 0 34px !important; background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 6px !important; color: var(--ka-text) !important; box-shadow: none !important; }
+html body [class*="PageHeader-header-"] input:focus { border-color: var(--ka-volt) !important; outline: none !important; }
+html body [class*="PageHeader-header-"] input::placeholder { color: var(--ka-soft) !important; opacity: 1; }
+/* The magnifier inside the 34px box: 14px, as far from the top as from the left (10px; the box starts 8px into its wrapper), the text the same 10px after it */
+html body [class*="PageHeader-header-"] [class*="SearchInput-wrapper-"] { position: relative; }
+html body [class*="PageHeader-header-"] [class*="SearchInput-wrapper-"] > svg { position: absolute; z-index: 1; left: 18px; top: 50%; width: 14px !important; height: 14px !important; margin: 0 !important; transform: translateY(-50%); color: var(--ka-soft) !important; pointer-events: none; }
+html body [class*="PageHeader-header-"] [class*="IconButton-button-"], html body [class*="PageHeader-header-"] [class*="PageHeaderActionsMenu-menuButton-"] { color: var(--ka-text) !important; }
+html body [class*="PageHeader-header-"] [class*="IconButton-button-"]:hover, html body [class*="PageHeader-header-"] [class*="PageHeaderActionsMenu-menuButton-"]:hover { color: var(--ka-accent) !important; }
+html body [class*="PageHeader-donate-"] { color: var(--ka-soft) !important; }
+/* The search suggestions hang off the dark top bar, so they use its dark colours in light too (the app drew them white
+   under white text) */
+html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; box-shadow: 0 8px 24px rgb(0 0 0 / .35) !important; color: var(--ka-text) !important; overflow: hidden; }
+html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-sectionTitle-"] { color: var(--ka-soft) !important; background: transparent !important; font-size: 12px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .04em; }
+html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-listItem-"], html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-listItem-"] * { color: var(--ka-text) !important; }
+/* With nothing typed the suggestions box is empty but still drawn (2px high): no border or shadow until it has results */
+html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"]:not(:has([class*="SearchInput-listItem-"], [class*="SearchInput-sectionTitle-"])) { border: 0 !important; box-shadow: none !important; background: transparent !important; }
+html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-highlighted-"], html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-listItem-"]:hover { background: var(--ka-raised) !important; }
+html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-highlighted-"] *, html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-listItem-"]:hover * { color: var(--ka-strong) !important; }
+html body [class*="PageHeader-header-"] [class*="SearchInput-"][class*="Container-"] [class*="SearchInput-"][class*="Suggestion-"] :is(svg, [class*="Icon-"]) { color: var(--ka-soft) !important; }
+
+/* Sidebar: the frame colour with a line on its right; items are rounded rows, the open page a card-coloured row with the accent text */
+html body [class*="PageSidebar-sidebarContainer-"], html body [class*="PageSidebar-sidebar-"] { background: var(--ka-frame) !important; }
+html body [class*="PageSidebar-sidebarContainer-"] { border-right: 1px solid var(--ka-line) !important; box-shadow: none !important; }
+html body [class*="PageSidebarItem-item-"] { border-left: 0 !important; margin: 2px 8px !important; border-radius: 6px !important; background: transparent !important; }
+html body [class*="PageSidebarItem-isActiveItem-"], html body [class*="PageSidebarItem-isActiveParentLink-"] { background: transparent !important; }
+html body [class*="PageSidebar-sidebar-"] > div > [class*="PageSidebarItem-item-"]:first-child { margin-top: 10px !important; }
+html body [class*="PageSidebarItem-link-"] { color: var(--ka-text) !important; border-radius: 6px !important; }
+html body [class*="PageSidebarItem-link-"]:hover { background: var(--ka-row-hover) !important; color: var(--ka-strong) !important; }
+html body [class*="PageSidebarItem-link-"][class*="PageSidebarItem-isActiveLink-"],
+html body [class*="PageSidebarItem-link-"][class*="PageSidebarItem-isActiveParentLink-"] { background: var(--ka-card) !important; color: var(--ka-accent) !important; font-weight: 500; }
+html[style*="--pageBackground: #f5f7fa"] body [class*="PageSidebarItem-link-"][class*="PageSidebarItem-isActiveLink-"],
+html[style*="--pageBackground: #f5f7fa"] body [class*="PageSidebarItem-link-"][class*="PageSidebarItem-isActiveParentLink-"] { background: #DCE9FE !important; color: #0D41AA !important; }
+html body [class*="PageSidebarItem-childLink-"] { color: var(--ka-soft) !important; }
+html body [class*="PageSidebarItem-childLink-"]:hover { color: var(--ka-strong) !important; }
+html body [class*="PageSidebarItem-childLink-"][class*="PageSidebarItem-isActiveLink-"] { background: transparent !important; color: var(--ka-accent) !important; font-weight: 500; }
+html body [class*="PageSidebarItem-status-"] [class*="Label-label-"] { background: var(--ka-fill) !important; border-color: var(--ka-fill) !important; color: var(--ka-on-fill) !important; border-radius: 9px !important; min-width: 20px; text-align: center; }
+html body [class*="PageSidebarItem-status-"] [class*="Label-danger-"] { background: var(--ka-bad) !important; border-color: var(--ka-bad) !important; }
+html body [class*="PageSidebarItem-status-"] [class*="Label-label-"] { height: 20px; line-height: 18px !important; padding: 0 6px !important; box-sizing: border-box; font-size: 12px !important; font-weight: 600 !important; }
+html body [class*="PageSidebarItem-status-"] [class*="Label-warning-"] { background: #F59E0B !important; border-color: #F59E0B !important; color: #05070D !important; }   /* bright amber in both modes, dark text */
+
+/* Toolbar: the frame colour with a line under it; icons in the text colour, labels soft, both the accent when pointed at */
+html body [class*="PageToolbar-toolbar-"] { background: var(--ka-frame) !important; border-bottom: 1px solid var(--ka-line) !important; box-shadow: none !important; color: var(--ka-text) !important; }
+html body [class*="PageToolbarButton-toolbarButton-"], html body [class*="ToolbarMenuButton-menuButton-"] { color: var(--ka-text) !important; }
+html body [class*="PageToolbarButton-label-"], html body [class*="ToolbarMenuButton-label-"] { color: var(--ka-soft) !important; }
+html body :is([class*="PageToolbarButton-toolbarButton-"], [class*="ToolbarMenuButton-menuButton-"]):hover:not([class*="isDisabled"]),
+html body :is([class*="PageToolbarButton-toolbarButton-"], [class*="ToolbarMenuButton-menuButton-"]):hover:not([class*="isDisabled"]) :is([class*="-label-"], svg) { color: var(--ka-accent) !important; }
+html body [class*="PageToolbarButton-isDisabled-"] { opacity: .4 !important; }
+html body [class*="PageToolbarSeparator-separator-"] { border-color: var(--ka-line) !important; background: var(--ka-line) !important; opacity: 1 !important; }
+
+/* Cards: tables, settings sections, the calendar and the series / film / artist pages sit on cards, as on Homepage */
+html body [class*="Table-tableContainer-"]:not([class*="FieldSet-fieldSet-"] *):not([class*="Modal-modal-"] *):not([class*="Card-card-"] *),
+html body [class*="FieldSet-fieldSet-"]:not([class*="FieldSet-fieldSet-"] [class*="FieldSet-fieldSet-"]):not([class*="Modal-modal-"] *),
+html body [class*="Calendar-calendar-"],
+html body [class*="Index-contentBodyContainer-"]:has([class*="IndexTable-tableScroller-"]) {
+  background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; box-shadow: 0 2px 8px var(--ka-shadow) !important; padding: 16px !important; margin-bottom: 16px !important; }
+html body [class*="FieldSet-legend-"] { color: var(--ka-text) !important; font-weight: 600 !important; font-size: 17px !important; border-bottom: 1px solid var(--ka-line) !important; padding-bottom: 10px !important; margin-bottom: 16px !important; }
+html body [class*="FieldSet-fieldSet-"] > [class*="FieldSet-legend-"] { margin-top: 0 !important; }
+html body [class*="PageContentBody-innerContentBody-"] { padding: 16px !important; }
+
+/* Tables: header in the soft colour, thin lines, the whole row lights up when pointed at */
+html body [class*="TableHeaderCell-headerCell-"], html body [class*="VirtualTableHeaderCell-headerCell-"] { color: var(--ka-soft) !important; font-weight: 500 !important; border-bottom: 1px solid var(--ka-line) !important; }
+html body [class*="TableRowCell-cell-"], html body [class*="VirtualTableRowCell-cell-"] { border-top: 1px solid var(--ka-line) !important; }
+html body :is([class*="TableRow-row-"], [class*="VirtualTableRow-row-"], [class*="IndexTable-row-"]):hover { background: var(--ka-row-hover) !important; }
+html body [class*="VirtualTable-tableContainer-"], html body [class*="VirtualTableHeader-header-"] { background: transparent !important; }
+html body [class*="TablePager-pageLink-"], html body [class*="TablePager-pageNumber-"] { color: var(--ka-accent) !important; }
+html body [class*="TablePager-records-"] { color: var(--ka-soft) !important; }
+
+/* Buttons: raised in the card colours, the main action in the fill blue */
+html body [class*="Button-button-"] { border-radius: 6px !important; box-shadow: none !important; font-weight: 500; }
+html body [class*="Button-default-"] { background: var(--ka-raised) !important; border: 1px solid var(--ka-line) !important; color: var(--ka-text) !important; }
+html body [class*="Button-default-"]:hover:not(:disabled) { border-color: var(--ka-line-strong) !important; color: var(--ka-strong) !important; }
+html[style*="--pageBackground: #f5f7fa"] body [class*="Button-default-"] { background: #FFFFFF !important; }
+html[style*="--pageBackground: #f5f7fa"] body [class*="Button-default-"]:hover:not(:disabled) { background: #F0F5FF !important; }
+html body :is([class*="Button-primary-"], [class*="Button-success-"]) { background: var(--ka-fill) !important; border: 1px solid var(--ka-fill) !important; color: var(--ka-on-fill) !important; }
+html body :is([class*="Button-primary-"], [class*="Button-success-"]):hover:not(:disabled) { background: var(--ka-fill-hover) !important; border-color: var(--ka-fill-hover) !important; }
+html body [class*="Button-danger-"] { background: var(--ka-bad) !important; border: 1px solid var(--ka-bad) !important; color: #FFFFFF !important; }
+html body [class*="Button-warning-"] { background: var(--ka-warn) !important; border: 1px solid var(--ka-warn) !important; color: #0B1020 !important; }
+html body [class*="FormInputButton-button-"] { background: var(--ka-raised) !important; border: 1px solid var(--ka-line) !important; color: var(--ka-accent) !important; }
+html body [class*="FormInputButton-button-"]:hover { border-color: var(--ka-line-strong) !important; }
+html body [class*="IconButton-button-"] { color: var(--ka-soft) !important; }
+html body [class*="IconButton-button-"]:hover { color: var(--ka-accent) !important; }
+
+/* Inputs: the input colour with a line, the Volt line when typing */
+html body :is([class*="TextInput-input-"], [class*="Input-input-"], [class*="SelectInput-select-"], [class*="EnhancedSelectInput-enhancedSelect-"], [class*="TagInput-input-"], [class*="TextArea-input-"], [class*="NumberInput-input-"], [class*="PathInput-input-"]):not([class*="PageHeader-header-"] *) {
+  background: var(--ka-input) !important; border: 1px solid var(--ka-line) !important; border-radius: 6px !important; color: var(--ka-text) !important; box-shadow: none !important; }
+html body :is([class*="TextInput-input-"], [class*="Input-input-"], [class*="SelectInput-select-"], [class*="EnhancedSelectInput-enhancedSelect-"], [class*="TagInput-input-"], [class*="TextArea-input-"]):focus,
+html body [class*="TagInput-isFocused-"] { border-color: var(--ka-volt) !important; outline: none !important; }
+html body [class*="EnhancedSelectInput-dropdownArrowContainer-"] { color: var(--ka-soft) !important; }
+html body [class*="FormInputHelpText-helpText-"], html body [class*="CheckInput-helpText-"] { color: var(--ka-soft) !important; }
+html body [class*="FormLabel-label-"] { color: var(--ka-text) !important; font-weight: 400 !important; }
+html body [class*="FormInputGroup-inputGroup-"] [class*="Input-hasButton-"] { border-top-right-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+html body [class*="FormInputGroup-inputGroup-"] [class*="FormInputButton-button-"] { border-radius: 0 !important; margin-left: -1px; }
+html body [class*="FormInputGroup-inputGroup-"] [class*="FormInputButton-button-"]:last-child { border-top-right-radius: 6px !important; border-bottom-right-radius: 6px !important; }
+/* Tick boxes: the input colour with a line, ticked in the fill blue with a white tick */
+html body [class*="CheckInput-input-"] { background: var(--ka-input) !important; border: 1px solid var(--ka-line-strong) !important; border-radius: 4px !important; box-shadow: none !important; }
+html body [class*="CheckInput-input-"]:is([class*="CheckInput-primaryIsChecked-"], [class*="CheckInput-isIndeterminate-"]) { background: var(--ka-fill) !important; border-color: var(--ka-fill) !important; color: var(--ka-on-fill) !important; }
+html body [class*="CheckInput-input-"]:is([class*="CheckInput-primaryIsChecked-"], [class*="CheckInput-isIndeterminate-"]) svg { color: var(--ka-on-fill) !important; }
+html body [class*="TableSelectCell-input-"], html body [class*="TableSelectAllHeaderCell-input-"] { accent-color: var(--ka-fill); }
+
+/* Menus and drop-downs: a raised card with a thin line, the row lit when pointed at */
+html body :is([class*="MenuContent-menuContent-"], [class*="EnhancedSelectInput-optionsContainer-"] > div, [class*="AutoSuggestInput-suggestionsContainer-"]):not(:empty) {
+  background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; box-shadow: 0 8px 24px var(--ka-shadow) !important; padding: 4px !important; }
+html body [class*="EnhancedSelectInput-options-"] { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; box-shadow: 0 8px 24px var(--ka-shadow) !important; }
+html body :is([class*="MenuItem-menuItem-"], [class*="EnhancedSelectInputOption-option-"], [class*="AutoSuggestInput-suggestion-"]) { color: var(--ka-text) !important; border-radius: 6px !important; background: transparent !important; }
+html body :is([class*="MenuItem-menuItem-"], [class*="EnhancedSelectInputOption-option-"]):is(:hover, :focus), html body [class*="AutoSuggestInput-suggestionHighlighted-"] { background: var(--ka-row-hover) !important; color: var(--ka-strong) !important; }
+html body [class*="EnhancedSelectInputOption-isSelected-"] { background: var(--ka-row-selected) !important; color: var(--ka-strong) !important; }
+html body [class*="SelectedMenuItem-isSelected-"], html body [class*="MenuItem-menuItem-"] [class*="SelectedMenuItem-isSelected-"] { color: var(--ka-accent) !important; }
+html body [class*="MenuItemSeparator-separator-"] { background: var(--ka-line) !important; border-color: var(--ka-line) !important; }
+
+/* Pop-ups: a card with a thin line and a deep shadow, the page darkened behind */
+html body [class*="Modal-modal-"] { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; box-shadow: 0 16px 48px var(--ka-shadow) !important; overflow: hidden; }
+html body :is([class*="ModalContent-modalContent-"], [class*="ModalHeader-modalHeader-"], [class*="ModalBody-modalBody-"], [class*="ModalFooter-modalFooter-"]) { background: var(--ka-card) !important; color: var(--ka-text) !important; }
+html body [class*="ModalHeader-modalHeader-"] { border-bottom: 1px solid var(--ka-line) !important; font-weight: 600; }
+html body [class*="ModalFooter-modalFooter-"] { border-top: 1px solid var(--ka-line) !important; }
+html body [class*="ModalContent-closeButton-"] { color: var(--ka-soft) !important; }
+html body [class*="ModalContent-closeButton-"]:hover { color: var(--ka-text) !important; }
+
+/* Labels: tinted chips (Volt tint, Ice text in dark; Cloud and Kumo in light), the status ones in their colour */
+html body [class*="Label-label-"] { border-radius: 4px !important; font-weight: 500 !important; }
+html body :is([class*="Label-default-"], [class*="Label-info-"], [class*="Label-primary-"]):not([class*="PageSidebarItem-status-"] *) { background: var(--ka-tint) !important; border-color: var(--ka-tint-line) !important; color: var(--ka-tint-text) !important; }
+html body [class*="Label-success-"]:not([class*="PageSidebarItem-status-"] *), html body [class*="ProtocolLabel-torrent-"][class*="Label-label-"]:not([class*="PageSidebarItem-status-"] *) { background: rgb(16 185 129 / .16) !important; border-color: rgb(16 185 129 / .40) !important; color: var(--ka-good) !important; }
+html body [class*="Label-danger-"]:not([class*="PageSidebarItem-status-"] *) { background: rgb(239 68 68 / .14) !important; border-color: rgb(239 68 68 / .40) !important; color: var(--ka-bad) !important; }
+html body [class*="Label-warning-"]:not([class*="PageSidebarItem-status-"] *) { background: rgb(245 158 11 / .14) !important; border-color: rgb(245 158 11 / .40) !important; color: var(--ka-warn) !important; }
+html body [class*="ProtocolLabel-usenet-"][class*="Label-label-"]:not([class*="PageSidebarItem-status-"] *) { background: var(--ka-tint) !important; border-color: var(--ka-tint-line) !important; color: var(--ka-tint-text) !important; }
+html body [class*="Label-inverse-"] { background: var(--ka-raised) !important; border-color: var(--ka-line) !important; color: var(--ka-text) !important; }
+html body [class*="Label-disabled-"] { background: transparent !important; border-color: var(--ka-line) !important; color: var(--ka-soft) !important; }
+html body [class*="Label-outline-"] { background: transparent !important; }
+
+/* Progress bars: a flat track, the fill in Volt (status bars keep their colour), rounded ends */
+html body [class*="ProgressBar-container-"] { background: var(--ka-track) !important; border-radius: 6px !important; box-shadow: none !important; overflow: hidden; }
+html body [class*="ProgressBar-progressBar-"] { box-shadow: none !important; background-image: none !important; }
+html body :is([class*="ProgressBar-primary-"], [class*="ProgressBar-info-"], [class*="ProgressBar-purple-"]) { background-color: var(--ka-volt) !important; }
+html body [class*="ProgressBar-success-"] { background-color: var(--ka-good) !important; }
+html body [class*="ProgressBar-danger-"] { background-color: var(--ka-bad) !important; }
+html body [class*="ProgressBar-warning-"] { background-color: var(--ka-warn) !important; }
+/* Green bars carry white text: a deeper green keeps it readable, like the blue and red bars */
+html body [class*="ProgressBar-success-"] { background-color: #059669 !important; }
+html[style*="--pageBackground: #f5f7fa"] body [class*="ProgressBar-success-"] { background-color: var(--ka-good) !important; }
+/* Posters: the status bar under the artwork runs edge to edge, so it is square (rounded ends looked cut off) */
+html body [class*="IndexProgressBar-progress-"][class*="ProgressBar-container-"] { border-radius: 0 !important; }
+
+/* Posters: no fill behind the artwork (a Snow link background bled through the anti-aliased rounded corners as a light fringe) */
+html body :is([class*="IndexPoster-link-"], [class*="IndexPoster-posterContainer-"], [class*="IndexPoster-poster-"]) { background: transparent !important; }
+/* Posters: the card colour under each poster, 9px corners, soft text */
+html body :is([class*="IndexPoster-content-"], [class*="SeriesIndexPoster-content-"], [class*="MovieIndexPoster-content-"], [class*="ArtistIndexPoster-content-"]) { background: var(--ka-card) !important; border-radius: 9px !important; overflow: hidden; box-shadow: 0 2px 8px var(--ka-shadow) !important; }
+html body :is([class*="Poster-title-"], [class*="IndexPoster-nextAiring-"], [class*="PosterInfo-info-"], [class*="IndexPoster-title-"], [class*="IndexPoster-nextAiring-"]) { background: var(--ka-card) !important; color: var(--ka-soft) !important; }
+html body [class*="PageJumpBarItem-jumpBarItem-"] { color: var(--ka-soft) !important; border-bottom-color: var(--ka-line) !important; }
+html body [class*="PageJumpBarItem-jumpBarItem-"]:hover { color: var(--ka-accent) !important; background: transparent !important; }
+html body [class*="IndexFooter-footer-"], html body [class*="SeriesIndexFooter-footer-"] { color: var(--ka-soft) !important; }
+
+/* Calendar: day cells in the card colour, today one step up, events as small rows with a status edge */
+html body [class*="CalendarDay-day-"] { background: transparent !important; border-color: var(--ka-line) !important; }
+html body [class*="CalendarDay-isToday-"] { background: var(--ka-raised) !important; }
+html body [class*="DayOfWeek-dayOfWeek-"] { background: transparent !important; color: var(--ka-soft) !important; border-color: var(--ka-line) !important; font-weight: 500; }
+html body [class*="DayOfWeek-isToday-"] { background: var(--ka-raised) !important; color: var(--ka-accent) !important; }
+html body [class*="CalendarDay-dayOfMonth-"] { color: var(--ka-soft) !important; border-color: var(--ka-line) !important; }
+html body [class*="CalendarEvent-event-"], html body [class*="AgendaEvent-event-"] { background: var(--ka-raised) !important; border-radius: 4px !important; color: var(--ka-text) !important; border-top: 0 !important; border-right: 0 !important; border-bottom: 0 !important; }
+html body [class*="CalendarEvent-event-"] { margin: 3px 4px !important; }
+html body :is([class*="CalendarHeader-titleDesktop-"], [class*="CalendarHeader-titleMobile-"]) { color: var(--ka-text) !important; font-weight: 600; }
+html body [class*="Legend-legend-"] { color: var(--ka-soft) !important; }
+
+/* Notices: the card colour with a coloured edge */
+html body [class*="Alert-alert-"] { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-left: 3px solid var(--ka-volt) !important; color: var(--ka-text) !important; border-radius: 6px !important; }
+html body [class*="Alert-success-"] { border-left-color: var(--ka-good) !important; }
+html body [class*="Alert-warning-"] { border-left-color: var(--ka-warn) !important; }
+html body [class*="Alert-danger-"] { border-left-color: var(--ka-bad) !important; }
+
+/* Tooltips and pop-overs: a raised card with a thin line */
+html body :is([class*="Tooltip-tooltip-"], [class*="Popover-body-"]) { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; color: var(--ka-text) !important; border-radius: 6px !important; box-shadow: 0 8px 24px var(--ka-shadow) !important; }
+html body [class*="Popover-title-"] { background: var(--ka-raised) !important; border-color: var(--ka-line) !important; color: var(--ka-text) !important; }
+
+/* Links and descriptions */
+html body [class*="Link-link-"][class*="Link-to-"]:not([class*="PageSidebarItem-"]):not([class*="PageToolbarButton-"]):not([class*="IndexPoster-"] *) { color: var(--ka-accent) !important; }
+html body [class*="DescriptionListItemTitle-title-"] { color: var(--ka-soft) !important; font-weight: 500 !important; }
+html body [class*="DescriptionListItemDescription-description-"] { color: var(--ka-text) !important; }
+
+/* Scroll bars in the page colours */
+html body [class*="OverlayScroller-thumb-"], html body [class*="-thumb-"]:not([class*="QualityDefinition-thumb-"]) { background-color: var(--ka-line) !important; border-radius: 6px !important; }
+html body [class*="OverlayScroller-track-"] { background: transparent !important; }
+
+/* Calendar events: the title in the text colour, the details soft (the app paints them white, unreadable in light) */
+html body [class*="CalendarEvent-event-"] :is([class*="-movieTitle-"], [class*="-seriesTitle-"], [class*="-artistName-"], [class*="-episodeTitle-"], [class*="-albumTitle-"]) { color: var(--ka-text) !important; font-weight: 500; }
+html body [class*="CalendarEvent-event-"] :is([class*="-movieInfo-"], [class*="-episodeInfo-"], [class*="-airTime-"], [class*="-info-"]) { color: var(--ka-soft) !important; }
+html body [class*="CalendarEvent-event-"] [class*="CalendarEvent-underlay-"] { color: inherit !important; }
+html body [class*="LegendItem-legendItem-"], html body [class*="LegendIconItem-legendIconItem-"] { color: var(--ka-soft) !important; }
+/* Sidebar: only the open page is a lit row; its section heading keeps the accent text without the row */
+html body [class*="PageSidebarItem-link-"][class*="PageSidebarItem-isActiveParentLink-"] { background: transparent !important; }
+html[style*="--pageBackground: #f5f7fa"] body [class*="PageSidebarItem-link-"][class*="PageSidebarItem-isActiveParentLink-"] { background: transparent !important; color: #0D41AA !important; }
+html body [class*="PageSidebarItem-childLink-"] { padding-left: 45px !important; padding-right: 8px !important; }   /* the text in line with the section names above */
+
+/* Small cards in the settings (indexers, profiles, apps): one step up from the section card, a thin line, no heavy shadow */
+html body [class*="Card-card-"] { background: var(--ka-raised) !important; border: 1px solid var(--ka-line) !important; box-shadow: none !important; color: var(--ka-text) !important; }
+html body [class*="Card-card-"]:hover { border-color: var(--ka-line-strong) !important; }
+/* Sidebar sub-items on one line, a step smaller than the sections */
+html body [class*="PageSidebarItem-childLink-"] { white-space: nowrap; font-size: 13px !important; }
+html body [class*="PageSidebarItem-childLink-"] [class*="PageSidebarItem-noIcon-"] { margin-left: 0 !important; }
+/* Film, series, artist and album pages: the artwork header stays dark in light too (white text over the picture), with a Night
+   veil in place of black, and the dark colours for the chips on it */
+html body [class*="Details-backdropOverlay-"] { background: #0E121C !important; opacity: .82 !important; }
+html[style*="--pageBackground: #f5f7fa"] body [class*="Details-header-"] {
+  --ka-card: #171C2A; --ka-raised: #1F2638; --ka-line: #2A3450; --ka-line-strong: #56607E; --ka-text: #F2F4FA; --ka-strong: #FFFFFF; --ka-soft: #A7AFC4;
+  --ka-accent: #BED5FE; --ka-accent-hover: #DCE9FE; --ka-tint: rgb(70 130 250 / .16); --ka-tint-line: rgb(70 130 250 / .35); --ka-tint-text: #BED5FE;
+  --ka-good: #10B981; --ka-warn: #F59E0B; --ka-bad: #EF4444; --text: #F2F4FA; --text-hover: #FFFFFF; --text-muted: #A7AFC4; color: #F2F4FA; color-scheme: dark;
+}
+html[style*="--pageBackground: #f5f7fa"] body [class*="Details-header-"] { background: transparent !important; }   /* the artwork shows through, under the Night veil, as in dark */
+html body [class*="Details-header-"] [class*="InfoLabel-title-"] { color: var(--ka-soft) !important; }
+html body [class*="Details-header-"] [class*="InfoLabel-label-"] { color: var(--ka-text) !important; }
+/* Radarr's details boxes (Path, Status, Quality Profile...) drawn like Sonarr's and Lidarr's labels: one line, the same 1px tint
+   line and 3px 7px padding, the name in small soft text in front of the value where those apps have an icon */
+html body [class*="InfoLabel-label-"][class*="InfoLabel-default-"] { display: inline-flex !important; align-items: center; gap: 7px; border: 1px solid var(--ka-tint-line) !important; padding: 3px 7px !important; line-height: 17px !important; }
+html body [class*="InfoLabel-label-"] [class*="InfoLabel-name-"] { font-size: 12px !important; line-height: 17px !important; margin: 0 !important; color: var(--ka-soft) !important; }
+html body [class*="InfoLabel-label-"][class*="InfoLabel-default-"] > div:last-child { display: flex; align-items: center; height: 18px; }
+html body [class*="InfoLabel-label-"] [class*="MovieStatusLabel-"] { padding-left: 5px !important; }   /* space between the status bar and its word */
+html[style*="--pageBackground: #f5f7fa"] body [class*="Details-header-"] { --helpTextColor: #A7AFC4 !important; --textColor: #F2F4FA !important; --defaultColor: #F2F4FA !important; --warningColor: #F59E0B !important; --dangerColor: #EF4444 !important; --successColor: #10B981 !important; --primaryColor: #4682FA !important; }
+/* Add New search results (series, films, artists, albums): Kumo cards. One colour job each: the name in the strong text colour
+   and the year soft, neutral chips (icon soft, text in the text colour), the link icon and the metadata credit soft until
+   pointed at. Hover only strengthens the card's border (no lift, no shadow, no tint). */
+html body [class*="SearchResult-searchResult-"] { border-radius: 9px !important; margin-bottom: 16px !important; }
+html body [class*="SearchResult-searchResult-"] [class*="SearchResult-underlay-"] { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; box-shadow: none !important; }
+html body [class*="SearchResult-searchResult-"]:hover [class*="SearchResult-underlay-"] { border-color: var(--ka-line-strong) !important; box-shadow: none !important; background: var(--ka-card) !important; }
+html body [class*="SearchResult-searchResult-"]:hover { box-shadow: none !important; transform: none !important; }
+html body [class*="SearchResult-searchResult-"] [class*="SearchResult-title-"] { color: var(--ka-strong) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="SearchResult-title-"] [class*="SearchResult-year-"], html body [class*="SearchResult-searchResult-"] [class*="SearchResult-year-"] { color: var(--ka-soft) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="Label-label-"] { background: var(--ka-raised) !important; border: 1px solid var(--ka-line) !important; color: var(--ka-text) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="Label-label-"] :is(svg, [class*="HeartRating-"]) { color: var(--ka-soft) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="Label-label-"] [class*="HeartRating-rating-"] { color: var(--ka-text) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="Label-label-"] [class*="HeartRating-rating-"] svg { color: var(--ka-soft) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="Label-label-"] * { color: inherit; }
+html body [class*="SearchResult-searchResult-"] [class*="SearchResult-"][class*="Link-"], html body [class*="SearchResult-searchResult-"] [class*="SearchResult-"][class*="Link-"] svg, html body [class*="SearchResult-searchResult-"] [class*="MetadataAttribution-attribution-"] { color: var(--ka-soft) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="SearchResult-"][class*="Link-"]:hover, html body [class*="SearchResult-searchResult-"] [class*="SearchResult-"][class*="Link-"]:hover svg, html body [class*="SearchResult-searchResult-"] [class*="MetadataAttribution-attribution-"]:hover { color: var(--ka-accent) !important; }
+html body [class*="SearchResult-searchResult-"] [class*="SearchResult-overview-"] { color: var(--ka-text) !important; }
+html body [class*="MetadataAttribution-attribution-"], html body [class*="MetadataAttribution-attribution-"] a { color: var(--ka-soft) !important; }
+html body [class*="MetadataAttribution-attribution-"] a:hover { color: var(--ka-accent) !important; }
+/* The Add New search bar: one joined input (icon | text | clear), the input colours, line border, 8px outer corners */
+html body [class*="AddNew"][class*="-searchIconContainer-"]:not([class*="ModalContent-"]) { background: var(--ka-input) !important; border: 1px solid var(--ka-line) !important; border-right: 0 !important; border-radius: 8px 0 0 8px !important; color: var(--ka-soft) !important; box-sizing: border-box; }
+html body [class*="AddNew"][class*="-searchInput-"]:not([class*="ModalContent-"]) { background: var(--ka-input) !important; border: 1px solid var(--ka-line) !important; border-left: 0 !important; border-right: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html body [class*="AddNew"][class*="-searchInput-"]:not([class*="ModalContent-"]):focus { outline: none !important; }
+html body [class*="AddNew"][class*="-searchInputContainer-"]:not([class*="ModalContent-"]):focus-within :is([class*="-searchIconContainer-"], [class*="-searchInput-"], [class*="-clearLookupButton-"]) { border-color: var(--ka-volt) !important; }
+html body [class*="AddNew"][class*="-clearLookupButton-"]:not([class*="ModalContent-"]) { background: var(--ka-input) !important; border: 1px solid var(--ka-line) !important; border-left: 0 !important; border-radius: 0 8px 8px 0 !important; color: var(--ka-soft) !important; }
+html body [class*="AddNew"][class*="-clearLookupButton-"]:not([class*="ModalContent-"]):hover { color: var(--ka-text) !important; }
+
+/* Sonarr seasons: one Kumo card each (card colour, line border, 9px corners), not a tinted band with a second card nested
+   in it. The episode list sits flat inside, under a line; the collapse bar is the card's foot, under a line. */
+html body [class*="SeriesDetailsSeason-season-"] { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; overflow: hidden; box-shadow: none !important; }
+html body [class*="SeriesDetailsSeason-episodes-"] { border-top: 1px solid var(--ka-line) !important; padding-top: 0 !important; }
+html body [class*="SeriesDetailsSeason-season-"] [class*="SeriesDetailsSeason-episodes-"] > [class*="Table-tableContainer-"][class*="Table-tableContainer-"] { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; }
+html body [class*="SeriesDetailsSeason-collapseButtonContainer-"] { background: transparent !important; border-top: 1px solid var(--ka-line) !important; }
+html body [class*="SeriesDetailsSeason-season-"] [class*="SeriesDetailsSeason-episodes-"] > [class*="Table-tableContainer-"][class*="Table-tableContainer-"] { padding: 8px 0 !important; }
+html body [class*="SeriesDetailsSeason-episodes-"] :is(th, td):first-child { padding-left: 5.5px !important; }   /* the rows' first and last icons in line with the season header's */
+html body [class*="SeriesDetailsSeason-episodes-"] :is(th, td):last-child { padding-right: 2.4px !important; }
+html body [class*="SeriesDetailsSeason-collapseButtonIcon-"] { color: var(--ka-soft) !important; }   /* the soft colour, like the header's chevron */
+/* Lidarr: each disc is one card like a Sonarr season - the header, the tracks straight under a line (not a second card) and the
+   collapse bar under a line, all on the card colour */
+html body [class*="AlbumDetailsMedium-medium-"] { background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; overflow: hidden; box-shadow: none !important; }
+html body [class*="AlbumDetailsMedium-tracks-"] { border-top: 1px solid var(--ka-line) !important; padding-top: 0 !important; }
+html body [class*="AlbumDetailsMedium-medium-"] [class*="AlbumDetailsMedium-tracks-"] > [class*="Table-tableContainer-"][class*="Table-tableContainer-"] { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; margin: 0 !important; padding: 8px 0 !important; }
+html body [class*="AlbumDetailsMedium-collapseButtonContainer-"] { background: transparent !important; border-top: 1px solid var(--ka-line) !important; border-radius: 0 !important; }
+html body [class*="AlbumDetailsMedium-tracks-"] :is(th, td):first-child { padding-left: 16px !important; }   /* track numbers and the last icons on the disc title's 16px edge */
+html body [class*="AlbumDetailsMedium-tracks-"] :is(th, td):last-child { padding-right: 7.25px !important; text-align: right !important; }   /* the bin icon on the same 16px edge (its button adds the rest) */
+/* Chaptarr: an author's Books tab is the books table's own card, without the second frame Chaptarr draws round it */
+html body [class*="AuthorDetailsSeason-bookType-"] { background: transparent !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html body [class*="AuthorDetailsSeason-books-"] { border-top: 0 !important; padding-top: 0 !important; }
+/* Section cards: the title inside the card, as far from the top edge as the content is from the sides (a fieldset legend sits
+   on the border otherwise), and no extra room under the last setting */
+html body [class*="FieldSet-fieldSet-"] > [class*="FieldSet-legend-"] { float: left; width: 100%; padding-top: 0 !important; line-height: 1.2 !important; }
+html body [class*="FieldSet-fieldSet-"] > [class*="FieldSet-legend-"] + * { clear: both; }
+html body [class*="FieldSet-fieldSet-"] > :last-child > [class*="FormGroup-group-"]:last-child,
+html body [class*="FieldSet-fieldSet-"] > [class*="FormGroup-group-"]:last-child { margin-bottom: 0 !important; }
+/* Switches made of segments (Chaptarr's Audiobooks / All / eBooks): drawn like SABnzbd's Queue / History switcher, a 34px card-coloured
+   strip with rounded tabs inside, the chosen one in the fill blue with white text, in place of green */
+html body [class*="SegmentedToggle-toggle-"] { display: inline-flex !important; align-items: center; gap: 2px; height: 34px !important; padding: 3px !important; box-sizing: border-box; background: var(--ka-card) !important; border: 1px solid var(--ka-line) !important; border-radius: 9px !important; overflow: visible !important; }
+html body [class*="SegmentedToggle-option-"] { height: 26px !important; padding: 0 12px !important; border-radius: 6px !important; background: transparent !important; color: var(--ka-soft) !important; font-weight: 500; display: inline-flex !important; align-items: center; gap: 6px; }
+html body [class*="SegmentedToggle-option-"]:hover:not([class*="SegmentedToggle-active-"]) { background: var(--ka-row-hover) !important; color: var(--ka-strong) !important; }
+html body [class*="SegmentedToggle-option-"][class*="SegmentedToggle-active-"] { background: var(--ka-fill) !important; color: var(--ka-on-fill) !important; }
+html body [class*="SegmentedToggle-option-"] [class*="-icon-"] { color: inherit !important; }
+/* Chaptarr's poster rows (monitored, audiobook / e-book): the card colour like the title above them, not its fixed grey */
+html body [class*="IndexPoster-mediaSummary-"] { background: var(--ka-card) !important; color: var(--ka-soft) !important; }
+
+/* Keyboard shortcuts: keys as flat key caps in the raised colour, the description in the soft colour, one row per shortcut */
+html body [class*="KeyboardShortcutsModalContent-shortcut-"] { display: flex !important; align-items: center !important; justify-content: space-between; gap: 24px; padding: 8px 0 !important; font-size: 14px !important; color: var(--ka-soft) !important; border-bottom: 1px solid var(--ka-line); }
+html body [class*="KeyboardShortcutsModalContent-shortcut-"]:last-child { border-bottom: 0; }
+html body [class*="KeyboardShortcutsModalContent-key-"] { min-width: 28px; height: 26px; padding: 0 8px !important; box-sizing: border-box; display: inline-flex !important; align-items: center; justify-content: center; background: var(--ka-raised) !important; color: var(--ka-text) !important; border: 1px solid var(--ka-line) !important; border-radius: 6px !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500; line-height: 1 !important; white-space: nowrap; }
+/* Bottom bars (bulk edit on Collections, Discover, Search): same band and line as the toolbar */
+html body [class*="PageContentFooter-contentFooter-"] { background: var(--ka-frame) !important; border-top: 1px solid var(--ka-line) !important; color: var(--ka-text) !important; }
+html body [class*="PageContentFooter-contentFooter-"] [class*="FooterLabel-label-"], html body [class*="PageContentFooter-contentFooter-"] [class*="selectedReleasesLabel"] { color: var(--ka-soft) !important; }
+/* Hints inside select boxes (Settings > UI date formats, file naming) */
+html body [class*="HintedSelectInputSelectedValue-hintText-"], html body [class*="HintedSelectInputOption-hintText-"] { color: var(--ka-soft) !important; }
+/* Prowlarr history: Season / Episode parameters as a quiet label with its value */
+html body [class*="HistoryRowParameter-parameter-"] { background: var(--ka-raised) !important; border-color: var(--ka-line) !important; }
+html body [class*="HistoryRowParameter-info-"] { color: var(--ka-soft) !important; }
+html body [class*="HistoryRowParameter-value-"] { background: var(--ka-card) !important; color: var(--ka-text) !important; }
+/* Posters: tags sit on the card itself, not on a grey strip */
+html body [class*="IndexPoster-tags-"] { background: var(--ka-card) !important; padding: 2px 4px 0 !important; }
+/* Posters: 8px under the last line of every card (a tag row or a text line), so nothing sits on the bottom edge */
+html body [class*="IndexPoster-content-"]:has(> :is([class*="IndexPoster-title-"], [class*="IndexPoster-tags-"])) { padding-bottom: 8px !important; }
+/* Posters: titles and info lines on one line each */
+html body [class*="IndexPoster-title-"] { white-space: nowrap !important; overflow: hidden !important; text-overflow: ellipsis !important; line-height: 18px !important; padding: 0 10px !important; }   /* one line, "…" when too long (the full name shows on hover); the apps size the rows for one line */
+/* Posters: the hover buttons sit on a solid Night pill with white icons, readable on any poster, both modes */
+html body [class*="IndexPoster-controls-"][class*="Label-"] { background: rgb(14 18 28 / .92) !important; border: 0 !important; border-radius: 6px !important; padding: 3px 6px !important; box-shadow: 0 2px 8px rgb(0 0 0 / .35) !important; }
+html body [class*="IndexPoster-controls-"] :is(button, a, span, svg) { color: #F2F4FA !important; }
+html body [class*="IndexPoster-controls-"] :is(button, a, span):hover, html body [class*="IndexPoster-controls-"] :is(button, a, span):hover svg { color: #BED5FE !important; }
+/* Links pop-up: wraps its links instead of running off the window; the title is a plain heading with a line under it */
+html body [class*="Tooltip-tooltip-"] [class*="DetailsLinks-links-"] { max-width: 480px; gap: 4px 0; }
+html body [class*="Popover-title-"] { background: transparent !important; border-bottom: 1px solid var(--ka-line) !important; font-weight: 600 !important; }
+/* Sidebar rows as compact as FreshRSS and Karakeep: 32px rows, 1px apart, contents on the row's middle (side insets unchanged) */
+html body [class*="PageSidebarItem-item-"] { margin-top: 0 !important; margin-bottom: 1px !important; }
+html body [class*="PageSidebarItem-link-"] { display: flex !important; align-items: center; height: 32px; box-sizing: border-box; padding-top: 0 !important; padding-bottom: 0 !important; }
+html body [class*="PageSidebarItem-link-"] [class*="PageSidebarItem-iconContainer-"] { display: inline-flex !important; align-items: center; justify-content: center; height: 16px; }
+html body [class*="PageSidebarItem-link-"] [class*="PageSidebarItem-status-"] { float: none !important; margin-left: auto !important; display: inline-flex !important; align-items: center; }
+/* Overview view (films, series, artists): the name in the strong text colour, 20px semibold (:not(#kumo) outweighs the general
+   link colour); the overview soft, 13px; the info
+   rows 13px with soft icons. Links keep these colours and only take the accent colour when pointed at */
+html body a[class*="IndexOverview-title-"]:not(#kumo) { color: var(--ka-strong) !important; font-size: 20px !important; font-weight: 600 !important; line-height: 28px !important; }
+html body a[class*="IndexOverview-title-"]:not(#kumo):hover { color: var(--ka-accent) !important; text-decoration: none !important; }
+html body a[class*="IndexOverview-overview-"], html body a[class*="IndexOverview-overview-"] * { color: var(--ka-soft) !important; font-size: 13px !important; line-height: 20px !important; }
+html body a[class*="IndexOverview-overview-"]:hover { text-decoration: none !important; }
+html body [class*="IndexOverviewInfoRow-infoRow-"] { color: var(--ka-text) !important; font-size: 13px !important; }
+html body [class*="IndexOverviewInfoRow-infoRow-"] svg { color: var(--ka-soft) !important; }
+/* Posters: 8px between the status bar and the first line, the same as under the last line */
+html body [class*="IndexPoster-content-"]:has(> :is([class*="IndexPoster-title-"], [class*="IndexPoster-tags-"])) > [class*="IndexProgressBar-progress-"] { margin-bottom: 8px !important; }
+/* With nothing under the bar the card ends at the bar (no empty strip) */
+/* The next airing date is a label on the poster, just above the bar, so it never makes a card taller than its cell (the apps
+   leave no room for it); bottom centre of the poster, 10px above the bar, 24px high like the hover buttons, which sit centred just above it */
+html body [class*="IndexPoster-content-"] [class*="IndexPoster-controls-"] { left: 50% !important; right: auto !important; transform: translateX(-50%); width: max-content !important; white-space: nowrap !important; }   /* max-content: centred at 50% it would otherwise wrap in the half width left */
+html body [class*="IndexPoster-content-"]:has(> [class*="IndexPoster-nextAiring-"]) [class*="IndexPoster-controls-"] { bottom: 38px !important; }
+html body [class*="IndexPoster-content-"] { position: relative; container-type: inline-size; }   /* cqw = the poster width (posters are 1.475 times as tall) */
+html body [class*="IndexPoster-content-"] > [class*="IndexPoster-nextAiring-"] { position: absolute !important; top: calc(147.5cqw - 34px); left: 50%; transform: translateX(-50%); white-space: nowrap; z-index: 2; background: rgb(14 18 28 / .92) !important; color: #F2F4FA !important; border-radius: 6px; padding: 3px 6px !important; font-size: 12px !important; line-height: 18px !important; box-shadow: 0 2px 8px rgb(0 0 0 / .35); pointer-events: none; }
+/* The name semibold in the text colour; the lines under it (monitored, quality, dates) a size smaller, soft */
+html body [class*="IndexPoster-title-"] { font-size: 12px !important; }
+html body [class*="IndexProgressBar-progress-"] + [class*="IndexPoster-title-"] { font-size: 13px !important; font-weight: 600 !important; color: var(--ka-strong) !important; }
+/* Menus (View, Sort, Filter, the row menus): 32px rows of 13px text with 12px sides, like the sidebar; no square shadow inside
+   the rounded card */
+html body [class*="MenuContent-scroller-"] { box-shadow: none !important; border-radius: 6px; }
+html body button[class*="MenuItem-menuItem-"], html body a[class*="MenuItem-menuItem-"] { display: flex !important; align-items: center; min-height: 32px; padding: 6px 12px !important; box-sizing: border-box; font-size: 13px !important; line-height: 20px !important; }
+html body [class*="SelectedMenuItem-item-"] { gap: 16px; }
+/* Table rows: the highlight is rounded (8px); the row's own top line goes while it is lit, the line under it stays */
+html body :is([class*="TableRow-row-"], [class*="VirtualTableRow-row-"], [class*="IndexTable-row-"]):hover { background: transparent !important; }
+html body :is([class*="TableRow-row-"], [class*="VirtualTableRow-row-"], [class*="IndexTable-row-"]):hover > * { background: var(--ka-row-hover) !important; border-top-color: transparent !important; }
+html body :is([class*="TableRow-row-"], [class*="VirtualTableRow-row-"], [class*="IndexTable-row-"]):hover > :first-child { border-top-left-radius: 8px; border-bottom-left-radius: 8px; }
+html body :is([class*="TableRow-row-"], [class*="VirtualTableRow-row-"], [class*="IndexTable-row-"]):hover > :last-child { border-top-right-radius: 8px; border-bottom-right-radius: 8px; }
+html[style*="--pageBackground: #f5f7fa"] body :is([class*="TableRow-row-"], [class*="VirtualTableRow-row-"], [class*="IndexTable-row-"]):hover > * { background: #DCE9FE !important; }   /* light: Cloud, the faint hover colour is lost on white */
+html body :is([class*="TableRow-row-"], [class*="VirtualTableRow-row-"], [class*="IndexTable-row-"]):hover + * > * { border-top-color: transparent !important; }   /* the line under a lit row goes too, so no line ends stick out past its rounded corners */
+
+/* Sidebar: 11px between each icon and its name (7px looked cramped); the sub-pages stay in line with the names */
+html body [class*="PageSidebarItem-link-"] [class*="PageSidebarItem-iconContainer-"] { margin-right: 11px !important; }
+
+/* File boxes on a film, series or album page: the table's first and last columns 12px in from the box, and the
+   "No ... files to manage" text on the same 12px edge (it sat 28px in) */
+html body :is([class*="FileEditorTable-container-"], [class*="ExtraFileTable-container-"]) :is(th, td):first-child { padding-left: 12px !important; }
+html body :is([class*="FileEditorTable-container-"], [class*="ExtraFileTable-container-"]) :is(th, td):last-child { padding-right: 12px !important; }
+html body [class*="TableContent-blankpad-"] { padding-left: 12px !important; padding-right: 12px !important; }
+
+/* Monitor (bookmark) button on cast and crew pictures: white on a dark rounded backdrop, readable on any photo */
+html body [class*="CreditPoster-toggleMonitoredContainer-"] { top: 6px !important; left: 6px !important; }
+html body [class*="CreditPoster-monitorToggleButton-"] { width: 26px !important; height: 26px !important; display: inline-flex !important; align-items: center; justify-content: center;
+  background: rgb(5 7 13 / .62) !important; border-radius: 6px !important; color: #FFFFFF !important; box-shadow: 0 1px 3px rgb(0 0 0 / .4); }
+html body [class*="CreditPoster-monitorToggleButton-"]:hover { background: #0D41AA !important; color: #FFFFFF !important; }
+html body [class*="CreditPoster-monitorToggleButton-"] svg { width: 14px !important; height: 14px !important; color: inherit !important; }
+
+/* Header search: starts on the sidebar's edge and is 25% longer (250px, was 200px); its icon 10px into the box */
+html body [class*="PageHeader-header-"] [class*="SearchInput-wrapper-"] input { margin-left: 0 !important; width: 250px !important; }
+html body [class*="PageHeader-header-"] [class*="SearchInput-wrapper-"] > svg { left: 10px !important; }

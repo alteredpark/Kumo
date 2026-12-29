@@ -1,23 +1,25 @@
 # Kumo theme for Uptime Kuma status pages
 
-Turns an [Uptime Kuma](https://uptime.kuma.pet) status page into a compact, see-through panel to embed in a dashboard such as Homepage.
+Near-black blue in dark mode and pale blue-grey in light mode, for [Uptime Kuma](https://uptime.kuma.pet) status pages. They work on their own, or embedded in a dashboard such as Homepage.
 
-![Uptime Kuma status page with the Kumo theme, embedded in a dark page](screenshots/status-page.png)
+![Uptime Kuma status page with the Kumo theme, dark](screenshots/dark.png)
+
+![Uptime Kuma status page with the Kumo theme, light](screenshots/light.png)
 
 Tested on Uptime Kuma 2.5.13.
 
 ## What it changes
 
-- Transparent background, so your dashboard shows through
-- Smaller rows and headings, with the page title and footer hidden
+- The page, cards and groups in the Kumo colours, dark and light
+- Lime green for up, in the heartbeat bars and the uptime pills; red for down, amber for pending and blue for maintenance
+- Tags such as the certificate expiry in a quiet grey, so they do not compete with the status colours
+- Smaller rows and headings. The logo, the footer and the **Edit Status Page** buttons are hidden. To edit a page later, open its address with `?edit` at the end
 - The [Inter](https://rsms.me/inter/) font, loaded from Google Fonts. To avoid that request, delete the `@import` line; your system font is used instead
-
-It is made for embedding on a dark page. Opened on its own, the page has a white background.
 
 ## Install
 
 1. In Uptime Kuma, open **Status Pages**, choose a page and select **Edit Status Page**.
-2. Set the theme to **Dark**.
+2. Set the theme to **Auto** to follow the browser, or to **Dark** or **Light**.
 3. Paste the contents of [`kumo.css`](kumo.css) into **Custom CSS** and save. Each status page has its own field.
 
 ## Embed it
@@ -30,8 +32,6 @@ environment:
 ```
 
 This also lets any other site embed your Uptime Kuma, so only use it where that is acceptable.
-
-If the panel gets a white background, your dashboard declares itself dark. Add this style to the frame: `color-scheme: normal`.
 
 ## Licence
 

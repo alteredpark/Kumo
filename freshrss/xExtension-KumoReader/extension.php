@@ -12,10 +12,12 @@ declare(strict_types=1);
  * - Video chapters and pausing (entry_before_display, after the "YouTube Video Feed" extension built the player):
  *   enables the iframe JS API on the player, and lists the video's chapters under it, parsed from the description.
  * - Published-date column and even star/read columns in the article list (static CSS and JS).
+ * - KumoVision extras (js_vars + static JS): the FreshRSS version at the foot of the sidebar, and a tooltip on the toolbar's
+ *   mark-all-as-read button (the theme draws it as an icon, so its words no longer show).
  */
 final class KumoReaderExtension extends Minz_Extension {
 	/** Switches on the settings page */
-	public const TWEAKS = ['shorts', 'chapters', 'pause', 'dates', 'columns'];
+	public const TWEAKS = ['shorts', 'chapters', 'pause', 'dates', 'columns', 'vision'];
 
 	private const CACHE_FILE = 'shorts-cache.json';
 	private const CACHE_MAX = 5000;
@@ -53,6 +55,10 @@ final class KumoReaderExtension extends Minz_Extension {
 		if ($this->isOn('columns')) {
 			Minz_View::appendStyle($this->getFileUrl('kumo-columns.css'));
 		}
+		if ($this->isOn('vision')) {
+			$this->registerHook(Minz_HookType::JsVars, $this->visionVars(...));
+			Minz_View::appendScript($this->getFileUrl('kumo-vision.js'));
+		}
 	}
 
 	/** Whether a tweak is switched on; also used by configure.phtml */
@@ -70,6 +76,19 @@ final class KumoReaderExtension extends Minz_Extension {
 			$this->setUserConfigurationValue($tweak, Minz_Request::paramBoolean($tweak));
 		}
 		Minz_Request::setGoodNotification(_t('ext.kumoreader.saved'));
+	}
+
+	/**
+	 * What kumo-vision.js needs: the version for the sidebar and FreshRSS's own words for "Mark all as read"
+	 * @param array<string,mixed> $vars
+	 * @return array<string,mixed>
+	 */
+	public function visionVars(array $vars = []): array {
+		$vars['kumoreader'] = [
+			'version' => FRESHRSS_VERSION,
+			'markAllRead' => _t('index.menu.mark_all_read'),
+		];
+		return $vars;
 	}
 
 	//------------------------------------------------------------------------------------------------------------------

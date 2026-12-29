@@ -3,7 +3,7 @@
 
 .flux_header > .item.kumo-pubdate {
 	padding: 0 0.25rem 0 0.5rem;
-	width: 5.5rem;
+	width: 6rem;
 	color: inherit;
 	font-size: 0.75rem;
 	order: 10;	/* first of the three: date, star, envelope */

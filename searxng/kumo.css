@@ -1,5 +1,9 @@
 /* Kumo theme for SearXNG, by alteredpark: https://github.com/alteredpark/Kumo
-   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark and light, following the style chosen in the preferences. */
+   Dark and light, following the style chosen in the preferences (auto, light or dark).
+   Kumo palette: fills Kumo #0D41AA with white text; accent text Kumo (light) and Ice #BED5FE (dark); the results
+   header is a Night #0E121C band in both modes; pages Frost #F4F6FB / Void #05070D, lines Rule #C9D2E6 / Seam #2A3450. */
+
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
 
 :root {
   --color-base-font: #0B1020;
@@ -8,32 +12,34 @@
   --color-base-background-mobile: #F4F6FB;
   --color-url-font: #0D41AA;
   --color-header-background: #FFFFFF;
-  --color-header-border: #D5DCEC;
+  --color-header-border: #C9D2E6;
   --color-footer-background: #FFFFFF;
-  --color-footer-border: #D5DCEC;
-  --color-sidebar-border: #D5DCEC;
+  --color-footer-border: #C9D2E6;
+  --color-sidebar-border: #C9D2E6;
   --color-sidebar-font: #0B1020;
   --color-btn-background: #0D41AA;
-  --color-search-border: #C3CCE0;
+  --color-search-border: #C9D2E6;
   --color-search-shadow: none;
   --color-search-background-hover: #0D41AA;
   --color-categories-item-selected-font: #0D41AA;
   --color-categories-item-border-selected: #0D41AA;
-  --color-autocomplete-border: #C3CCE0;
+  --color-autocomplete-border: #C9D2E6;
   --color-autocomplete-shadow: none;
-  --color-autocomplete-background-hover: #E8ECF6;
-  --color-result-border: #D5DCEC;
-  --color-result-vim-selected: #E8ECF6;
+  --color-autocomplete-background-hover: #F0F5FF;
+  --color-result-border: #C9D2E6;
+  --color-result-vim-selected: #F0F5FF;
   --color-result-vim-arrow: #0D41AA;
   --color-result-link-font: #0D41AA;
-  --color-result-link-font-highlight: #0D41AA;
-  --color-result-publishdate-font: #525A70;
-  --color-result-engines-font: #525A70;
-  --color-settings-tr-hover: #E8ECF6;
+  --color-result-link-font-highlight: #022F8C;
+  --color-url-visited-font: #2561DC;
+  --color-result-link-visited-font: #2561DC;
+  --color-result-publishdate-font: #434D6B;
+  --color-result-engines-font: #434D6B;
+  --color-settings-tr-hover: #F0F5FF;
   --color-toolkit-checkbox-onoff-on-mark-background: #0D41AA;
   --color-toolkit-checkbox-input-border: #0D41AA;
-  --color-toolkit-select-background: #E8ECF6;
-  --color-toolkit-select-border: #C3CCE0;
+  --color-toolkit-select-background: #F0F5FF;
+  --color-toolkit-select-border: #C9D2E6;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -42,8 +48,8 @@
     --color-base-font-rgb: 242, 244, 250;
     --color-base-background: #05070D;
     --color-base-background-mobile: #05070D;
-    --color-url-font: #8FA6F0;
-    --color-url-visited-font: #B9A5E8;
+    --color-url-font: #BED5FE;
+    --color-url-visited-font: #8EB3FC;
     --color-header-background: #0E121C;
     --color-header-border: #2A3450;
     --color-footer-background: #0E121C;
@@ -63,8 +69,8 @@
     --color-search-background: #0E121C;
     --color-search-font: #F2F4FA;
     --color-search-background-hover: #0D41AA;
-    --color-categories-item-selected-font: #8FA6F0;
-    --color-categories-item-border-selected: #8FA6F0;
+    --color-categories-item-selected-font: #BED5FE;
+    --color-categories-item-border-selected: #BED5FE;
     --color-autocomplete-font: #F2F4FA;
     --color-autocomplete-border: #2A3450;
     --color-autocomplete-shadow: none;
@@ -79,18 +85,18 @@
     --color-result-border: #2A3450;
     --color-result-url-font: #A7AFC4;
     --color-result-vim-selected: #171C2A;
-    --color-result-vim-arrow: #8FA6F0;
+    --color-result-vim-arrow: #BED5FE;
     --color-result-description-highlight-font: #FFFFFF;
-    --color-result-link-font: #8FA6F0;
-    --color-result-link-font-highlight: #A9BBF5;
-    --color-result-link-visited-font: #B9A5E8;
+    --color-result-link-font: #BED5FE;
+    --color-result-link-font-highlight: #DCE9FE;
+    --color-result-link-visited-font: #8EB3FC;
     --color-result-publishdate-font: #7F88A3;
     --color-result-engines-font: #A7AFC4;
     --color-result-search-url-border: #2A3450;
     --color-result-search-url-font: #F2F4FA;
     --color-result-detail-background: #0E121C;
     --color-result-detail-hr: #2A3450;
-    --color-result-detail-link: #8FA6F0;
+    --color-result-detail-link: #BED5FE;
     --color-result-image-span-font: #A7AFC4;
     --color-result-image-span-font-selected: #FFFFFF;
     --color-result-image-background: #171C2A;
@@ -110,13 +116,13 @@
     --color-toolkit-input-text-font: #F2F4FA;
     --color-toolkit-checkbox-onoff-off-background: #1F2638;
     --color-toolkit-checkbox-onoff-on-background: #1F2638;
-    --color-toolkit-checkbox-onoff-on-mark-background: #8FA6F0;
+    --color-toolkit-checkbox-onoff-on-mark-background: #BED5FE;
     --color-toolkit-checkbox-onoff-on-mark-color: #05070D;
     --color-toolkit-checkbox-onoff-off-mark-background: #A7AFC4;
     --color-toolkit-checkbox-onoff-off-mark-color: #05070D;
     --color-toolkit-checkbox-label-background: #171C2A;
     --color-toolkit-checkbox-label-border: #2A3450;
-    --color-toolkit-checkbox-input-border: #8FA6F0;
+    --color-toolkit-checkbox-input-border: #BED5FE;
     --color-toolkit-engine-tooltip-border: #2A3450;
     --color-toolkit-engine-tooltip-background: #171C2A;
     --color-doc-code: #F2F4FA;
@@ -130,8 +136,8 @@
   --color-base-font-rgb: 242, 244, 250;
   --color-base-background: #05070D;
   --color-base-background-mobile: #05070D;
-  --color-url-font: #8FA6F0;
-  --color-url-visited-font: #B9A5E8;
+  --color-url-font: #BED5FE;
+  --color-url-visited-font: #8EB3FC;
   --color-header-background: #0E121C;
   --color-header-border: #2A3450;
   --color-footer-background: #0E121C;
@@ -151,8 +157,8 @@
   --color-search-background: #0E121C;
   --color-search-font: #F2F4FA;
   --color-search-background-hover: #0D41AA;
-  --color-categories-item-selected-font: #8FA6F0;
-  --color-categories-item-border-selected: #8FA6F0;
+  --color-categories-item-selected-font: #BED5FE;
+  --color-categories-item-border-selected: #BED5FE;
   --color-autocomplete-font: #F2F4FA;
   --color-autocomplete-border: #2A3450;
   --color-autocomplete-shadow: none;
@@ -167,18 +173,18 @@
   --color-result-border: #2A3450;
   --color-result-url-font: #A7AFC4;
   --color-result-vim-selected: #171C2A;
-  --color-result-vim-arrow: #8FA6F0;
+  --color-result-vim-arrow: #BED5FE;
   --color-result-description-highlight-font: #FFFFFF;
-  --color-result-link-font: #8FA6F0;
-  --color-result-link-font-highlight: #A9BBF5;
-  --color-result-link-visited-font: #B9A5E8;
+  --color-result-link-font: #BED5FE;
+  --color-result-link-font-highlight: #DCE9FE;
+  --color-result-link-visited-font: #8EB3FC;
   --color-result-publishdate-font: #7F88A3;
   --color-result-engines-font: #A7AFC4;
   --color-result-search-url-border: #2A3450;
   --color-result-search-url-font: #F2F4FA;
   --color-result-detail-background: #0E121C;
   --color-result-detail-hr: #2A3450;
-  --color-result-detail-link: #8FA6F0;
+  --color-result-detail-link: #BED5FE;
   --color-result-image-span-font: #A7AFC4;
   --color-result-image-span-font-selected: #FFFFFF;
   --color-result-image-background: #171C2A;
@@ -198,15 +204,156 @@
   --color-toolkit-input-text-font: #F2F4FA;
   --color-toolkit-checkbox-onoff-off-background: #1F2638;
   --color-toolkit-checkbox-onoff-on-background: #1F2638;
-  --color-toolkit-checkbox-onoff-on-mark-background: #8FA6F0;
+  --color-toolkit-checkbox-onoff-on-mark-background: #BED5FE;
   --color-toolkit-checkbox-onoff-on-mark-color: #05070D;
   --color-toolkit-checkbox-onoff-off-mark-background: #A7AFC4;
   --color-toolkit-checkbox-onoff-off-mark-color: #05070D;
   --color-toolkit-checkbox-label-background: #171C2A;
   --color-toolkit-checkbox-label-border: #2A3450;
-  --color-toolkit-checkbox-input-border: #8FA6F0;
+  --color-toolkit-checkbox-input-border: #BED5FE;
   --color-toolkit-engine-tooltip-border: #2A3450;
   --color-toolkit-engine-tooltip-background: #171C2A;
   --color-doc-code: #F2F4FA;
   --color-doc-code-background: #1F2638;
+}
+
+/* ---------------------------------------------------------------- Kumo design rules */
+
+:root {
+  --kumo-line: #C9D2E6; --kumo-field: #FFFFFF; --kumo-raised: #FFFFFF; --kumo-hover: #F0F5FF; --kumo-soft: #434D6B; --kumo-text: #0B1020;
+  --kumo-tab: #F0F5FF; --kumo-tab-text: #0D41AA; --kumo-tab-hover: #DCE9FE; --kumo-tab-hover-text: #022F8C;
+  --kumo-bar: #0E121C; --kumo-bar-line: #2A3450; --kumo-bar-field: #171C2A; --kumo-bar-text: #F2F4FA; --kumo-bar-soft: #A7AFC4; --kumo-bar-accent: #BED5FE;
+}
+:root.theme-dark, :root.theme-black { --kumo-tab: #1F2638; --kumo-tab-text: #BED5FE; --kumo-tab-hover: #2A3450; --kumo-tab-hover-text: #FFFFFF; --kumo-line: #2A3450; --kumo-field: #171C2A; --kumo-raised: #1F2638; --kumo-hover: #1F2638; --kumo-soft: #A7AFC4; --kumo-text: #F2F4FA; }
+@media (prefers-color-scheme: dark) {
+  :root.theme-auto { --kumo-tab: #1F2638; --kumo-tab-text: #BED5FE; --kumo-tab-hover: #2A3450; --kumo-tab-hover-text: #FFFFFF; --kumo-line: #2A3450; --kumo-field: #171C2A; --kumo-raised: #1F2638; --kumo-hover: #1F2638; --kumo-soft: #A7AFC4; --kumo-text: #F2F4FA; }
+}
+html, body, input, button, select, textarea { font-family: "Inter", system-ui, sans-serif !important; }
+
+/* Search box: one 1px line, 12px corners, the icons centred. The clear (x) and search icons drawn the same size
+   with the same line weight (about 14px, 1.1px): SearXNG's x fills less of its box, so its picture is larger and its line thinner */
+.search_box #send_search svg { width: 18px !important; height: 18px !important; margin: 1.8px !important; }
+.search_box #clear_search svg { width: 28.5px !important; height: 28.5px !important; margin: -3.45px !important; }
+.search_box #clear_search svg path { stroke-width: 21px !important; }
+.search_box { border: 1px solid var(--kumo-line); border-radius: 12px; background: var(--kumo-field); overflow: hidden; }
+.search_box #q, .search_box button { background: transparent !important; }
+
+/* Results header: a Night band with a Seam line in both modes; its search box, categories and top links in the band colours */
+.results_endpoint #search_header { background: var(--kumo-bar) !important; border-bottom: 1px solid var(--kumo-bar-line) !important; }
+.results_endpoint #search_header .search_box { background: var(--kumo-bar-field); border-color: var(--kumo-bar-line); }
+.results_endpoint #search_header :is(#q, button) { color: var(--kumo-bar-text) !important; }
+.results_endpoint #search_header #q::placeholder { color: var(--kumo-bar-soft); }
+.results_endpoint #links_on_top a, .results_endpoint #links_on_top a * { color: var(--kumo-bar-text) !important; }
+
+/* Selects: raised controls with the line, 8px corners, their own chevron 10px in from the right */
+.search_filters select, select.language, .select-wrapper select, form select {
+  appearance: none; background-color: var(--kumo-raised) !important; border: 1px solid var(--kumo-line) !important; border-radius: 8px !important; color: var(--kumo-text) !important;
+  padding-inline: 12px 32px !important; background-image: var(--kumo-chevron) !important; background-repeat: no-repeat !important; background-position: right 10px center !important; background-size: 12px !important;
+  background-origin: border-box !important; background-clip: border-box !important; }   /* SearXNG places the arrow inside the padding */
+.search_filters select:hover, form select:hover { background-color: var(--kumo-hover) !important; }
+:root { --kumo-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23434D6B' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root.theme-dark, :root.theme-black { --kumo-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23A7AFC4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root.theme-auto { --kumo-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23A7AFC4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } }
+
+/* Buttons: one main action (Save, Search) in Kumo; Back and Reset raised with the line */
+input[type=submit], button[type=submit], .button { border-radius: 8px !important; }
+form input[type=submit][value] { background: #0D41AA; color: #FFFFFF; }
+.preferences_back { background: none !important; padding: 0 !important; border: 0 !important; box-shadow: none !important; }   /* the wrapper drew a blue button around the link */
+.preferences_back a { display: inline-flex; align-items: center; height: 34px; padding: 0 14px !important; background: var(--kumo-raised) !important; color: var(--kumo-text) !important; border: 1px solid var(--kumo-line) !important; border-radius: 8px !important; text-decoration: none !important; }
+.preferences_back a:hover { background: var(--kumo-hover) !important; }
+
+/* Autocomplete list: the line around it, hover tint */
+.autocomplete.open:has(li) { border: 1px solid var(--kumo-line) !important; border-radius: 12px !important; }
+.results_endpoint #search_header .autocomplete.open:has(li) { border-color: var(--kumo-bar-line) !important; }
+.autocomplete li:hover, .autocomplete li.active { background: var(--kumo-hover) !important; }
+
+/* Tabs (result categories, preferences sections): no boxes, only the open one is a Kumo block with white text; the rest
+   are plain text that gets a tint when pointed at; no underlines */
+#search_header #categories_container { display: flex; flex-wrap: wrap; gap: 6px; }
+#search_header .category_button { display: inline-flex !important; align-items: center; gap: 6px; height: 32px; margin: 0 !important; padding: 0 12px !important;
+  border: 0 !important; border-radius: 8px !important; background: transparent !important; color: #A7AFC4 !important; font-weight: 500; }
+#search_header .category_button:hover { background: #1F2638 !important; color: #FFFFFF !important; }
+#search_header .category_button.selected { background: #0D41AA !important; color: #FFFFFF !important; }
+#search_header #categories_container { padding-bottom: calc(1rem - 1px); }   /* the same 1rem under the tabs as SearXNG puts between the search box and the tabs */
+.results_endpoint .search_filters { margin-top: 1rem !important; }   /* and the same again from the band's line to the filters */
+#search_header .category_button svg { width: 16px; height: 16px; margin: 0 !important; }
+#search_header .category_button .category_name { text-transform: capitalize; }
+.tabs { gap: 6px; }
+.tabs > label { height: 32px; display: inline-flex !important; align-items: center; margin: 0 6px 12px 0 !important; padding: 0 14px !important; border: 0 !important; border-radius: 8px !important;
+  background: transparent !important; color: var(--kumo-soft) !important; font-weight: 500; text-transform: none !important; letter-spacing: normal; }
+.tabs > label:hover { background: var(--kumo-tab) !important; color: var(--kumo-tab-text) !important; }
+.tabs > input:checked + label { background: #0D41AA !important; color: #FFFFFF !important; border: 0 !important; }
+
+/* Filters under the categories: drawn like the tabs (solid blocks, no line, 8px corners, 32px, 6px apart, Ice text in
+   dark, Kumo text on Cloud in light, as Whisper would vanish on the Frost page) with a chevron, starting on the search box's edge */
+.search_filters { gap: 6px; flex-wrap: wrap; }
+@media (min-width: 50em) { .results_endpoint .search_filters { margin-inline-start: 11.2rem !important; } }   /* SearXNG puts them 8.6px left of the box */
+.search_filters select { width: auto !important; min-width: 0 !important; height: 32px !important; margin: 0 !important; padding-block: 0 !important;
+  border: 0 !important; background-color: var(--kumo-filter, #DCE9FE) !important; color: var(--kumo-tab-text) !important; font-weight: 500; font-size: 14px;
+  --kumo-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%230D41AA' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+:root.theme-dark .search_filters select, :root.theme-black .search_filters select { --kumo-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23BED5FE' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root.theme-auto .search_filters select { --kumo-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23BED5FE' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); } }
+:root.theme-dark, :root.theme-black { --kumo-filter: #1F2638; --kumo-filter-hover: #2A3450; }
+@media (prefers-color-scheme: dark) { :root.theme-auto { --kumo-filter: #1F2638; --kumo-filter-hover: #2A3450; } }
+.search_filters select:hover { background-color: var(--kumo-filter-hover, #BED5FE) !important; color: var(--kumo-tab-hover-text) !important; }
+.search_filters select option { background: var(--kumo-raised); color: var(--kumo-text); font-weight: 400; }
+
+/* About and Preferences in the top corner: icons only (the names stay for screen readers) */
+#links_on_top a { padding: 6px !important; margin: 0 !important; }
+#links_on_top a span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+#links_on_top a svg { width: 22px; height: 22px; margin: 0 !important; }
+#links_on_top a.link_on_top_preferences svg { width: 20px; height: 20px; margin: 1px !important; }   /* the cog's teeth reach its box edge, the info ring does not: 20px draws them the same size */
+#links_on_top a:hover svg { color: var(--kumo-bar-accent); }
+
+/* Preferences tables: the group rows (shaded) rounded at both ends */
+tr.pref-group > :first-child, table tr:hover > :first-child { border-radius: 8px 0 0 8px; }
+tr.pref-group > :last-child, table tr:hover > :last-child { border-radius: 0 8px 8px 0; }
+
+/* Logo and wordmark in Kumo: the results-page magnifier is drawn in SVG; the wordmark (home and Preferences) is a
+   picture, so the picture is used as a mask over a Kumo fill */
+#search_logo svg :is(circle, path) { stroke: #0D41AA !important; }
+#search_logo svg [fill]:not([fill="none"]) { fill: #0D41AA !important; }
+img.logo { object-position: -99999px 0; background: #0D41AA; -webkit-mask: url(/static/themes/simple/img/searxng.png) center / contain no-repeat; mask: url(/static/themes/simple/img/searxng.png) center / contain no-repeat; }
+.index .title { background: #0D41AA !important; -webkit-mask: url(/static/themes/simple/img/searxng.png) center / contain no-repeat; mask: url(/static/themes/simple/img/searxng.png) center / contain no-repeat; }
+
+/* On/off switches as in the other Kumo apps: a 36 x 20 track, a 14px knob with no tick or cross; on = Kumo with a white
+   knob, off = raised with the line and a soft knob. Lined up with the selects' left edge */
+input.checkbox-onoff[type=checkbox] { width: 36px !important; height: 20px !important; margin: 0 !important; vertical-align: middle; border-radius: 10px !important;
+  background: var(--kumo-raised) !important; border: 1px solid var(--kumo-line) !important; box-sizing: border-box; }
+input.checkbox-onoff[type=checkbox]::before { content: "" !important; width: 14px !important; height: 14px !important; top: 2px !important; left: 2px !important;
+  font-size: 0 !important; background: var(--kumo-soft) !important; }
+input.checkbox-onoff[type=checkbox]:checked:not(.reversed-checkbox), input.checkbox-onoff.reversed-checkbox[type=checkbox]:not(:checked) { background: #0D41AA !important; border-color: #0D41AA !important; }
+input.checkbox-onoff[type=checkbox]:checked:not(.reversed-checkbox)::before, input.checkbox-onoff.reversed-checkbox[type=checkbox]:not(:checked)::before { left: 18px !important; background: #FFFFFF !important; }
+input.checkbox-onoff[type=checkbox]:focus::after { display: none !important; }
+input.checkbox-onoff[type=checkbox]:focus-visible { outline: 2px solid #4682FA !important; outline-offset: 2px; }
+
+/* Footer: no line above it; in dark, a 4px Kumo line at the very end of the page, as on Homepage */
+footer { border-top: 0 !important; }
+:root.theme-dark body::after, :root.theme-black body::after { content: ""; display: block; height: 4px; background: #0D41AA; }
+@media (prefers-color-scheme: dark) { :root.theme-auto body::after { content: ""; display: block; height: 4px; background: #0D41AA; } }
+
+/* Footer: one 40px line on the page colour (no band): "SearXNG <version> | Source code | Issues | Stats | Alt instances |
+   Maintainer". SearXNG's own words are hidden and each link is relabelled; the version is written into --kumo-version by
+   apply-theme.sh when the container starts */
+footer { min-height: 0 !important; padding: 0 !important; flex-shrink: 0; background: transparent !important; }   /* body is a flex column: without flex-shrink the footer shrinks to nothing */
+footer p { margin: 0 !important; padding: 10px 0; font-size: 0 !important; line-height: 0; }
+footer p > br { display: none; }
+footer p > a { display: inline-block; font-size: 0 !important; line-height: 20px; text-decoration: none; }
+footer p > a, footer p > a:visited { color: var(--kumo-soft) !important; }   /* one colour, visited or not */
+footer p > a:hover { color: var(--kumo-text) !important; }
+footer p > a::after { font-size: 13px; }
+footer p > a:hover::after { text-decoration: underline; }
+footer p > a:not(:first-child)::before { content: "|"; font-size: 13px; margin: 0 8px; color: var(--kumo-line); }
+footer p > a[href*="/info/"]::after { content: "SearXNG " var(--kumo-version, ""); }
+footer p > a[href$="/searxng/searxng"]::after { content: "Source code"; }
+footer p > a[href*="/issues"]::after { content: "Issues"; }
+footer p > a[href$="/stats"]::after { content: "Stats"; }
+footer p > a[href*="searx.space"]::after { content: "Alt instances"; }
+footer p > a[href^="mailto:"]::after { content: "Maintainer"; }
+
+/* Results column: the answer box and every result on the search box's left edge (11.2rem; SearXNG starts the column
+   at 10rem, so the answer box stuck out and the result text sat 3px short of the line) */
+@media (min-width: 50em) {
+  .results_endpoint #answers { margin-inline-start: 1.2rem !important; box-sizing: border-box; width: calc(44rem + 2px); max-width: none; }   /* and ends where the search box ends (44rem and its two 1px lines) */
+  .results_endpoint #urls > article { padding-inline-start: calc(1.2rem - 2px) !important; }   /* less the 2px see-through line SearXNG keeps on the left for keyboard selection */
 }

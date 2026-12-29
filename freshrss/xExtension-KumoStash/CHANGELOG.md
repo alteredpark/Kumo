@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0 (2026-12-27)
+
+- **First-time setup** box in the settings: shows how many articles were starred before KumoStash was set up (those are never sent on their own), with **Queue all current favourites** and **Leave them**. It goes away after either button.
+
 ## 1.0.0 (2026-12-21)
 
 First public release.

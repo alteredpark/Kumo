@@ -540,6 +540,11 @@ final class KumoStashExtension extends Minz_Extension {
 		$v['skip_feeds'] = array_map('intval', array_values($this->getUserConfigurationArray('skip_feeds') ?? []));
 		$v['last_status'] = $this->getUserConfigurationString('last_status') ?? '';
 		$v['queue_size'] = count($this->getQueue());
+		// First-time setup: stars made before KumoStash was set up are never sent until they are queued once
+		$v['backfill_waiting'] = 0;
+		if (!$this->flag('backfill_done', false) && $this->activeServices() !== []) {
+			$v['backfill_waiting'] = count($this->favouriteIds());
+		}
 		$categories = [];
 		foreach (FreshRSS_Factory::createCategoryDao()->listSortedCategories(true, false) as $cat) {
 			$feeds = [];
@@ -604,6 +609,10 @@ final class KumoStashExtension extends Minz_Extension {
 				}
 				Minz_Request::setGoodNotification($msg);
 				break;
+			case 'backfill_skip':
+				$this->setUserConfigurationValue('backfill_done', true);
+				Minz_Request::setGoodNotification(_t('ext.kumostash.backfill_skipped'));
+				break;
 			case 'clear_queue':
 				$this->saveQueue([]);
 				Minz_Request::setGoodNotification(_t('ext.kumostash.queue_cleared'));
@@ -618,10 +627,16 @@ final class KumoStashExtension extends Minz_Extension {
 			Minz_Request::setBadNotification(_t('ext.kumostash.no_service'));
 			return;
 		}
-		$ids = FreshRSS_Factory::createEntryDao()->listIdsWhere('Z', 0, FreshRSS_Entry::STATE_ALL | FreshRSS_Entry::STATE_FAVORITE,
-			null, order: 'ASC', limit: 0) ?? [];
+		$ids = $this->favouriteIds();
 		$added = $this->enqueue($ids, 0);
+		$this->setUserConfigurationValue('backfill_done', true);
 		Minz_Request::setGoodNotification(_t('ext.kumostash.backfill_queued', $added, count($ids)));
+	}
+
+	/** @return list<string> ids of every starred article */
+	private function favouriteIds(): array {
+		return array_map('strval', FreshRSS_Factory::createEntryDao()->listIdsWhere('Z', 0,
+			FreshRSS_Entry::STATE_ALL | FreshRSS_Entry::STATE_FAVORITE, null, order: 'ASC', limit: 0) ?? []);
 	}
 
 	private function notifyTestResults(): void {

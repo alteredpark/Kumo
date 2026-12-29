@@ -5,10 +5,10 @@
 
 Kumo is a **theme for self-hosted apps**: near-black blue in dark mode and brand blue in light mode, with one matching look across all of them. Some apps are dark only; the table shows which.
 
-You can use it in 20 apps:
+You can use it in 18 apps:
 
 - **Reading and search:** FreshRSS, Karakeep, SearXNG
-- **Photos, documents and media:** Immich, Paperless-ngx, Jellyfin, Plex, Music Assistant
+- **Photos, documents and media:** Immich, Paperless-ngx, Music Assistant
 - **Downloads and libraries:** Sonarr, Radarr, Lidarr, Prowlarr, Chaptarr, qBittorrent, SABnzbd
 - **Home and server:** Home Assistant, Zigbee2MQTT, Homepage, Dockhand, Uptime Kuma (status pages)
 
@@ -28,21 +28,19 @@ Choose your app. Its page has screenshots, the theme file and the install steps.
 | [Dockhand](dockhand/README.md) | Dark and light | A small script at container start |
 | [FreshRSS](freshrss/KumoVision/README.md) (KumoVision) | Dark and light | A theme folder |
 | [Home Assistant](home-assistant/README.md) | Dark and light | A theme file |
-| [Homepage](homepage/README.md) | Dark | `custom.css` in the config folder |
-| [Immich](immich/README.md) | Dark and light | Paste into the custom CSS setting |
-| [Jellyfin](jellyfin/README.md) | Dark | Paste into the custom CSS setting |
+| [Homepage](homepage/README.md) | Dark and light | `custom.css` in the config folder |
+| [Immich](immich/README.md) | Dark and light | The custom CSS setting, and a small script at container start |
 | [Karakeep](karakeep/README.md) | Dark and light | A small script at container start |
 | [Lidarr](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [Music Assistant](music-assistant/README.md) | Dark and light | A small script at container start |
 | [Paperless-ngx](paperless/README.md) | Dark and light | A small script at container start |
-| [Plex](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [Prowlarr](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [qBittorrent](theme-park/README.md) | Dark and light | A theme option for your own theme.park |
 | [Radarr](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [SABnzbd](theme-park/README.md) | Dark | A theme option for your own theme.park |
 | [SearXNG](searxng/README.md) | Dark and light | A small script at container start |
 | [Sonarr](theme-park/README.md) | Dark | A theme option for your own theme.park |
-| [Uptime Kuma](uptime-kuma/README.md) status pages | Dark | Paste into the status page's custom CSS |
+| [Uptime Kuma](uptime-kuma/README.md) status pages | Dark and light | Paste into the status page's custom CSS |
 | [Zigbee2MQTT](zigbee2mqtt/README.md) | Dark and light | A small script at container start |
 
 ## The main theme CSS

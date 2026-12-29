@@ -2,7 +2,7 @@
 
 Near-black blue in dark mode, brand blue in light mode, for [Paperless-ngx](https://docs.paperless-ngx.com).
 
-![Paperless-ngx documents page with the Kumo theme, dark](screenshots/documents.png)
+![Paperless-ngx documents page with the Kumo theme, dark](screenshots/dark.png)
 
 ![Paperless-ngx documents page with the Kumo theme, light](screenshots/light.png)
 
@@ -10,8 +10,9 @@ Tested on Paperless-ngx 3.6.
 
 ## What it changes
 
-- Dark, light and automatic modes are all covered; the full colour change is in dark
-- Links, buttons, menus, cards, pop-ups and the selected document get one matching set of colours and rounded corners
+- Dark, light and automatic modes (**Settings → Appearance**)
+- The top bar is near-black in both modes. Pages, cards, menus, pop-ups and the selected document get one matching set of colours and rounded corners
+- The [Inter](https://rsms.me/inter/) font, loaded from Google Fonts. To avoid that request, delete the `@import` line; your system font is used instead
 - It sets the primary colour for everyone, so each user's own **theme colour** setting has no effect
 
 ## Install

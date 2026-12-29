@@ -16,10 +16,10 @@ The published-date column in the screenshots comes from the [KumoReader](../xExt
 
 | Part | What you get |
 | --- | --- |
-| **Sidebar** | Dark in both versions, with compact rows, plain unread numbers on the right, and a blue accent on where you are; **Important feeds** only shows when it has something unread |
-| **Toolbar** | One centred row of joined buttons, with search on every screen size; there is no logo bar above it |
+| **Sidebar** | Dark in both versions, with the FreshRSS logo at the top and **Settings** under **All** and **Favourites**. Compact rows, feeds indented under their category, plain unread numbers on the right, and a blue accent on where you are; **Important feeds** only shows when it has something unread |
+| **Toolbar** | One centred row of joined buttons, with search on every screen size; there is no logo bar above it. Phones get two rows |
 | **Article list** | One compact line per article, read titles dimmed, star and read buttons at the end of the row, and no heading for each day |
-| **Articles** | Clear text on a plain page, blue links, and no duplicate preview image or download link beside the player |
+| **Articles** | Clear text on a plain page, blue links, and no duplicate preview image or download link beside the player. The bar under an article starts on the text's edge, and the article ends on a line |
 | **End of the list** | A single **Mark all as read** button, hidden when nothing is unread |
 | **Settings, menus and statistics** | The same surfaces, borders and rounded corners throughout |
 | **Icons** | An own set of line icons |

@@ -6,12 +6,14 @@ Near-black blue in dark mode and brand blue in light mode, for [SearXNG](https:/
 
 ![SearXNG with the Kumo theme, light](screenshots/light.png)
 
-Tested on SearXNG 2026.12.20, with the official Docker image.
+Tested on SearXNG 2026.12.23, with the official Docker image.
 
 ## What it changes
 
 - Search page, results, preferences and menus
 - It follows the style chosen in the preferences: auto, light or dark. The black style looks the same as dark
+- The results page has a dark band behind the search box and categories, in both modes
+- A short footer on one line: SearXNG and its version, then the source code, issues, stats, other instances and maintainer links
 
 ## Install
 

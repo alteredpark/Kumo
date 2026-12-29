@@ -1,16 +1,51 @@
 /* Kumo theme for Uptime Kuma status pages, by alteredpark: https://github.com/alteredpark/Kumo
-   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D.
-   Compact and transparent, to embed in a dashboard: no big title and no footer. */
+   Dark and light: set the status page's theme to Auto and it follows the browser.
+   Kumo palette: Void #05070D page, Slate #171C2A cards (light: Frost #F4F6FB page, white cards with a Rule #C9D2E6 line),
+   Zest #AFF03C for up (bars and pills, dark text on it), red for down, amber for pending, Volt #4682FA for maintenance.
+   The heartbeat bars are drawn on a canvas that reads its colours from the --bs-* variables below. */
 
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
-html, body, body.dark, #app { background: transparent !important; font-family: "Inter", system-ui, sans-serif !important; }
-.container { max-width: none !important; padding: 0 6px !important; margin-top: 2px !important; }
-.title-flex, .alert-heading:empty, footer { display: none !important; }
-.overall-status { padding: 8px 14px !important; margin-bottom: 12px !important; font-size: 14px !important; }
-.shadow-box { background: #171C2A !important; box-shadow: none !important; border-radius: 6px !important; }
-.mb-5 { margin-bottom: 12px !important; }
-.group-title { font-size: 13px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .04em; color: #A7AFC4 !important; margin: 0 0 4px !important; }
-.monitor-list { margin-top: 4px !important; }
-.monitor-list .item { padding: 3px 12px !important; }
-.item-name { font-size: 13px !important; }
-body, .item-name, .overall-status { color: #F2F4FA !important; }
+:root, body {
+  --kumo-page: #05070D; --kumo-card: #171C2A; --kumo-card-line: #171C2A; --kumo-chip: #1F2638; --kumo-line: #2A3450;
+  --kumo-text: #F2F4FA; --kumo-strong: #FFFFFF; --kumo-soft: #A7AFC4; --kumo-up-text: #AFF03C;
+  --kumo-up-pill: #AFF03C; --kumo-up-pill-text: #05070D; --kumo-down-pill: rgb(239 68 68 / .22); --kumo-down-pill-text: #FCA5A5;
+  --bs-primary: #AFF03C; --bs-primary-rgb: 175, 240, 60; --bs-danger: #EF4444; --bs-danger-rgb: 239, 68, 68;
+  --bs-warning: #F59E0B; --bs-warning-rgb: 245, 158, 11; --maintenance: #4682FA; --beat-empty-color: #1F2638;
+}
+body:not(.dark) {   /* light */
+  --kumo-page: #F4F6FB; --kumo-card: #FFFFFF; --kumo-card-line: #C9D2E6; --kumo-chip: #F4F6FB; --kumo-line: #C9D2E6;
+  --kumo-text: #0B1020; --kumo-strong: #0B1020; --kumo-soft: #434D6B; --kumo-up-text: #4D7C0F;
+  --kumo-up-pill: rgb(175 240 60 / .35); --kumo-up-pill-text: #3F6212; --kumo-down-pill: rgb(220 38 38 / .12); --kumo-down-pill-text: #B91C1C;
+  --bs-danger: #DC2626; --bs-danger-rgb: 220, 38, 38; --beat-empty-color: #DCE9FE;
+}
+html, body, body.dark, #app { background: var(--kumo-page) !important; color: var(--kumo-text) !important; font-family: "Inter", system-ui, sans-serif !important; }
+.container { max-width: 1200px !important; padding: 20px !important; margin-top: 0 !important; }
+
+/* Title row: the page name in the strong colour, no logo; the footer and the Edit buttons (shown when signed in) hidden */
+.title-flex { margin: 0 0 16px !important; }
+.title-flex img, .title-flex .logo-wrapper { display: none !important; }
+.title-flex .title, .title-flex h1 { font-size: 22px !important; font-weight: 600 !important; color: var(--kumo-strong) !important; margin: 0 !important; }
+.alert-heading:empty, footer { display: none !important; }
+div:has(> [data-testid="edit-button"]) { display: none !important; }   /* to edit a page, open its address with ?edit at the end */
+
+/* Cards: one radius, even padding, a line in light */
+.shadow-box { background: var(--kumo-card) !important; border: 1px solid var(--kumo-card-line) !important; box-shadow: none !important; border-radius: 12px !important; }
+.overall-status { padding: 12px 16px !important; margin-bottom: 20px !important; font-size: 14px !important; font-weight: 600 !important; color: var(--kumo-text) !important; display: flex; align-items: center; gap: 8px; }
+.overall-status :is(svg, .ok) { color: var(--kumo-up-text) !important; fill: currentColor; }
+.overall-status svg :is(path, circle) { fill: currentColor !important; }
+.overall-status :is(.danger, .bad) { color: var(--bs-danger) !important; }
+.mb-5 { margin-bottom: 20px !important; }
+.group-title { font-size: 12px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .04em; color: var(--kumo-soft) !important; margin: 0 0 8px 4px !important; }
+.group-title svg { color: var(--kumo-soft) !important; }
+.monitor-list { margin-top: 0 !important; padding: 6px !important; }
+.monitor-list .item { padding: 8px 10px !important; border-radius: 8px !important; }
+.monitor-list .item:hover { background: var(--kumo-chip) !important; }
+.item-name { font-size: 13px !important; color: var(--kumo-text) !important; }
+.monitor-list .word, .monitor-list .word * { color: var(--kumo-soft) !important; font-size: 11px !important; }
+
+/* Pills: up in Zest with dark text, down a red tint; tags (Cert Exp.) neutral chips */
+.badge.bg-primary { background: var(--kumo-up-pill) !important; color: var(--kumo-up-pill-text) !important; font-weight: 600 !important; }
+.badge.bg-danger { background: var(--kumo-down-pill) !important; color: var(--kumo-down-pill-text) !important; font-weight: 600 !important; }
+.badge.bg-warning { background: rgb(245 158 11 / .25) !important; color: var(--kumo-text) !important; }
+.tag-wrapper { background: var(--kumo-chip) !important; color: var(--kumo-soft) !important; border: 1px solid var(--kumo-line); }
+.tag-wrapper * { color: var(--kumo-soft) !important; }

@@ -1,10 +1,12 @@
 /* Kumo theme for Karakeep, by alteredpark: https://github.com/alteredpark/Kumo
-   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark and light. */
+   Kumo palette (names as in the Kumo colour system): Kumo #0D41AA fill with white text, Ice #BED5FE blue text in dark,
+   Cobalt #2561DC in light, Volt #4682FA focus ring, Cloud #DCE9FE light hover; Void, Night, Slate, Steel, Seam. Dark and light. */
 
 :root {
+  /* Light: the sidebar and top bar are white, the main pane is the page colour, cards and rows are white with a line */
   --radius: 0.5625rem;
-  --panel: 0 0% 100%;
-  --background: 223 47% 97.1%;
+  --panel: 223 47% 97.1%;
+  --background: 0 0% 100%;
   --foreground: 224 49% 8.4%;
   --card: 0 0% 100%;
   --card-foreground: 224 49% 8.4%;
@@ -12,21 +14,22 @@
   --popover-foreground: 224 49% 8.4%;
   --primary: 220 86% 36%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 222 44% 93%;
+  --secondary: 222 49% 93.1%;
   --secondary-foreground: 224 49% 8.4%;
-  --muted: 222 44% 93%;
-  --muted-foreground: 223 16% 38%;
-  --accent: 222 44% 93%;
+  --muted: 222 49% 93.1%;
+  --muted-foreground: 225 23% 34.1%;
+  --accent: 217 94% 92.9%;   /* hover: Cloud */
   --accent-foreground: 224 49% 8.4%;
-  --destructive: 357 85% 43%;
-  --border: 222 35% 87%;
-  --input: 222 35% 87%;
-  --ring: 220 86% 36%;
+  --destructive: 0 72% 50.6%;
+  --border: 221 37% 84.5%;
+  --input: 221 37% 84.5%;
+  --ring: 220 95% 62.7%;   /* Volt */
 }
 
 .dark {
-  --panel: 223 33% 8.2%;
-  --background: 225 44% 3.5%;
+  /* The sidebar and top bar sit on --background, the main pane on --panel: the darkest colour goes on the main pane */
+  --panel: 225 44% 3.5%;
+  --background: 223 33% 8.2%;
   --foreground: 225 44% 96.5%;
   --card: 224 29% 12.7%;
   --card-foreground: 225 44% 96.5%;
@@ -40,11 +43,131 @@
   --muted-foreground: 223 20% 71.2%;
   --accent: 223 29% 17.1%;
   --accent-foreground: 225 44% 96.5%;
-  --destructive: 0 84% 67%;
+  --destructive: 0 84% 60.2%;
   --border: 224 31% 23.9%;
   --input: 224 31% 23.9%;
-  --ring: 226 76% 75%;
+  --ring: 220 95% 62.7%;
 }
 
-/* The fill blue is too dark for text on a dark page: text in the primary colour uses the light accent */
-.dark .text-primary, .dark .hover\:text-primary:hover { color: #8FA6F0 !important; }
+/* Kumo is too dark for text on a dark page and strong as text on white: blue text is Ice in dark, Cobalt in light */
+.dark .text-primary, .dark .hover\:text-primary:hover { color: #BED5FE !important; }
+html:not(.dark) main .text-primary, html:not(.dark) main .hover\:text-primary:hover { color: #2561DC !important; }
+
+/* Depth behind the cards, as on Homepage: a Cloud glow from the top in light, Night fading to Void in dark */
+html:not(.dark) main.bg-panel { background-image: radial-gradient(1400px 600px at 50% -10%, #DCE9FE, rgb(220 233 254 / 0) 70%); }
+.dark main.bg-panel { background-image: linear-gradient(180deg, #0E121C 0%, rgb(14 18 28 / 0) 60%); }
+
+/* Sidebar links (Home, Search, Tags... and the settings menu) use the same row height and spacing as the lists */
+ul.space-y-2.text-sm > li + li, ul.space-y-0\.5.text-sm > li + li { margin-top: 0 !important; }
+ul.text-sm > li > div > a.py-2 { padding-top: 0.375rem !important; padding-bottom: 0.375rem !important; }
+
+/* Compact layout: flat rows like FreshRSS's article list - no box, no gap, a faint line under each row, a light tint on hover */
+.group.min-h-10.border-border.bg-card { --kumo-row-line: #0F131E; --kumo-row-hover: #171C2A; font-size: 13px !important; min-height: 33px !important; margin-bottom: 0 !important; border-width: 0 0 1px !important; border-color: var(--kumo-row-line) !important; border-radius: 0 !important; box-shadow: none !important; background-color: transparent !important; }
+html:not(.dark) .group.min-h-10.border-border.bg-card { --kumo-row-line: #E6EAF4; --kumo-row-hover: #DCE9FE; }   /* hover: Slate in dark, Cloud in light */
+main .group.min-h-10.border-border.bg-card:is(:hover, :focus-within) { background-color: var(--kumo-row-hover) !important; border-radius: 8px !important; border-bottom-color: transparent !important; }   /* a rounded highlight; its own line goes, the line above stays */
+/* Multi-select: a ticked row is a rounded tint a step stronger than hover (Steel dark, Ice light) instead of the 2px outline in the
+   text colour; the keyboard focus ring stays */
+.group.min-h-10.border-border.bg-card { --kumo-row-selected: #1F2638; }
+html:not(.dark) .group.min-h-10.border-border.bg-card { --kumo-row-selected: #BED5FE; }
+main .group.min-h-10.border-border.bg-card:has(> button[aria-pressed="true"]) { background-color: var(--kumo-row-selected) !important; border-radius: 8px !important; border-bottom-color: transparent !important; }
+.group.min-h-10.border-border.bg-card > button[aria-pressed="true"]:not(:focus-visible) { box-shadow: none !important; background: transparent !important; }
+.group.min-h-10.border-border.bg-card > :is(div, span).text-\[13px\] { font-size: 12px !important; }   /* the site and date one size under the title */
+/* The row's hover buttons (drag to a list, select, archive) sit with the other buttons, after the date, not before the site */
+.group.min-h-10.border-border.bg-card > div.w-24 { order: 1; }
+.group.min-h-10.border-border.bg-card > div.relative.flex.shrink-0:last-child { order: 2; }
+/* The row buttons always show (drag to a list, select, archive, favourite), not only while the row is pointed at */
+.group.min-h-10.border-border.bg-card > div.w-24, .group.min-h-10.border-border.bg-card button[aria-label="Favourite"] { opacity: 1 !important; }
+.group.min-h-10.border-border.bg-card [aria-label="Drag to a list"] { width: 2rem !important; opacity: 1 !important; }
+.group.min-h-10.border-border.bg-card > span.w-\[5\.5rem\] { width: 3.75rem !important; }   /* the date column just wide enough, close to the site */
+
+/* Divider lines are drawn as borders, so at any screen scale they are as thin as the other lines */
+.shrink-0.bg-border.h-\[1px\] { height: 0 !important; background: transparent !important; border-top: 1px solid hsl(var(--border)); }
+.shrink-0.bg-border.w-\[1px\] { width: 0 !important; background: transparent !important; border-left: 1px solid hsl(var(--border)); }
+
+/* One 16px gap everywhere on wider screens: above and below the top bar, logo to the first link, between the
+   sidebar sections and around the main pane */
+@media (min-width: 640px) {
+  header.sticky.h-16 { height: 4.5rem !important; }
+  header.sticky.h-16 .border-b.px-3 { border-bottom-width: 0 !important; }
+  .sm\:h-\[calc\(100dvh-64px\)\] { height: calc(100dvh - 4.5rem) !important; }
+  .min-h-\[calc\(100vh-64px\)\] { min-height: calc(100vh - 4.5rem) !important; }
+  aside.h-\[calc\(100vh-64px\)\] { height: calc(100vh - 4.5rem) !important; padding-top: 0 !important; gap: 1rem !important; }
+  main.bg-panel { margin-right: 1rem !important; margin-bottom: 1rem !important; }
+  /* The logo artwork fills only 117 of its 166 units of height: scale it to a 36px drawn logo, centred on the search
+     box, with its left edge in line with the sidebar icons */
+  header a.w-56 svg.fill-foreground { height: 51px !important; width: auto !important; position: relative; left: 3.67px; top: -0.68px; }
+}
+
+/* Lists: the emoji (18px, like the icons), the names and the LISTS heading line up with the icons and names above. The arrow
+   for a list with sub-lists sits further out to the left, at the edge of the row */
+ul.sidebar-scrollbar li > div > span.size-4 { width: 0.75rem !important; }
+/* No arrows: a list with sub-lists opens and closes from its whole row (its button is stretched over the row, invisible), the
+   name keeps its place, and the row still shows the hover colour */
+ul.sidebar-scrollbar li > div:has(> button.shrink-0) { position: relative; }
+ul.sidebar-scrollbar li > div > button.shrink-0 { position: absolute !important; inset: 0; z-index: 1; width: 100% !important; height: 100% !important; margin: 0 !important; padding: 0 !important; background: transparent !important; border-radius: inherit; cursor: pointer; }
+ul.sidebar-scrollbar li > div > button.shrink-0 > svg { display: none !important; }
+ul.sidebar-scrollbar li > div > button.shrink-0 + a.px-1 { margin-left: 0.75rem; }
+/* List counts: centred in a 16px column under the Lists + (the + is 16px with 8px after it) */
+ul.sidebar-scrollbar li span.px-2\.5.text-xs.font-light { flex: none; width: 16px; padding: 0 !important; margin-right: 8px; text-align: center; }   /* the 12px the arrow took, like the other rows' spacer */
+ul.sidebar-scrollbar li:has(> div > button.shrink-0:hover) { background-color: hsl(var(--accent)); }   /* the whole rounded row, not a square box from the name on */
+ul.sidebar-scrollbar li > button:has(> svg.lucide-ellipsis) > svg.lucide-ellipsis { left: -8px; }   /* the row menu's dots centred over the count column (the button is 8px wider than it) */
+ul.sidebar-scrollbar li > div > a.px-1 { padding-left: 0 !important; column-gap: 0.5rem !important; }
+ul.sidebar-scrollbar li > div > a.px-1 > span:first-child,
+ul.sidebar-scrollbar li > div > a.px-1 > span:first-child * { width: 18px; justify-content: center; text-align: center; font-size: 15px !important; line-height: 28px; }   /* emoji the size of the icons above */
+ul.sidebar-scrollbar { margin-left: -1rem; padding-left: 1rem; }   /* the list scrolls, so it reaches 1rem into the margin: the rows and their highlight are not cut off */
+ul.sidebar-scrollbar p.pl-2 { padding-left: 0.75rem !important; }
+
+
+/* The Lists heading reads "Lists" with a Lucide list icon, in line with the icons and names of the links above */
+ul.sidebar-scrollbar p.pl-2.uppercase { display: flex; align-items: center; gap: 0.5rem; text-transform: none !important; letter-spacing: normal !important;
+  font-size: 0.875rem !important; line-height: 1.25rem !important; font-weight: 600; }
+ul.sidebar-scrollbar > li.pb-3:has(> p.pl-2) { padding-bottom: 0 !important; height: 2rem; align-items: center; }   /* a 32px row, like the links */
+ul.sidebar-scrollbar p.pl-2.uppercase::before { content: ""; flex: none; width: 18px; height: 18px; background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13'/%3E%3C/svg%3E") center / contain no-repeat; }
+
+/* Sidebar icons in the main text colour (white in dark mode); the names keep the soft grey */
+aside { --kumo-sidebar-icon: hsl(var(--foreground)); }
+aside li svg { color: var(--kumo-sidebar-icon) !important; }
+ul.sidebar-scrollbar p.pl-2.uppercase::before { background-color: var(--kumo-sidebar-icon) !important; }
+
+html:not(.dark) main .hover\:bg-accent\/50:hover, html:not(.dark) main .focus-within\:bg-accent\/50:focus-within { background-color: hsl(var(--accent)) !important; }   /* full hover colour, not half */
+
+/* Light mode keeps the sidebar and top bar near-black, with the dark colours: only the main pane is light */
+html:not(.dark) body { background-color: #0E121C; }
+html:not(.dark) header.sticky.h-16,
+html:not(.dark) aside.h-\[calc\(100vh-64px\)\] {
+  --background: 223 33% 8.2%;
+  color-scheme: dark;
+  color: hsl(var(--foreground));
+  --foreground: 225 44% 96.5%;
+  --card: 224 29% 12.7%;
+  --card-foreground: 225 44% 96.5%;
+  --popover: 224 29% 12.7%;
+  --popover-foreground: 225 44% 96.5%;
+  --primary: 220 86% 36%;
+  --primary-foreground: 0 0% 100%;
+  --secondary: 223 29% 17.1%;
+  --secondary-foreground: 225 44% 96.5%;
+  --muted: 224 29% 12.7%;
+  --muted-foreground: 223 20% 71.2%;
+  --accent: 223 29% 17.1%;
+  --accent-foreground: 225 44% 96.5%;
+  --destructive: 0 84% 60.2%;
+  --border: 224 31% 23.9%;
+  --input: 224 31% 23.9%;
+  --ring: 220 95% 62.7%;
+}
+html:not(.dark) main.bg-panel { border-color: #2A3450 !important; }
+
+/* Smart list query popup (the "Smart list" badge in a list header): a popover card like the menus instead of the inverted
+   tooltip; the nested condition table compact and left-aligned, 12px, the And/Or joins in the soft colour */
+[data-radix-popper-content-wrapper] > div:has(table) { background: hsl(var(--popover)) !important; color: hsl(var(--popover-foreground)) !important; border: 1px solid hsl(var(--border)); border-radius: 8px !important; box-shadow: 0 8px 24px rgb(0 0 0 / .25); padding: 6px 4px !important; max-width: min(560px, 90vw); }
+[data-radix-popper-content-wrapper] > div:has(table) > span { display: none; }   /* the tooltip arrow, in the inverted colour */
+[data-radix-popper-content-wrapper] > div:has(table) table { font-size: 12px !important; line-height: 18px; }
+[data-radix-popper-content-wrapper] > div:has(table) tr { height: auto !important; border-color: hsl(var(--border)) !important; }
+[data-radix-popper-content-wrapper] > div:has(table) td { padding: 5px 8px !important; text-align: left !important; vertical-align: middle; }
+[data-radix-popper-content-wrapper] > div:has(table) td:has(> div > table) { padding: 0 !important; }
+[data-radix-popper-content-wrapper] > div:has(table) td:first-child:not(:last-child):not(:has(table)) { color: hsl(var(--muted-foreground)); white-space: nowrap; }
+[data-radix-popper-content-wrapper] > div:has(table) tr > td:only-child, [data-radix-popper-content-wrapper] > div:has(table) td + td:not(:has(table)) { color: hsl(var(--popover-foreground)); }
+[data-radix-popper-content-wrapper] > div:has(table) tr:has(> td:first-child + td > div > table) > td:first-child { color: hsl(var(--muted-foreground)); font-weight: 600; text-transform: uppercase; font-size: 11px; letter-spacing: .04em; }

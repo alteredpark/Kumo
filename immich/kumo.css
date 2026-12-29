@@ -1,43 +1,216 @@
 /* Kumo theme for Immich, by alteredpark: https://github.com/alteredpark/Kumo
-   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Light and dark.
+   Dark and light, following Immich's own theme switch. Paste into Administration > Settings > Theme > Custom CSS.
+   Kumo palette: fills Kumo #0D41AA with white text in both modes; accent text Kumo #0D41AA (light) and Ice #BED5FE (dark);
+   pages Paper #FFFFFF / Void #05070D, cards Frost / Slate, lines Rule #C9D2E6 / Seam #2A3450.
    !important because Immich defines these again in @supports (color: lab()) blocks. */
+
+/* Inter, straight from Google's font server: Immich's security policy blocks the Google Fonts stylesheet but allows font files */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
 
 :root, .light {
   --immich-primary: 13 65 170 !important;
-  --immich-ui-primary-50: #EEF2FB !important;  --immich-ui-primary-100: #D9E1F5 !important;
-  --immich-ui-primary-200: #B3C2EB !important; --immich-ui-primary-300: #7D97DE !important;
-  --immich-ui-primary-400: #3F66C4 !important; --immich-ui-primary-500: #0D41AA !important;
-  --immich-ui-primary-600: #0A3388 !important; --immich-ui-primary-700: #082766 !important;
+  --immich-ui-primary-50: #F0F5FF !important;  --immich-ui-primary-100: #DCE9FE !important;
+  --immich-ui-primary-200: #BED5FE !important; --immich-ui-primary-300: #8EB3FC !important;
+  --immich-ui-primary-400: #4682FA !important; --immich-ui-primary-500: #0D41AA !important;
+  --immich-ui-primary-600: #022F8C !important; --immich-ui-primary-700: #082766 !important;
   --immich-ui-primary-800: #061C4A !important; --immich-ui-primary-900: #04122F !important;
   --immich-ui-primary-950: #02091A !important;
   --immich-fg: 11 16 32 !important;
-  /* neutrals: a blue-tinted scale */
-  --color-neutral-50: #F8F9FC !important;  --color-neutral-100: #F2F4FA !important;
-  --color-neutral-200: #E3E7F2 !important; --color-neutral-300: #C7CEE0 !important;
+  /* neutrals: the Kumo greys (Frost, Rule, Pewter, Storm, Seam, Steel, Slate, Void) */
+  --color-neutral-50: #F8F9FC !important;  --color-neutral-100: #F4F6FB !important;
+  --color-neutral-200: #E6EAF4 !important; --color-neutral-300: #C9D2E6 !important;
   --color-neutral-400: #A7AFC4 !important; --color-neutral-500: #7F88A3 !important;
-  --color-neutral-600: #56607E !important; --color-neutral-700: #2A3450 !important;
+  --color-neutral-600: #434D6B !important; --color-neutral-700: #2A3450 !important;
   --color-neutral-800: #1F2638 !important; --color-neutral-900: #171C2A !important;
   --color-neutral-950: #05070D !important;
   --immich-ui-gray: #F4F6FB !important;
+  --color-green-500: #AFF03C !important;   /* "Server Online" and other up dots: Zest */
+  --kumo-page: #FFFFFF; --kumo-card: #FFFFFF; --kumo-raised: #FFFFFF; --kumo-line: #C9D2E6; --kumo-text: #0B1020;
+  --kumo-strong: #0B1020; --kumo-soft: #434D6B; --kumo-accent: #0D41AA; --kumo-hover: #F0F5FF; --kumo-selected: #DCE9FE;
+  --kumo-shadow: 0 1px 2px rgb(11 16 32 / .06);
 }
 .dark {
   --immich-dark-bg: 5 7 13 !important;
   --immich-dark-gray: 23 28 42 !important;
   --immich-dark-fg: 242 244 250 !important;
-  --immich-dark-primary: 143 166 240 !important;
-  --immich-ui-primary-50: #0E152E !important;  --immich-ui-primary-100: #14204A !important;
-  --immich-ui-primary-200: #1E3270 !important; --immich-ui-primary-300: #2F4A9A !important;
-  --immich-ui-primary-400: #5A78D0 !important; --immich-ui-primary-500: #8FA6F0 !important;
-  --immich-ui-primary-600: #A9BBF5 !important; --immich-ui-primary-700: #C2CFF8 !important;
-  --immich-ui-primary-800: #D9E1FB !important; --immich-ui-primary-900: #EDF1FD !important;
-  --immich-ui-primary-950: #F7F9FE !important;
+  --immich-dark-primary: 190 213 254 !important;
+  --immich-ui-primary-50: #0B1226 !important;  --immich-ui-primary-100: #111C3A !important;
+  --immich-ui-primary-200: #1A2A55 !important; --immich-ui-primary-300: #24397A !important;
+  --immich-ui-primary-400: #4682FA !important; --immich-ui-primary-500: #BED5FE !important;
+  --immich-ui-primary-600: #DCE9FE !important; --immich-ui-primary-700: #F0F5FF !important;
+  --immich-ui-primary-800: #F4F8FF !important; --immich-ui-primary-900: #F8FAFF !important;
+  --immich-ui-primary-950: #FBFCFF !important;
   --immich-ui-light: #05070D !important;
   --immich-ui-dark: #F2F4FA !important;
   --immich-ui-gray: #0E121C !important;
+  --kumo-page: #05070D; --kumo-card: #171C2A; --kumo-raised: #1F2638; --kumo-line: #2A3450; --kumo-text: #F2F4FA;
+  --kumo-strong: #FFFFFF; --kumo-soft: #A7AFC4; --kumo-accent: #BED5FE; --kumo-hover: #1F2638; --kumo-selected: #2A3450;
+  --kumo-shadow: none;
 }
-::selection { background-color: rgb(143 166 240 / .3); }
+::selection { background-color: rgb(70 130 250 / .3); }
+html, body, button, input, textarea, select { font-family: "Inter", system-ui, sans-serif !important; }
 
-/* Cards and dialogs use 9px corners; circles (avatars, icon buttons) stay round */
-.rounded-xl, .rounded-2xl, .rounded-3xl { border-radius: 9px !important; }
-/* Text buttons (pill-shaped by default) get the same corner; round icon buttons have no px- padding and stay circles */
-:is(button, a).rounded-full[class*="px-"] { border-radius: 9px !important; }
+/* Top bar: page colour, one 1px line under it; the search field 40px, centred on the logo */
+#dashboard-navbar { border-bottom: 1px solid var(--kumo-line); }
+#dashboard-navbar input#main-search-bar { height: 40px; padding-block: 0 !important; border: 1px solid var(--kumo-line) !important; border-radius: 12px !important; background: var(--kumo-raised) !important; }
+.light #dashboard-navbar input#main-search-bar { background: #F4F6FB !important; }
+/* The field's icon: 18px, on the filter panel's 21px left edge, the text 10px after it */
+#dashboard-navbar form[role="search"] div.absolute.inset-y-0.inset-s-0 { padding-inline-start: 21px !important; }
+#dashboard-navbar form[role="search"] div.absolute.inset-y-0 button.h-10 { height: 18px; width: 18px; min-width: 0; padding: 0; }
+#dashboard-navbar form[role="search"] div.absolute.inset-y-0 button.h-10 svg { width: 18px !important; height: 18px !important; }
+#dashboard-navbar input#main-search-bar { padding-inline-start: 49px !important; }
+#dashboard-navbar input#main-search-bar[aria-expanded="true"] { border-bottom-left-radius: 0 !important; border-bottom-right-radius: 0 !important; }
+/* Search filter panel: hangs off the field with the same line and 12px corners; one 20px inset for every row, the
+   Advanced filters text included; filter chips raised with the line, the chosen one as a tint with accent text */
+#dashboard-navbar form[role="search"] div.absolute.rounded-b-3xl { border: 1px solid var(--kumo-line); border-top: 0; border-radius: 0 0 12px 12px !important; background: var(--kumo-card) !important; }
+.light #dashboard-navbar form[role="search"] div.absolute.rounded-b-3xl { background: #FFFFFF !important; box-shadow: 0 8px 20px rgb(11 16 32 / .08) !important; }
+#dashboard-navbar form[role="search"] div.absolute.rounded-b-3xl :is(.border-t, .border-b, hr) { border-color: var(--kumo-line) !important; }
+#dashboard-navbar form[role="search"] div.absolute.rounded-b-3xl .px-5 > button.rounded-lg:first-child { margin-inline-start: -16px; }
+#dashboard-navbar form[role="search"] div.absolute.rounded-b-3xl :is(button.rounded-full, button.border):not(.bg-primary) { border: 1px solid var(--kumo-line) !important; background: var(--kumo-raised) !important; color: var(--kumo-text) !important; border-radius: 8px !important; }
+#dashboard-navbar form[role="search"] div.absolute.rounded-b-3xl :is(button.rounded-full, button.border):not(.bg-primary):hover { background: var(--kumo-hover) !important; }
+#dashboard-navbar form[role="search"] div.absolute.rounded-b-3xl :is(button.rounded-full, button.border):not(.bg-primary):is([aria-pressed="true"], [aria-checked="true"], [data-state="checked"], .bg-primary\/10, .border-primary) { background: var(--kumo-selected) !important; color: var(--kumo-accent) !important; }
+
+/* Sidebar: 32px rows 1px apart, rounded on both ends with an 8px margin; hover and selected as tints, accent text when selected */
+.immich-scrollbar .flex-col.gap-1:has(a.rounded-e-full) { gap: 1px !important; padding-inline-end: 0 !important; }
+.immich-scrollbar a.rounded-e-full {
+  height: 32px; padding-block: 0 !important; margin: 0 8px; width: calc(100% - 16px) !important;
+  border-radius: 8px !important; padding-inline-start: 12px !important; font-size: 14px;
+}
+.immich-scrollbar a.rounded-e-full:hover { background: var(--kumo-hover) !important; color: var(--kumo-accent) !important; }
+.immich-scrollbar a.rounded-e-full[aria-current="page"] { background: var(--kumo-selected) !important; color: var(--kumo-accent) !important; }
+.immich-scrollbar a.rounded-e-full :is(span, p) { font-size: 14px !important; font-weight: 400 !important; }
+.immich-scrollbar a.rounded-e-full[aria-current="page"] :is(span, p) { font-weight: 500 !important; }
+.immich-scrollbar div.ps-6:has(> p.text-xs) { padding: 16px 0 6px 20px !important; cursor: pointer; user-select: none; }   /* section label ("Library"): click to fold the section (kumo.js) */
+.immich-scrollbar div.ps-6:has(> p.text-xs):hover > p { color: var(--kumo-accent) !important; }
+/* No expand arrows: the Albums row opens and closes its album list from the whole row (kumo.js) */
+.immich-scrollbar div.relative.flex.items-center > button.absolute:has(+ a) { display: none !important; }
+/* Albums under Albums: 32px rows like the links, 14px names, indented 16px - thumbnail under the icon column, name under the names */
+.immich-scrollbar a.rounded-e-full[title] { height: 32px; padding-block: 0 !important; padding-inline: 28px 12px !important; gap: 16px !important; justify-content: flex-start !important; font-size: 14px !important; }
+.immich-scrollbar a.rounded-e-full[title] > div:last-child { font-weight: 400 !important; font-size: 13px !important; letter-spacing: -0.01em; }   /* album names in the normal weight, 13px and a touch tighter, so more of each name fits */
+.immich-scrollbar a.rounded-e-full[title] > div:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.immich-scrollbar div.ps-6 > p.text-xs { font-size: 11px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .04em; color: var(--kumo-soft) !important; }
+
+/* Storage card: a card with the line, a flat 6px meter */
+.rounded-lg:has(> .bg-light-100.min-w-52) { border: 1px solid var(--kumo-line); border-radius: 12px !important; }
+.bg-light-100.min-w-52 { background: var(--kumo-card) !important; }
+[role="meter"] { height: 6px !important; border-radius: 6px !important; background: var(--kumo-line) !important; }
+[role="meter"] > div.h-full:not(.absolute) { border-radius: 6px !important; background: #4682FA !important; min-width: 6px !important; }   /* the fill: only as wide as the space used */
+[role="meter"] > div.absolute { display: none !important; }   /* the overlay and the end dot */
+
+/* Cards and dialogs: 12px corners, the line in both modes, white cards in light; circles (avatars, icon buttons) stay round */
+.rounded-xl, .rounded-2xl, .rounded-3xl { border-radius: 12px !important; }
+:is(button, a).rounded-full[class*="px-"] { border-radius: 8px !important; }
+.dark :is(.border-gray-600, .border-gray-700, .border-gray-800, .border-immich-dark-gray, .dark\:border-gray-600, .dark\:border-gray-700, .dark\:border-gray-800, .dark\:border-immich-dark-gray),
+.light :is(.border-gray-200, .border-gray-300) { border-color: var(--kumo-line) !important; }   /* every container and list line one colour */
+main .border-b.border-gray-200:hover { border-color: var(--kumo-accent) !important; }   /* shared link rows: the accent on hover */
+section .rounded-2xl.border, .rounded-3xl.border { box-shadow: var(--kumo-shadow); }
+
+/* Page toolbars (Albums: Create album, sort, group) keep each button on one line */
+main div.h-16.border-b :is(button, a) { white-space: nowrap; }
+
+/* Main buttons: Kumo with white text in both modes; secondary buttons raised with a line, never a grey block */
+button.bg-primary, a.bg-primary { background-color: #0D41AA !important; color: #FFFFFF !important; }
+button.bg-primary:not(:disabled):hover, a.bg-primary:hover { background-color: #022F8C !important; }
+button.bg-dark { background: var(--kumo-raised) !important; color: var(--kumo-text) !important; border: 1px solid var(--kumo-line) !important; }
+button.bg-dark:not(:disabled):hover { background: var(--kumo-hover) !important; }
+.dark button.bg-slate-100 { background: var(--kumo-card) !important; color: var(--kumo-text) !important; }
+.dark button.bg-slate-100:hover { background: var(--kumo-hover) !important; }
+
+/* Account menu: a Frost (light) or Slate (dark) panel with the line, 12px corners; the card inside and its buttons 8px */
+div.absolute.rounded-3xl.bg-gray-200 { background: #F4F6FB !important; border: 1px solid var(--kumo-line) !important; }
+.dark div.absolute.rounded-3xl.bg-gray-200 { background: #171C2A !important; }
+.rounded-3xl.bg-gray-200 :is(.rounded-t-3xl, .rounded-b-3xl) { background: var(--kumo-page) !important; }
+.rounded-3xl.bg-gray-200 .rounded-t-3xl { border-radius: 8px 8px 0 0 !important; }
+.rounded-3xl.bg-gray-200 .rounded-b-3xl { border-radius: 0 0 8px 8px !important; }
+.dark .rounded-3xl.bg-gray-200 :is(.rounded-t-3xl, .rounded-b-3xl) { background: #1F2638 !important; }
+.rounded-t-3xl :is(a, button).border { background: var(--kumo-page) !important; color: var(--kumo-text) !important; border-color: var(--kumo-line) !important; }
+.dark .rounded-t-3xl :is(a, button).border { background: #2A3450 !important; }
+.rounded-t-3xl :is(a, button).border:hover { color: var(--kumo-accent) !important; }
+
+/* Big titles (album names, shared albums) and settings section titles in the strong text colour; their icons keep the accent */
+section > h1.text-primary { color: var(--kumo-strong) !important; font-weight: 600 !important; letter-spacing: -.01em; }
+textarea.text-2xl, textarea.lg\:text-6xl { color: var(--kumo-strong) !important; font-weight: 600 !important; letter-spacing: -.01em; }
+h2.font-medium.text-primary { color: var(--kumo-strong) !important; font-weight: 600 !important; }
+.flex:has(> h2.text-primary) > svg { color: var(--kumo-accent); }
+
+/* Backups banner: flat, no gradient */
+a.bg-gradient-to-r { background: var(--kumo-card) !important; border-color: var(--kumo-line) !important; }
+
+/* Top bars over photos (shared album page, selection bar): a card with 12px corners, not a pill */
+[data-testid="control-bar"] > nav.rounded-full { border-radius: 12px !important; border: 1px solid var(--kumo-line); background: var(--kumo-card) !important; }
+
+/* Switches: on = a Kumo track with a white knob; off = a raised track with the line and a soft knob; no growing knob */
+button[role="switch"] { background: var(--kumo-raised) !important; border: 1px solid var(--kumo-line) !important; }
+button[role="switch"][data-state="checked"] { background: #0D41AA !important; border-color: #0D41AA !important; }
+button[role="switch"] > span { background: var(--kumo-soft) !important; }
+button[role="switch"][data-state="checked"] > span { background: #FFFFFF !important; scale: 1.25; }
+.light button[role="switch"]:not([data-state="checked"]) { background: #F4F6FB !important; }
+
+/* Notices (toasts): a card with the line; the title in the accent, the message in the text colour */
+div.fixed.z-60 > div.rounded-xl.border { background: var(--kumo-card) !important; border-color: var(--kumo-line) !important; color: var(--kumo-text) !important; box-shadow: 0 8px 20px rgb(0 0 0 / .25) !important; }
+.light div.fixed.z-60 > div.rounded-xl.border { box-shadow: 0 8px 20px rgb(11 16 32 / .10) !important; }
+div.fixed.z-60 > div.rounded-xl.border [class*="bg-info"] { background: var(--kumo-selected) !important; color: var(--kumo-accent) !important; }
+
+/* Settings sections: a 1px line in the line colour, open or closed, no glow */
+div.rounded-2xl.border-2 { border-width: 1px !important; border-color: var(--kumo-line) !important; box-shadow: none !important; }
+
+/* Dark: a 4px Kumo line along the bottom of the window, as on Homepage */
+.dark body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: 4px; background: #0D41AA; z-index: 50; pointer-events: none; }
+
+/* Drop-down menus (the ... menu on photos, albums and the viewer): compact like the other Kumo menus - a card with the line and
+   8px corners, 4px inside, 32px rows with 13px text and 12px sides, a rounded tint under the row pointed at, 6px under the bar */
+div.fixed.z-70.rounded-lg:has(ul[role="menu"]) { background: var(--kumo-card) !important; }
+div.fixed.z-70.rounded-lg:has(ul[role="menu"]):not([style*="max-height: 0px"]) { background: var(--kumo-card) !important; border: 1px solid var(--kumo-line); border-radius: 8px !important; padding: 4px !important; translate: 0 6px; box-shadow: 0 8px 20px rgb(0 0 0 / .3) !important; }
+.light div.fixed.z-70.rounded-lg:has(ul[role="menu"]):not([style*="max-height: 0px"]) { background: #FFFFFF !important; box-shadow: 0 8px 20px rgb(11 16 32 / .10) !important; }
+ul[role="menu"] [role="menuitem"] { min-height: 32px; padding: 0 12px !important; gap: 10px !important; border-radius: 6px; font-size: 13px !important; font-weight: 400 !important; background: transparent !important; color: var(--kumo-text) !important; }
+ul[role="menu"] [role="menuitem"] svg { width: 18px !important; height: 18px !important; color: var(--kumo-soft); }
+ul[role="menu"] [role="menuitem"]:is(:hover, :focus, [data-highlighted]) { background: var(--kumo-hover) !important; color: var(--kumo-accent) !important; box-shadow: none !important; }
+ul[role="menu"] [role="menuitem"]:is(:hover, :focus) svg { color: var(--kumo-accent); }
+ul[role="menu"] hr { border-color: var(--kumo-line) !important; margin: 4px 0 !important; }
+
+/* Dialogs (album Options and the like): a Slate (dark) / white (light) card with the line and 12px corners */
+div.dark\:bg-subtle.sm\:rounded-2xl { background: var(--kumo-card) !important; border-color: var(--kumo-line) !important; }
+.light div.dark\:bg-subtle.sm\:rounded-2xl { background: #FFFFFF !important; }
+@media (min-width: 640px) { div.dark\:bg-subtle.sm\:rounded-2xl { border-radius: 12px !important; } }
+/* Select boxes (Display order, a user's role): one look - raised with the line, 8px corners */
+button.ring-1.rounded-lg:has(+ *), button.ring-1.rounded-lg { --tw-ring-color: var(--kumo-line) !important; background: var(--kumo-raised) !important; }
+button.ring-1.rounded-lg > * { background: transparent !important; }
+.light button.ring-1.rounded-lg { background: #F4F6FB !important; }
+/* Their lists: a card like the menus; 32px rows, the row pointed at as a tint, the chosen one Seam (dark) / Cloud (light) with accent text */
+[role="listbox"][class*="bits-select"], div[role="listbox"].border { background: var(--kumo-card) !important; border: 1px solid var(--kumo-line) !important; border-radius: 8px !important; padding: 4px !important; box-shadow: 0 8px 20px rgb(0 0 0 / .3); }
+.light div[role="listbox"].border { background: #FFFFFF !important; box-shadow: 0 8px 20px rgb(11 16 32 / .10); }
+div[role="listbox"] [role="option"] { min-height: 32px; padding-block: 0 !important; border-radius: 6px; font-size: 13px; background: transparent !important; color: var(--kumo-text); }
+div[role="listbox"] [role="option"]:is(:hover, [data-highlighted]) { background: var(--kumo-hover) !important; }
+div[role="listbox"] [role="option"]:is([aria-selected="true"], [data-selected]) { background: var(--kumo-selected) !important; color: var(--kumo-accent) !important; }
+div[role="listbox"] [role="option"]:is([aria-disabled="true"], [data-disabled]) { opacity: .55; }
+
+/* Danger buttons (Confirm delete): Kumo red fill, white text, darker on hover */
+button.bg-danger { background-color: #DC2626 !important; color: #FFFFFF !important; }
+button.bg-danger:not(:disabled):hover { background-color: #B91C1C !important; }
+
+/* Albums page, Covers view: the album name and the lines under it (dates, items, Shared) in 12px; the name stays semibold */
+div.group.rounded-2xl.p-5 > div.mt-4 p.line-clamp-2 { font-size: 12px !important; line-height: 16px !important; }
+div.group.rounded-2xl.p-5 > div.mt-4 :is(p, span):not(.line-clamp-2) { font-size: 12px !important; line-height: 16px !important; }
+/* Albums page, List view: the headings and rows in 13px */
+main table.mt-2.w-full :is(th, td) { font-size: 13px !important; }
+/* Sidebar storage card: the same space on the left and right as the menu rows (8px; Immich puts it 16px in on the left
+   only). The Server Online line under it: the dot on the menu icons' line (20px), the version on the card's right edge,
+   and the same space above it (to the card) as below it (to the 4px Kumo line in dark) */
+.immich-scrollbar div.ms-4.mt-auto.rounded-lg { margin-inline: 8px !important; }
+.immich-scrollbar div.mt-2.mb-6 { margin: 15px 0 15px !important; }
+.dark .immich-scrollbar div.mt-2.mb-6 { margin-bottom: 19px !important; }
+/* The card flat like the menu highlight: one fill, no line, 8px corners (Immich colours only the inside and cuts it at the
+   curve, which left a rough dark sliver in each corner); 17px above "Storage space" and below the bar */
+.immich-scrollbar div.ms-4.mt-auto.rounded-lg { background: #F4F6FB !important; border: 0 !important; border-radius: 8px !important; }
+.dark .immich-scrollbar div.ms-4.mt-auto.rounded-lg { background: var(--kumo-card) !important; }
+.immich-scrollbar div.ms-4.mt-auto.rounded-lg > div.p-4 { background: transparent !important; padding-top: 10px !important; padding-bottom: 17px !important; }   /* the first line's own space above the letters makes up the rest of the top */
+.immich-scrollbar div.mt-2.mb-6 > div { padding-inline: 20px 24px !important; }   /* version ends where the bar ends */
+
+/* Page header (Albums, Sharing, …): its line starts and ends on the edges of the boxes under it (8px in), with the title
+   and the buttons on those edges too */
+main div.absolute.h-16.w-full.border-b { left: 8px !important; right: 8px !important; width: auto !important; padding-inline: 0 !important; }

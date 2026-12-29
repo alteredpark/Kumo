@@ -152,6 +152,18 @@ $tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumostash
 		</div>
 	</div>
 
+	<?php if ($v['backfill_waiting'] > 0) { ?>
+	<div class="form-group">
+		<label class="group-name"><?= _t('ext.kumostash.first_setup') ?></label>
+		<div class="group-controls">
+			<p class="alert alert-warn"><?= _t('ext.kumostash.first_setup_help', (int)$v['backfill_waiting']) ?></p>
+			<button type="submit" name="action" value="backfill" class="btn btn-important"
+				onclick="return confirm(<?= $e(json_encode(_t('ext.kumostash.backfill_confirm'), JSON_UNESCAPED_UNICODE)) ?>);"><?= _t('ext.kumostash.backfill') ?></button>
+			<button type="submit" name="action" value="backfill_skip" class="btn"><?= _t('ext.kumostash.backfill_skip') ?></button>
+		</div>
+	</div>
+	<?php } ?>
+
 	<div class="form-group">
 		<label class="group-name"><?= _t('ext.kumostash.queue') ?></label>
 		<div class="group-controls">

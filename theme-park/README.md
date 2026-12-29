@@ -1,6 +1,6 @@
 # Kumo theme for theme.park apps
 
-Near-black blue for Sonarr, Radarr, Lidarr, Prowlarr, qBittorrent, SABnzbd and Plex, as a theme option for [theme.park](https://theme-park.dev). qBittorrent also gets a light version, which follows its own colour scheme setting.
+Near-black blue for Sonarr, Radarr, Lidarr, Prowlarr, qBittorrent and SABnzbd, as a theme option for [theme.park](https://theme-park.dev). qBittorrent also gets a light version, which follows its own colour scheme setting.
 
 ![Sonarr series page with the Kumo theme](screenshots/sonarr.png)
 
@@ -10,9 +10,7 @@ Near-black blue for Sonarr, Radarr, Lidarr, Prowlarr, qBittorrent, SABnzbd and P
 
 ![SABnzbd settings with the Kumo theme](screenshots/sabnzbd.png)
 
-![Plex home page with the Kumo theme](screenshots/plex.png)
-
-Tested with the LinuxServer.io images of Sonarr 4, qBittorrent 5.3.1, SABnzbd 5.2.0 and Plex 1.43.6. Radarr, Lidarr and Prowlarr share Sonarr's design. The series in the Sonarr screenshot is [Pioneer One](https://en.wikipedia.org/wiki/Pioneer_One), released under a Creative Commons licence; the films are made up.
+Tested with the LinuxServer.io images of Sonarr 4, qBittorrent 5.3.1 and SABnzbd 5.2.0. Radarr, Lidarr and Prowlarr share Sonarr's design. The Sonarr screenshot uses the table view, so it shows series titles without artwork. The qBittorrent and SABnzbd entries are made up.
 
 ## How it works
 
@@ -56,11 +54,11 @@ To remove it, take out the three variables and recreate the app.
 
 ## Notes per app
 
+- **Sonarr, Radarr, Lidarr and Prowlarr:** cards, menus and tables in the Kumo colours. Lidarr's discs sit on one card each, like Sonarr's seasons, and Radarr's labels on a film page stay on one line.
 - **qBittorrent:** dark and light. It follows **Options → Behavior → Color scheme**; on **Auto** it follows the system. The toolbar uses [Lucide](https://lucide.dev) line icons in the Kumo colours, from the `icons` folder (ISC licence, see [`icons/LICENSE-lucide.txt`](icons/LICENSE-lucide.txt)). The theme.park mod downloads qBittorrent's web pages from GitHub each time the container starts, so the container needs internet access at that moment.
-  - If the page still looks like plain qBittorrent after the restart, turn on **Options → Web UI → Use alternative WebUI** with the folder `/themepark`, and save. The mod writes this setting to a place that qBittorrent 5 no longer reads when its settings were made by an older version.
+  - If the page still looks like plain qBittorrent after the restart, turn on **Options → Web UI → Use alternative WebUI** with the folder `/themepark`, and save. The mod writes this setting to a place that qBittorrent 5 does not always read, even on a new install.
   - To go back, untick **Use alternative WebUI**, then remove the mod.
 - **SABnzbd:** dark, laid out like the Kumo Homepage theme: cards without borders, one blue fill for the selected tab and for Save Changes, and even 16px gaps. Tested with the Glitter colour scheme on **Night** and **Auto**, in the normal and compact layouts, with **Full width** on and off. The theme.park documentation recommends **Light**.
-- **Plex:** film and series pages show their artwork dimmed and faded into the page further down, to match the library, with a solid top bar and sidebar. Only the web app served by your own server changes. app.plex.tv, phones and TVs do not.
 
 ## Licence
 

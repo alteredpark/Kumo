@@ -8,8 +8,9 @@ Each one has its own switch, and everything is off until you switch it on.
 | **Drop YouTube Shorts** | Shorts are dropped when feeds refresh, so they never reach your unread list |
 | **Show video chapters** | A YouTube video's chapters are listed under the player; clicking one jumps the video to that point |
 | **Pause videos you leave** | A video pauses when you open another article or collapse its article, and starting one video pauses the others |
-| **Published-date column** | The article list gets a date column on the right (`13:28 22-11`, time then day-month), with the full date on hover |
+| **Published-date column** | The article list gets a date column on the right (`13:28 221126`: the time, then the day, month and year), with the full date on hover |
 | **Align star and read buttons** | The star and read/unread buttons get equal-width columns, star first |
+| **KumoVision extras** | For the [KumoVision](../KumoVision/README.md) theme: clicking the category you are viewing opens or closes it, the FreshRSS version at the foot of the sidebar, the Favourites count in line with the others, a tooltip on the mark-all-as-read button, and the statistics charts in the Kumo colours |
 
 ![Video chapters under the player, and the published-date column](screenshots/chapters.png)
 

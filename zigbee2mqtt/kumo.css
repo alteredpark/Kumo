@@ -1,59 +1,150 @@
 /* Kumo theme for Zigbee2MQTT, by alteredpark: https://github.com/alteredpark/Kumo
-   Fill blue #0D41AA (white text on it), accent text #8FA6F0, page #05070D. Dark and light; replaces the "dark" and "light" themes, the other themes stay as they are. */
+   Kumo palette (names as in the Kumo colour system): Kumo #0D41AA fill with white text, Ice #BED5FE blue text in dark,
+   Cobalt #2561DC in light; Void, Night, Slate, Steel, Seam in dark; Paper, Frost, Rule, Ink, Storm in light. Three entries of
+   their own in the theme list (added by apply-theme.sh): Kumo (follows the system's light or dark), Kumo Light and Kumo Dark.
+   The app's own themes stay as they are. */
 
-:root:not([data-theme]),
-:root[data-theme="light"] {
-  --color-base-100: #FFFFFF;
-  --color-base-200: #F4F6FB;
-  --color-base-300: #E3E8F3;
-  --color-base-content: #0B1020;
-  --color-primary: #0D41AA;
-  --color-primary-content: #FFFFFF;
-  --color-secondary: #525A70;
-  --color-secondary-content: #FFFFFF;
-  --color-neutral: #0D41AA;
-  --color-neutral-content: #FFFFFF;
-  --color-accent: #0D41AA;
-  --color-accent-content: #FFFFFF;
-  --radius-selector: 0.375rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5625rem;
+/* Inter, from Google's font server (an @import does not work at the end of the app's stylesheet, where this is added) */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+/* ---- Colours ----------------------------------------------------------------------------------------------------------- */
+/* daisyUI's jobs: base-100 = the page, base-200 = the sidebar, top bar, tiles and menus, base-300 = lines */
+:root:is([data-theme="kumo"], [data-theme="kumo light"]) {
+  color-scheme: light;
+  --color-base-100: #F4F6FB; --color-base-200: #FFFFFF; --color-base-300: #C9D2E6; --color-base-content: #0B1020;
+  --color-primary: #0D41AA; --color-primary-content: #FFFFFF;
+  --color-secondary: #434D6B; --color-secondary-content: #FFFFFF;
+  --color-accent: #2561DC; --color-accent-content: #FFFFFF;
+  --color-neutral: #0E121C; --color-neutral-content: #F2F4FA;
+  --color-info: #2561DC; --color-info-content: #FFFFFF;
+  --color-success: #047857; --color-success-content: #FFFFFF;
+  --color-warning: #B45309; --color-warning-content: #FFFFFF;
+  --color-error: #DC2626; --color-error-content: #FFFFFF;
+  --radius-selector: 0.375rem; --radius-field: 0.5rem; --radius-box: 0.75rem; --border: 1px; --depth: 0; --noise: 0;
+  --kumo-text: #0B1020; --kumo-soft: #434D6B; --kumo-accent: #2561DC; --kumo-card: #FFFFFF; --kumo-raised: #FFFFFF; --kumo-tile: #F4F6FB; --kumo-range: #0D41AA;
+  --kumo-line: #C9D2E6; --kumo-hover: #F0F5FF; --kumo-selected: #DCE9FE; --kumo-selected-text: #0D41AA;
+  --kumo-card-edge: 0 0 0 1px #C9D2E6, 0 1px 2px rgb(11 16 32 / .06);
 }
-
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --color-base-100: #0E121C;
-    --color-base-200: #05070D;
-    --color-base-300: #171C2A;
-    --color-base-content: #F2F4FA;
-    --color-primary: #8FA6F0;
-    --color-primary-content: #05070D;
-    --color-secondary: #A7AFC4;
-    --color-secondary-content: #05070D;
-    --color-accent: #8FA6F0;
-    --color-accent-content: #05070D;
-    --color-neutral: #171C2A;
-    --color-neutral-content: #F2F4FA;
-    --radius-selector: 0.375rem;
-    --radius-field: 0.375rem;
-    --radius-box: 0.5625rem;
+  :root[data-theme="kumo"] {
+    color-scheme: dark;
+    --color-base-100: #05070D; --color-base-200: #0E121C; --color-base-300: #2A3450; --color-base-content: #F2F4FA;
+    --color-primary: #0D41AA; --color-primary-content: #FFFFFF;
+    --color-secondary: #A7AFC4; --color-secondary-content: #05070D;
+    --color-accent: #BED5FE; --color-accent-content: #05070D;
+    --color-neutral: #1F2638; --color-neutral-content: #F2F4FA;
+    --color-info: #4682FA; --color-info-content: #05070D;
+    --color-success: #10B981; --color-success-content: #05070D;
+    --color-warning: #F59E0B; --color-warning-content: #05070D;
+    --color-error: #EF4444; --color-error-content: #05070D;
+    --radius-selector: 0.375rem; --radius-field: 0.5rem; --radius-box: 0.75rem; --border: 1px; --depth: 0; --noise: 0;
+    --kumo-text: #F2F4FA; --kumo-soft: #A7AFC4; --kumo-accent: #BED5FE; --kumo-card: #171C2A; --kumo-raised: #1F2638; --kumo-tile: #1F2638; --kumo-range: #4682FA;
+    --kumo-line: #2A3450; --kumo-hover: #1F2638; --kumo-selected: #2A3450; --kumo-selected-text: #BED5FE;
+    --kumo-card-edge: none;
   }
 }
+:root[data-theme="kumo dark"] {
+  color-scheme: dark;
+  --color-base-100: #05070D; --color-base-200: #0E121C; --color-base-300: #2A3450; --color-base-content: #F2F4FA;
+  --color-primary: #0D41AA; --color-primary-content: #FFFFFF;
+  --color-secondary: #A7AFC4; --color-secondary-content: #05070D;
+  --color-accent: #BED5FE; --color-accent-content: #05070D;
+  --color-neutral: #1F2638; --color-neutral-content: #F2F4FA;
+  --color-info: #4682FA; --color-info-content: #05070D;
+  --color-success: #10B981; --color-success-content: #05070D;
+  --color-warning: #F59E0B; --color-warning-content: #05070D;
+  --color-error: #EF4444; --color-error-content: #05070D;
+  --radius-selector: 0.375rem; --radius-field: 0.5rem; --radius-box: 0.75rem; --border: 1px; --depth: 0; --noise: 0;
+  --kumo-text: #F2F4FA; --kumo-soft: #A7AFC4; --kumo-accent: #BED5FE; --kumo-card: #171C2A; --kumo-raised: #1F2638; --kumo-tile: #1F2638; --kumo-range: #4682FA;
+  --kumo-line: #2A3450; --kumo-hover: #1F2638; --kumo-selected: #2A3450; --kumo-selected-text: #BED5FE;
+  --kumo-card-edge: none;
+}
 
-:root[data-theme="dark"] {
-  --color-base-100: #0E121C;
-  --color-base-200: #05070D;
-  --color-base-300: #171C2A;
-  --color-base-content: #F2F4FA;
-  --color-primary: #8FA6F0;
-  --color-primary-content: #05070D;
-  --color-secondary: #A7AFC4;
-  --color-secondary-content: #05070D;
-  --color-accent: #8FA6F0;
-  --color-accent-content: #05070D;
-  --color-neutral: #171C2A;
-  --color-neutral-content: #F2F4FA;
-  --radius-selector: 0.375rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.5625rem;
+/* ---- The Kumo themes only (the app's own themes stay as they are) ------------------------------------------------------ */
+:root:is([data-theme="kumo"], [data-theme="kumo light"], [data-theme="kumo dark"]) {
+  &, & :is(body, button, input, select, textarea) { font-family: "Inter", system-ui, sans-serif; }
+
+  /* Flat: no shadows; cards in the card colour (Slate in dark; white with a 1px Rule line in light) */
+  main :is(.shadow, .shadow-sm, .shadow-md, .shadow-lg) { box-shadow: var(--kumo-card-edge) !important; }
+  main .card:is(.bg-base-100, .bg-base-200), main .collapse.bg-base-100, main .list.bg-base-100, main .menu.bg-base-200 { background-color: var(--kumo-card) !important; }
+  .navbar.bg-base-200 { box-shadow: none !important; border-bottom: 1px solid var(--kumo-line); }
+  aside.bg-base-200 { border-right: 1px solid var(--kumo-line); }
+
+  /* Blue text: Ice in dark, Cobalt in light (Kumo is too dark for text on a dark page) */
+  :is(.text-primary, .link-primary, .text-accent, .btn-link) { color: var(--kumo-accent) !important; }
+  .btn-soft.btn-primary { background-color: var(--kumo-selected); border-color: transparent; color: var(--kumo-selected-text); }
+
+  /* Sidebar and page menus: hover Steel / Whisper, the open page Seam / Cloud with blue text, not a solid fill */
+  .menu li > :is(a, button, summary):not(.btn):hover { background-color: var(--kumo-hover) !important; }
+  .menu li > .menu-active, .menu li > .menu-active:hover { background-color: var(--kumo-selected) !important; color: var(--kumo-selected-text) !important; }
+
+  /* Outline buttons: raised, a 1px line, text in the text colour; the blue only on hover */
+  .btn-outline:not(.btn-error, .btn-warning, .btn-success) { background-color: var(--kumo-raised); border-color: var(--kumo-line); color: var(--kumo-text); }
+  .btn-outline:not(.btn-error, .btn-warning, .btn-success):hover { background-color: var(--kumo-hover); border-color: var(--kumo-line); color: var(--kumo-selected-text); }
+
+  /* Red, amber and green outline buttons as tints: a pale wash of the colour, the text in it, no line (a thin coloured curve on a
+     dark page shows every pixel step, at 125% even more) */
+  .btn-outline:is(.btn-error, .btn-warning, .btn-success) { --kumo-status: var(--color-error); background-color: color-mix(in srgb, var(--kumo-status) 14%, transparent); border-color: transparent; color: var(--kumo-status); }
+  .btn-outline.btn-warning { --kumo-status: var(--color-warning); }
+  .btn-outline.btn-success { --kumo-status: var(--color-success); }
+  .btn-outline:is(.btn-error, .btn-warning, .btn-success):hover { background-color: color-mix(in srgb, var(--kumo-status) 24%, transparent); border-color: transparent; color: var(--kumo-status); }
+
+  /* Fields: raised, a 1px line */
+  :is(.input, .select, .textarea) { background-color: var(--kumo-raised); border-color: var(--kumo-line); }
+
+  /* Sidebar rows 32px high, like the other Kumo apps (icons stay 20px in, on the same line as the page content's inset) */
+  aside nav ul.menu li > a { padding-block: 9px !important; }
+
+  /* 16px around the page under the top bar, as in the other Kumo apps */
+  main.pt-2.px-2 { padding: 16px 16px 0 !important; }
+
+  /* Disabled buttons: the button faded, not a grey block */
+  .btn:is(:disabled, [disabled], .btn-disabled):not(.btn-link, .btn-ghost) { background-color: var(--kumo-raised) !important; border-color: var(--kumo-line) !important; color: var(--kumo-text) !important; opacity: .55; }
+
+  /* Alerts as tints: a pale wash of the status colour with text in the text colour, never a solid block */
+  .alert:is(.alert-info, .alert-success, .alert-warning, .alert-error):not(.alert-soft, .alert-outline, .alert-dash) {
+    --kumo-status: var(--color-info);
+    background-color: color-mix(in srgb, var(--kumo-status) 14%, var(--kumo-card)) !important; border-color: color-mix(in srgb, var(--kumo-status) 40%, transparent) !important; color: var(--kumo-text) !important; }
+  .alert.alert-success { --kumo-status: var(--color-success); }
+  .alert.alert-warning { --kumo-status: var(--color-warning); }
+  .alert.alert-error { --kumo-status: var(--color-error); }
+  .alert.alert-info.alert-soft { background-color: var(--kumo-selected) !important; color: var(--kumo-text) !important; }
+  .alert.alert-info.alert-soft svg { color: var(--kumo-accent); }
+
+  /* About: the version blocks and Stats on cards with a line (the stock themes give them a shadow, which Kumo leaves flat) */
+  main :is(.stats.shadow, ul.menu.bg-base-100.rounded-box.shadow) { background-color: var(--kumo-card) !important; border: 1px solid var(--kumo-line); }
+  /* Small grey badges (OTA's network address and id, firmware dates) raised above the row, not sunk below it */
+  .badge.badge-ghost { background-color: var(--kumo-raised); border-color: var(--kumo-line); color: var(--kumo-text); }
+  /* Tools: the actions in one card, each button the same width */
+  main > .join.join-vertical:has(> .btn-error) { background-color: var(--kumo-card); border: 1px solid var(--kumo-line); border-radius: var(--radius-box); padding: 12px; width: 320px; }
+  main > .join.join-vertical:has(> .btn-error) > .btn { width: 100%; }
+
+  /* Home: the Overview figures as a row of equal tiles (WindFront wraps them unevenly with dashed dividers), icons in the
+     accent colour (Kumo blue is too dark on the card), and the same 8px between the cards as between the device tiles */
+  main section.card .card-body > div.flex.flex-row.flex-wrap.justify-center.gap-y-3 { display: grid !important; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px !important; }
+  main section.card .card-body > div.flex.flex-row.flex-wrap.justify-center.gap-y-3 > div { width: auto !important; border: 0 !important; background-color: var(--kumo-tile); border-radius: var(--radius-field); padding: 10px 14px !important; justify-content: space-between !important; align-items: center; }
+  main section.card :is([class*="text-primary/"], .text-primary) { color: var(--kumo-accent) !important; }
+  main div.flex.flex-col.mb-5:has(> section.card) { gap: 8px; }
+  /* Dashboard tiles: every control in the same column (55% of the tile, at its right edge) so the sliders, lists and switches
+     line up from tile to tile; the bin button the 24px height of the badges beside it */
+  [data-testid="virtuoso-list"] .card .card-body > .text-sm.w-full > div.flex.flex-row.items-center.gap-1.mb-2 > .shrink-1 { flex: 0 0 55% !important; min-width: 0; display: flex; justify-content: flex-end; }
+  [data-testid="virtuoso-list"] .card .card-body > .text-sm.w-full > div.flex.flex-row.items-center.gap-1.mb-2 > .shrink-1 > * { flex: 1 1 auto; min-width: 0; }
+  [data-testid="virtuoso-list"] .card .card-body > .text-sm.w-full > div.flex.flex-row.items-center.gap-1.mb-2 > .shrink-1 > :is(.toggle, :has(.toggle)) { flex: 0 0 auto; background: transparent !important; }   /* a switch keeps its own size, at the right, with no strip behind it */
+  [data-testid="virtuoso-list"] .card > div.flex.flex-row.flex-wrap .btn-sm.btn-square { height: 24px; min-height: 24px; width: 32px; }
+
+  /* Button groups (Devices, Reporting): every button in a group raised with the 1px line, so the group's edge runs unbroken;
+     amber, red and green ones keep their colour in the icon and show their tint on hover */
+  .join > .btn-outline:is(.btn-error, .btn-warning, .btn-success) { background-color: var(--kumo-raised); border-color: var(--kumo-line); }
+  .join > .btn-outline:is(.btn-error, .btn-warning, .btn-success):hover { border-color: var(--kumo-line); }
+  /* Dashboard tiles: the sliders sit straight on the tile (no dark strip behind them) */
+  [data-testid="virtuoso-list"] .card .shrink-1 > div.flex.flex-row.flex-wrap.items-center { background-color: transparent !important; }
+
+  /* Sliders: a visible track (the line colour) and a flat fill - Volt in dark (Kumo blue is too dark on the tiles and its
+     edge smears), Kumo blue in light - with the thumb in the same colour */
+  .range { --range-bg: var(--kumo-line); color: var(--kumo-range); }
 }

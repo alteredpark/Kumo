@@ -1,9 +1,9 @@
 'use strict';
-/* KumoReader: published-date column in the article list, last column on the right: "13:28 22-11" */
+/* KumoReader: published-date column in the article list, last column on the right: the time, then the day, month and year with no separator, "13:28 221126" */
 
 (function () {
 	const pad = (n) => String(n).padStart(2, '0');
-	const formatDate = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())} ${pad(d.getDate())}-${pad(d.getMonth() + 1)}`;
+	const formatDate = (d) => `${pad(d.getHours())}:${pad(d.getMinutes())} ${pad(d.getDate())}${pad(d.getMonth() + 1)}${pad(d.getFullYear() % 100)}`;
 
 	function addDates(root) {
 		root.querySelectorAll('.flux:not([data-kumo-date]) > .flux_header').forEach((header) => {

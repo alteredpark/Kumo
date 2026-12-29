@@ -1,0 +1,28 @@
+# Kumo theme for Karakeep: which Lucide icon each list shows in the sidebar, in place of its emoji.
+#
+# One list per line:   List name = icon-name
+#
+#   List name   exactly as it shows in the sidebar; capitals do not matter. "All lists" and "Favourites" work too.
+#               Two lists with the same name get the same icon. To give a sub-list its own icon, write
+#               the lists above it first, with " / " between them:  Work / Videos = presentation
+#   icon-name   the name under the icon at https://lucide.dev/icons, for example "shopping-cart" or "gamepad-2"
+#
+# A list that is not here keeps its emoji. Anything after a # is a note and is ignored.
+# After a change: run list-icons.py again, then restart the Karakeep container (see README.md).
+
+All lists = layout-list
+Favourites = star
+
+Design = palette
+Finance = wallet
+Gaming = gamepad-2
+Homelab = server
+House = house
+Media = clapperboard
+Recipes = cooking-pot
+Read later = bookmark
+Shopping = shopping-cart
+Tools = wrench
+Travel = plane
+Videos = tv
+Work = briefcase

@@ -6,15 +6,19 @@
 /*=== PALETTE */
 /*============*/
 
+/* Kumo palette (names in the Kumo colour system): Paper, Frost, Rule, Ink, Storm; Void, Night, Slate, Steel, Seam, Snow, Pewter;
+   blues Whisper, Cloud, Ice, Volt, Cobalt, Kumo, Abyss. FreshRSS keeps Kumo out: Ice and Whisper do its jobs. */
+
 /* Light: the default, and always used when automatic dark mode is off */
 :root {
 	color-scheme: light;
 
 	/* Surfaces: page, frame (sidebar, buttons), hover or selected, raised */
-	--kumo-page: #f4f6fb;
-	--kumo-frame: #fff;
-	--kumo-hover: #e5eaf6;
-	--kumo-raised: #d9e1f4;
+	--kumo-page: #fff;   /* Paper */
+	--kumo-frame: #f4f6fb;   /* Frost: buttons, panels */
+	--kumo-hover: #f0f5ff;   /* Whisper */
+	--kumo-raised: #bed5fe;   /* Ice: a pressed button */
+	--kumo-row-hover: #f0f5ff;   /* an article line under the mouse */
 
 	--kumo-line-faint: #e6eaf4;
 	--kumo-line: #c9d2e6;
@@ -24,19 +28,20 @@
 	--kumo-text-soft: #434d6b;
 	--kumo-text-muted: #636d8b;
 
-	/* Fill = blue behind white text; accent = blue used as text, on icons and bars */
-	--kumo-fill: #0d41aa;
-	--kumo-fill-hover: #0a3388;
-	--kumo-on-fill: #fff;
-	--kumo-accent: #0d41aa;
-	--kumo-accent-hover: #0a3388;
-	--kumo-selection: rgb(13 65 170 / 0.18);
+	/* Fill = Ice behind dark text; accent = blue used as text, on icons and bars */
+	--kumo-fill: #bed5fe;   /* Ice */
+	--kumo-fill-hover: #dce9fe;   /* Cloud */
+	--kumo-on-fill: #0b1020;   /* Ink */
+	--kumo-on-bad: #fff;
+	--kumo-accent: #2561dc;   /* Cobalt */
+	--kumo-accent-hover: #0b1020;   /* Ink */
+	--kumo-selection: rgb(190 213 254 / 0.6);
 
-	--kumo-good: #17683c;
-	--kumo-warn: #8a5300;
-	--kumo-bad: #b3243a;
-	--kumo-bad-fill: #a3273a;
-	--kumo-bad-fill-hover: #86202f;
+	--kumo-good: #047857;
+	--kumo-warn: #b45309;
+	--kumo-bad: #dc2626;
+	--kumo-bad-fill: #dc2626;
+	--kumo-bad-fill-hover: #b91c1c;
 
 	--kumo-shadow: rgb(11 16 32 / 0.18);
 	--kumo-overlay: rgb(11 16 32 / 0.45);
@@ -44,8 +49,9 @@
 	/* The icon files are #a7afc4, drawn for dark; these recolour them */
 	--kumo-icon: brightness(0.5);
 	--kumo-icon-strong: brightness(0.15);
-	--kumo-icon-accent: brightness(0) saturate(100%) invert(17%) sepia(93%) saturate(2560%) hue-rotate(215deg) brightness(84%) contrast(99%);
-	--kumo-icon-on-fill: brightness(0) invert(1);
+	--kumo-icon-accent: brightness(0) saturate(100%) invert(30%) sepia(19%) saturate(6634%) hue-rotate(209deg) brightness(96%) contrast(94%);
+	--kumo-icon-on-fill: brightness(0) saturate(100%) invert(8%) sepia(5%) saturate(5276%) hue-rotate(187deg) brightness(97%) contrast(103%);   /* Ink */
+	--kumo-icon-on-bad: brightness(0) invert(1);
 
 	/* Corners: boxes, and controls inside them */
 	--kumo-radius: 9px;
@@ -62,6 +68,7 @@
 		--kumo-frame: #0e121c;
 		--kumo-hover: #171c2a;
 		--kumo-raised: #1f2638;
+		--kumo-row-hover: #0e121c;
 
 		--kumo-line-faint: #0f131e;
 		--kumo-line: #2a3450;
@@ -71,25 +78,28 @@
 		--kumo-text-soft: #a7afc4;
 		--kumo-text-muted: #7f88a3;
 
-		--kumo-accent: #8fa6f0;
-		--kumo-accent-hover: #a9bbf5;
-		--kumo-selection: rgb(143 166 240 / 0.3);
+		--kumo-accent: #bed5fe;   /* Ice */
+		--kumo-accent-hover: #dce9fe;
+		--kumo-selection: rgb(190 213 254 / 0.25);
+		--kumo-fill-hover: #dce9fe;   /* Cloud */
 
-		--kumo-good: #7fd6a4;
-		--kumo-warn: #f0b95a;
-		--kumo-bad: #f0808c;
+		--kumo-good: #10b981;
+		--kumo-warn: #f59e0b;
+		--kumo-bad: #ef4444;
 
 		--kumo-shadow: rgb(0 0 0 / 0.55);
 		--kumo-overlay: rgb(0 0 0 / 0.6);
 
 		--kumo-icon: none;
 		--kumo-icon-strong: brightness(1.4);
-		--kumo-icon-accent: brightness(0) saturate(100%) invert(69%) sepia(15%) saturate(2899%) hue-rotate(193deg) brightness(101%) contrast(88%);
+		--kumo-icon-accent: brightness(0) saturate(100%) invert(83%) sepia(4%) saturate(2677%) hue-rotate(187deg) brightness(100%) contrast(99%);
 	}
 }
 
-/* The sidebar is dark in both */
-.aside {
+/* The sidebar is dark in both (and so is Settings, which sits in the sidebar: see the sidebar layout) */
+.aside,
+body:has(#sidebar .category.favorites) .header > .item.configure,
+#nav_entries {
 	color-scheme: dark;
 
 	--kumo-page: #05070d;
@@ -105,20 +115,21 @@
 	--kumo-text-soft: #a7afc4;
 	--kumo-text-muted: #7f88a3;
 
-	--kumo-accent: #8fa6f0;
-	--kumo-accent-hover: #a9bbf5;
-	--kumo-selection: rgb(143 166 240 / 0.3);
+	--kumo-accent: #bed5fe;   /* Ice */
+	--kumo-accent-hover: #dce9fe;
+	--kumo-selection: rgb(190 213 254 / 0.25);
+	--kumo-fill-hover: #dce9fe;   /* Cloud */
 
-	--kumo-good: #7fd6a4;
-	--kumo-warn: #f0b95a;
-	--kumo-bad: #f0808c;
+	--kumo-good: #10b981;
+	--kumo-warn: #f59e0b;
+	--kumo-bad: #ef4444;
 
 	--kumo-shadow: rgb(0 0 0 / 0.55);
 	--kumo-overlay: rgb(0 0 0 / 0.6);
 
 	--kumo-icon: none;
 	--kumo-icon-strong: brightness(1.4);
-	--kumo-icon-accent: brightness(0) saturate(100%) invert(69%) sepia(15%) saturate(2899%) hue-rotate(193deg) brightness(101%) contrast(88%);
+	--kumo-icon-accent: brightness(0) saturate(100%) invert(83%) sepia(4%) saturate(2677%) hue-rotate(187deg) brightness(100%) contrast(99%);
 
 	background-color: var(--kumo-frame);
 	color: var(--kumo-text);
@@ -127,14 +138,16 @@
 
 /* FreshRSS's own variables, for everything its shared base styles */
 :root,
-.aside {
+.aside,
+body:has(#sidebar .category.favorites) .header > .item.configure,
+#nav_entries {
 	--frss-font-color-dark: var(--kumo-text);
 	--frss-font-color-grey-dark: var(--kumo-text-soft);
 	--frss-font-color-grey-light: var(--kumo-text-muted);
 	--frss-font-color-light: var(--kumo-text);
 	--frss-font-color-disabled: var(--kumo-text-muted);
 	--frss-font-color-error: var(--kumo-bad);
-	--frss-background-color-error-transparent: rgb(240 128 140 / 0.15);
+	--frss-background-color-error-transparent: rgb(239 68 68 / 0.15);
 
 	--frss-background-color: var(--kumo-page);
 	--frss-background-color-transparent: color-mix(in srgb, var(--kumo-frame) 85%, transparent);
@@ -162,8 +175,20 @@
 /*============*/
 html, body {
 	background-color: var(--kumo-page);
+	background-attachment: fixed;
 	color: var(--kumo-text);
 	font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", Helvetica, Arial, sans-serif;
+}
+
+/* Depth behind the content: a Cloud glow from the top in light, Night fading to Void in dark */
+body {
+	background-image: radial-gradient(1600px 700px at 60% -15%, #dce9fe, rgb(220 233 254 / 0) 70%);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root.darkMode_auto body {
+		background-image: linear-gradient(180deg, #0e121c 0%, rgb(14 18 28 / 0) 60%);
+	}
 }
 
 ::selection {
@@ -232,7 +257,7 @@ input, select, textarea {
 	color: var(--kumo-text);
 	border: 1px solid var(--kumo-line);
 	border-radius: var(--kumo-radius-small);
-	accent-color: var(--kumo-fill);
+	accent-color: var(--kumo-accent);
 }
 
 select {
@@ -408,22 +433,25 @@ th {
 }
 
 .btn-important .icon,
-.btn-important:hover .icon,
+.btn-important:hover .icon {
+	filter: var(--kumo-icon-on-fill);
+}
+
 .btn-attention .icon,
 .btn-attention:hover .icon {
-	filter: var(--kumo-icon-on-fill);
+	filter: var(--kumo-icon-on-bad);
 }
 
 .btn-attention {
 	background-color: var(--kumo-bad-fill);
-	color: var(--kumo-on-fill);
+	color: var(--kumo-on-bad);
 	border-color: var(--kumo-bad-fill);
 }
 
 .btn-attention:hover,
 .btn-attention:active {
 	background-color: var(--kumo-bad-fill-hover);
-	color: var(--kumo-on-fill);
+	color: var(--kumo-on-bad);
 }
 
 /* Joined controls: only the outer corners are round, and neighbours share a border */
@@ -466,41 +494,120 @@ th {
 	background-color: var(--kumo-page);
 }
 
-/*=== Settings navigation */
+/*=== Settings navigation: the same rows as the feed sidebar (32px pills, a white Lucide icon, 12px to the name), bold
+   section headings, and a line between sections */
+.nav-list .nav-section + .nav-section::before {
+	content: "";
+	margin: 1rem 18px;
+	height: 0;
+	display: block;
+	border-top: 1px solid var(--kumo-line);   /* a border, so it snaps to whole screen pixels at any zoom */
+}
+
 .nav-list .nav-header,
 .nav-list .item {
-	margin-bottom: 1px;
+	margin: 0;
 	font-size: 0.875rem;
-	line-height: 2.5;
+	line-height: 1.25rem;
 }
 
 .nav-list .nav-header {
-	color: var(--kumo-text-soft);
+	padding: 0.375rem 30px 0.5rem;
+	color: var(--kumo-text);
+	font-weight: 600;
+}
+
+.nav-list .nav-header:empty {
+	display: none;
 }
 
 .nav-list .item > a,
 .nav-list .item .as-link,
 .nav-list .item > span {
-	padding: 0 0.5rem;
-	color: var(--kumo-text);
+	margin: 0 18px;
+	padding: 0 12px;
+	height: 2rem;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	width: calc(100% - 36px);
+	color: var(--kumo-text-soft);
 	box-sizing: border-box;
-	border-radius: var(--kumo-radius-small);
+	border-radius: 8px;
+	text-align: left;
+}
+
+.nav-list .item > a::before,
+.nav-list .item .as-link::before {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background-color: #fff;
+	-webkit-mask: var(--kumo-nav-icon, url("icons/settings.svg")) center / contain no-repeat;
+	mask: var(--kumo-nav-icon, url("icons/settings.svg")) center / contain no-repeat;
+}
+
+.nav-list .item > a[href="./"] { --kumo-nav-icon: url("icons/arrow-left.svg"); }
+.nav-list .item > a[href*="a=profile"] { --kumo-nav-icon: url("icons/user.svg"); }
+.nav-list .item > a[href*="a=display"] { --kumo-nav-icon: url("icons/monitor.svg"); }
+.nav-list .item > a[href*="a=reading"] { --kumo-nav-icon: url("icons/book-open.svg"); }
+.nav-list .item > a[href*="a=archiving"] { --kumo-nav-icon: url("icons/archive.svg"); }
+.nav-list .item > a[href*="a=integration"] { --kumo-nav-icon: url("icons/share-2.svg"); }
+.nav-list .item > a[href*="a=shortcut"] { --kumo-nav-icon: url("icons/keyboard.svg"); }
+.nav-list .item > a[href*="a=queries"] { --kumo-nav-icon: url("icons/list-filter.svg"); }
+.nav-list .item > a[href*="c=extension"] { --kumo-nav-icon: url("icons/puzzle.svg"); }
+.nav-list .item > a[href*="a=privacy"] { --kumo-nav-icon: url("icons/shield.svg"); }
+.nav-list .item > a[href*="a=system"] { --kumo-nav-icon: url("icons/settings.svg"); }
+.nav-list .item > a[href*="a=manage"] { --kumo-nav-icon: url("icons/users.svg"); }
+.nav-list .item > a[href="./?c=auth"] { --kumo-nav-icon: url("icons/key-round.svg"); }
+.nav-list .item > a[href*="a=checkInstall"] { --kumo-nav-icon: url("icons/clipboard-check.svg"); }
+.nav-list .item > a[href*="a=logs"] { --kumo-nav-icon: url("icons/scroll-text.svg"); }
+.nav-list .item > a[href*="a=about"] { --kumo-nav-icon: url("icons/info.svg"); }
+.nav-list .item .as-link.signout { --kumo-nav-icon: url("icons/log-out.svg"); }
+.nav-list .item > a[href="./?c=search"] { --kumo-nav-icon: url("icons/search.svg"); }
+.nav-list .item > a[href="./?c=subscription&a=add"] { --kumo-nav-icon: url("icons/add.svg"); }
+.nav-list .item > a[href="./?c=subscription"] { --kumo-nav-icon: url("icons/rss.svg"); }
+.nav-list .item > a[href="./?c=tag"] { --kumo-nav-icon: url("icons/tag.svg"); }
+.nav-list .item > a[href="./?c=importExport"] { --kumo-nav-icon: url("icons/opml.svg"); }
+.nav-list .item > a[href="./?c=subscription&a=bookmarklet"] { --kumo-nav-icon: url("icons/wrench.svg"); }
+.nav-list .item > a[href="./?c=stats"] { --kumo-nav-icon: url("icons/stats.svg"); }
+.nav-list .item > a[href="./?c=stats&a=idle"] { --kumo-nav-icon: url("icons/clock.svg"); }
+.nav-list .item > a[href="./?c=stats&a=repartition"] { --kumo-nav-icon: url("icons/chart-pie.svg"); }
+.nav-list .item > a[href="./?c=stats&a=unreadDates"] { --kumo-nav-icon: url("icons/calendar.svg"); }
+
+/* "← Go back to your RSS feeds" already starts with an arrow: in English it becomes the icon and "Back to feeds", in other
+   languages the icon is left out */
+html:lang(en) .nav-list .item > a[href="./"] {
+	gap: 0;   /* the hidden original words still count as an item: the 12px gap goes on the new words instead */
+	font-size: 0;
+}
+
+html:lang(en) .nav-list .item > a[href="./"]::after {
+	content: "Back to feeds";
+	margin-left: 0.75rem;
+	font-size: 0.875rem;
+}
+
+html:not(:lang(en)) .nav-list .item > a[href="./"]::before {
+	display: none;
+}
+
+.nav-list .item .as-link.signout .icon {
+	display: none;
 }
 
 .nav-list .item > a:hover,
 .nav-list .item .as-link:hover {
 	background-color: var(--kumo-hover);
+	color: var(--kumo-text);
 	text-decoration: none;
 }
 
 .nav-list .item.active > a,
 .nav-list .item.active > .as-link {
-	background-color: var(--kumo-fill);
-	color: var(--kumo-on-fill);
-}
-
-.nav-list .item.active > a .icon {
-	filter: var(--kumo-icon-on-fill);
+	background-color: var(--kumo-raised);   /* a quiet Steel pill, like the feed sidebar */
+	color: var(--kumo-text);
 }
 
 .nav-list .nav-form {
@@ -723,7 +830,7 @@ body:not(:has(.aside, .nav_menu)) .header > .item.configure {
 
 /*=== Sidebar */
 .aside:not(.aside_feed) {
-	padding: 4rem 2rem 1rem 1rem;
+	padding: 74px 0 1rem;   /* below the logo, like the feed sidebar */
 }
 
 .aside.aside_feed {
@@ -776,7 +883,11 @@ html:lang(en) #sidebar .category.all .title::before {
 
 #sidebar .tree-folder-title {
 	position: relative;
-	padding: 0.1rem 0.625rem;
+	padding: 0.1rem 0.25rem;
+	border: solid transparent;   /* an inset pill for hover and "where you are", 18px in from each side like Karakeep */
+	border-width: 0 18px;
+	border-radius: calc(18px + 8px);   /* 8px corners on the pill inside the 18px border */
+	background-clip: padding-box;
 	color: var(--kumo-text-soft);
 	font-size: 0.875rem;
 	line-height: 1.9;
@@ -845,26 +956,241 @@ html:lang(en) #sidebar .category.all .title::before {
 /* Unread counts: plain numbers on the right */
 .aside .category .tree-folder-title .title:not([data-unread="0"])::after,
 .aside .feed .item-title:not([data-unread="0"])::after {
+	top: 50%;
+	right: 0.75rem;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	text-align: right;   /* right-aligned, so every count ends in line with the Feed Manager + */
 	background: none;
-	color: inherit;
-	font-size: 0.875rem;
+	color: var(--kumo-text-soft);
+	font-size: 0.75rem;
 	font-weight: 400;
+	line-height: 1rem;
 	border: 0;
+	transform: translateY(-50%);
 }
 
-/* Where you are: accent text and a bar */
+/* Where you are: a quiet Steel pill with white text and icon, like Karakeep */
 #sidebar .category.active > .tree-folder-title,
-#sidebar .feed.active .item-title {
-	color: var(--kumo-accent);
-}
-
-#sidebar .category.active > .tree-folder-title > .icon {
-	filter: var(--kumo-icon-accent);
-}
-
 #sidebar .feed.active {
+	background-color: var(--kumo-raised);
+	color: var(--kumo-text);
+}
+
+#sidebar .category.active > .tree-folder-title .title,
+#sidebar .feed.active .item-title {
+	color: var(--kumo-text);
+}
+
+#sidebar .category.active > .tree-folder-title:hover,
+#sidebar .feed.active:hover {
+	background-color: var(--kumo-raised);
+}
+
+/*=== Sidebar layout: the logo, then one 32px row each for Feed Manager, All, Favourites and the categories. Every icon sits in
+   one 18px column with an 8px gap to its name (like Karakeep); a category's open/close arrow sits in the margin to its left */
+.aside {
+	--kumo-side-icon: brightness(0) invert(1);   /* sidebar icons are white, the names keep the soft grey */
+	--kumo-side-x: 12px;                         /* inside the 18px pill edge: icons start 30px from the sidebar edge */
+}
+
+@media (min-width: 841px) {
+	.aside.aside_feed {
+		padding-top: 74px;   /* the first row starts where Karakeep's does */
+	}
+
+	/* The logo belongs to the page, not the window: it scrolls away with the sidebar. The header box stops being its
+	   reference (it is a small box in the top right corner) and its other item, the settings menu, keeps that corner. */
+	body:has(.aside:not(.is-hidden)) .header {
+		position: static;
+		height: 0;
+	}
+
+	body:has(.aside:not(.is-hidden)) .header > .item.configure {
+		position: absolute;
+		top: 0;
+		right: 0;
+		z-index: 90;
+	}
+
+	body:has(.aside:not(.is-hidden)) .header > .item.title {
+		position: absolute;
+		top: 19px;   /* the artwork has 2px of space around it: drawn from 21px, its left edge in line with the icons */
+		left: 28px;
+		z-index: 91;
+		padding: 0;
+		display: block;
+	}
+
+	body:has(.aside:not(.is-hidden)) .header > .item.title a {
+		margin: 0;
+		padding: 0;
+		display: block;
+	}
+
+	body:has(.aside:not(.is-hidden)) .header > .item.title .logo {
+		margin: 0;
+		width: auto;
+		height: 38px;   /* 34px drawn, like Karakeep's logo */
+		filter: brightness(0) invert(1);   /* flat white */
+	}
+}
+
+#sidebar .tree-folder-title {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	padding: 0 0.75rem 0 var(--kumo-side-x);
+	height: 2rem;
+	box-sizing: border-box;
+	line-height: 1.25rem;
+}
+
+#sidebar .tree-folder-title > .icon {
+	width: 16px;
+	height: 16px;
+	margin: 0;
+	filter: var(--kumo-side-icon);
+}
+
+/* No arrows: a category's name opens the category, and FreshRSS shows the open category expanded (with KumoReader, clicking
+   the category you are viewing opens and closes it) */
+#sidebar .tree-folder-title .dropdown-toggle {
+	display: none;
+}
+
+#sidebar .tree-folder-title .dropdown-toggle .icon {
+	display: none;
+}
+
+/* Names sit on the middle of the row, like their icons ("All" is drawn as ::before text, so it needs this too) */
+#sidebar .tree-folder-title .title {
+	display: inline-flex;
+	align-items: center;
+	line-height: 1.25rem;
+}
+
+/* A category's own icon: a folder, unless your user CSS sets --kumo-category-icon for it (see the README) */
+#sidebar .category:is([id^="c_"], .tags) > .tree-folder-title .title {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+#sidebar .category:is([id^="c_"], .tags) > .tree-folder-title .title::before {
+	content: "";
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background-color: #fff;
+	-webkit-mask: var(--kumo-category-icon, url("icons/folder.svg")) center / contain no-repeat;
+	mask: var(--kumo-category-icon, url("icons/folder.svg")) center / contain no-repeat;
+}
+
+#sidebar .category.tags > .tree-folder-title {
+	--kumo-category-icon: url("icons/tags.svg");
+}
+
+#sidebar .category.favorites {
+	padding-bottom: 0;
+}
+
+/* A line under Favourites, 16px above and below, the width of the pills (Karakeep's line under its links) */
+#sidebar .category.favorites::after {
+	content: "";
+	margin: 1rem 18px;
+	height: 0;
+	display: block;
+	border-top: 1px solid var(--kumo-line);   /* a border, so it snaps to whole screen pixels at any zoom like the other lines */
+}
+
+#sidebar .feed {
+	margin: 0 18px;
+	height: 2rem;
+	display: flex;
+	align-items: center;
+	position: relative;
+	font-size: 0.875rem;
+	border-radius: 8px;
+}
+
+/* With "hide feeds and categories with no unread articles" on, read feeds stay hidden */
+.state_unread #sidebar .feed:not(.active)[data-unread="0"] {
+	display: none;
+}
+
+/* A category's feeds start under its name */
+#sidebar .feed .favicon {
+	margin-left: 4px;   /* under the category names */
+	width: 16px;
+	height: 16px;
+}
+
+/* Feed Manager: a plain row like the rest, with an icon; the + sits where the unread counts are */
+.aside .configure-feeds {
+	position: relative;
+	margin: 0;
+	display: flex;
+}
+
+.aside .configure-feeds .btn {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+
+.aside #btn-subscription {
+	flex: 1;
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+	margin: 0 18px;
+	padding: 0 0.75rem 0 var(--kumo-side-x);
+	height: 2rem;
+	min-height: 0;
+	box-sizing: border-box;
+	color: var(--kumo-text-soft);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	text-align: left;
+	border-radius: 8px;
+}
+
+.aside #btn-subscription::after {
+	content: "";
+	order: -1;
+	flex: none;
+	width: 16px;
+	height: 16px;
+	background-color: #fff;
+	-webkit-mask: url("icons/rss.svg") center / contain no-repeat;
+	mask: url("icons/rss.svg") center / contain no-repeat;
+}
+
+.aside #btn-subscription:hover {
 	background-color: var(--kumo-hover);
-	box-shadow: inset 3px 0 0 0 var(--kumo-accent);
+	color: var(--kumo-text);
+}
+
+.aside #btn-add {
+	position: absolute;
+	top: 50%;
+	right: 23px;   /* the + ends where the unread counts end */
+	padding: 0.25rem;
+	transform: translateY(-50%);
+	border-radius: var(--kumo-radius-small);
+}
+
+.aside #btn-add:hover {
+	background-color: var(--kumo-hover);
+}
+
+.aside #btn-add .icon {
+	width: 16px;
+	height: 16px;
+	filter: var(--kumo-side-icon);
 }
 
 /*=== Toolbar */
@@ -916,6 +1242,24 @@ html:lang(en) #sidebar .category.all .title::before {
 	color: var(--kumo-text);
 }
 
+/* "Mark as read" is an icon like its neighbours: a list with ticks (the words stay for screen readers and the tooltip) */
+.nav_menu .btn.read_all {
+	font-size: 0;
+}
+
+.nav_menu .btn.read_all::before {
+	content: "";
+	width: 1.375rem;
+	height: 1.375rem;
+	background-color: var(--kumo-text-soft);
+	-webkit-mask: url("icons/list-checks.svg") center / contain no-repeat;
+	mask: url("icons/list-checks.svg") center / contain no-repeat;
+}
+
+.nav_menu .btn.read_all:hover::before {
+	background-color: var(--kumo-text);
+}
+
 .nav_menu .mark-read-menu .dropdown-toggle .icon {
 	width: 1rem;
 	height: 1rem;
@@ -945,39 +1289,22 @@ html:lang(en) #sidebar .category.all .title::before {
 	content: url("icons/collapse-all.svg");
 }
 
-/* The sidebar button sits in the sidebar's top corner while the sidebar is open */
+/* The sidebar button is the first button of the toolbar, joined to the read/unread group */
 .nav_menu #nav_menu_toggle_aside {
-	left: 0.75rem;
+	position: static;
 }
 
-.aside:not(.is-hidden) ~ main .nav_menu #nav_menu_toggle_aside,
-.aside:not(.is-hidden) ~ .nav_menu #nav_menu_toggle_aside {
-	left: -3.25rem;
+.nav_menu #nav_menu_toggle_aside .btn {
+	border-radius: var(--kumo-radius) 0 0 var(--kumo-radius);
 }
 
-#nav_menu_toggle_aside .btn {
-	padding: 0.3rem 0.5rem;
-	background-color: transparent;
-	border-color: transparent;
+.nav_menu #nav_menu_toggle_aside + #nav_menu_actions {
+	margin-left: calc(-0.6rem - 1px);
 }
 
-#nav_menu_toggle_aside .icon {
-	width: 1.375rem;
-	height: 1.375rem;
-	filter: var(--kumo-icon-strong);
-}
-
-/* There it needs the sidebar's colours. On phones it is in the toolbar instead. */
-
-@media (min-width: 841px) {
-	.aside:not(.is-hidden) ~ main #nav_menu_toggle_aside,
-	.aside:not(.is-hidden) ~ .nav_menu #nav_menu_toggle_aside,
-	.aside:not(.is-hidden) #nav_menu_toggle_aside {
-		--kumo-text: #f2f4fa;
-		--kumo-hover: #171c2a;
-		--kumo-raised: #1f2638;
-		--kumo-icon-strong: brightness(1.4);
-	}
+.nav_menu #nav_menu_toggle_aside + #nav_menu_actions > .btn:first-child {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
 }
 
 /*=== Article list */
@@ -989,16 +1316,19 @@ html:lang(en) #sidebar .category.all .title::before {
 	--frss-padding-top-bottom: 0.25rem;
 }
 
-#new-article {
-	margin: 0 0 0.5rem;
+#new-article {   /* a small Ice pill, centred */
+	width: fit-content;
+	margin: 0 auto 0.5rem;
+	padding: 0 1rem;
+	border-radius: 999px;
 	background-color: var(--kumo-fill);
 	font-size: 0.9rem;
 	text-align: center;
-	border-radius: var(--kumo-radius);
 }
 
 #new-article > a {
 	color: var(--kumo-on-fill);
+	font-weight: 600;
 }
 
 /* One continuous list, without a heading for each day */
@@ -1021,7 +1351,7 @@ html:lang(en) #sidebar .category.all .title::before {
 }
 
 #stream:not(.reader) .flux_header:hover {
-	background-color: var(--kumo-frame);
+	background-color: var(--kumo-row-hover);
 }
 
 #stream:not(.reader) .flux.current > .flux_header {
@@ -1159,6 +1489,51 @@ html:lang(en) #sidebar .category.all .title::before {
 	font-size: 0.85rem;
 }
 
+/* Tags under an article: the names already start with #, so no tag icon before them */
+.flux_content .tags > .icon {
+	display: none;
+}
+
+/* An open article ends on a full-width line in the line colour, with room under it before the next article */
+#stream:not(.reader) .flux.active {
+	border-bottom-color: var(--kumo-line);
+	margin-bottom: 1.5rem;
+}
+
+#stream:not(.reader) .flux.active .flux_content > footer {
+	padding-bottom: 0.5rem;
+}
+
+/* The bar under an article starts where the article's text does (FreshRSS pads the text 3rem), with one even gap between
+   its buttons: each item is as wide as its own icon and label */
+.flux .flux_content > footer .horizontal-list.bottom {
+	display: flex;
+	align-items: center;
+	gap: 1.5rem;
+	padding: 0 3rem;
+}
+
+.flux .flux_content > footer .horizontal-list.bottom > .item {
+	width: auto;
+	flex: none;
+	padding: 0;
+}
+
+.flux .flux_content > footer .horizontal-list.bottom > .item:not(:has(*)) {
+	display: none;
+}
+
+.flux .flux_content > footer .horizontal-list.bottom .dropdown-toggle {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+/* Pictures in articles start on the text's edge, without the browser's 40px figure indent */
+.content .text figure {
+	margin-left: 0;
+	margin-right: 0;
+}
+
 .flux .flux_content .bottom a,
 .flux .flux_content .bottom .as-link {
 	color: var(--kumo-text-soft);
@@ -1284,7 +1659,7 @@ html:lang(en) #sidebar .category.all .title::before {
 }
 
 .log-item.log-warning {
-	background-color: rgb(240 185 90 / 0.1);
+	background-color: rgb(245 158 11 / 0.1);
 }
 
 .prompt {
@@ -1367,7 +1742,419 @@ html:lang(en) #sidebar .category.all .title::before {
 		padding-right: 0.75rem;
 	}
 
+	.flux .flux_content > footer .horizontal-list.bottom {
+		padding: 0 0.75rem;
+	}
+
 	.dropdown-target:target ~ .dropdown-toggle::after {
 		display: none;
 	}
+}
+
+/*=== Sidebar rows: rounded pills at any zoom, feeds lined up under their category */
+@media (min-width: 841px) {
+	/* Pills: an 18px margin with 8px corners (the old transparent-border pill lost its corners when zoomed, at 125%) */
+	#sidebar .tree-folder-title {
+		margin: 0 18px;
+		border-width: 0;
+		border-radius: 8px;
+	}
+
+	/* A category's feeds: indented 16px under the category, like Karakeep's sub-lists */
+	#sidebar .feed .item-title {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+		min-width: 0;
+		padding: 0 2.5rem 0 calc(var(--kumo-side-x) + 1rem);
+		white-space: nowrap;
+	}
+
+	#sidebar .feed .favicon {
+		flex: none;
+		margin: 0;
+		width: 16px;
+		height: 16px;
+	}
+
+	/* A feed's menu: a cog on the right, in place of its unread count while the row is pointed at or the menu is open */
+	#sidebar .feed > .dropdown {
+		position: absolute;
+		top: 50%;
+		right: 2px;   /* the cog's ink ends where the counts' ink ends */
+		z-index: 2;
+		transform: translateY(-50%);
+	}
+
+	#sidebar .feed > .dropdown > .dropdown-toggle {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		width: 24px;
+		height: 24px;
+		padding: 0;
+		border-radius: 6px;
+		opacity: 0;
+	}
+
+	#sidebar .feed > .dropdown > .dropdown-toggle .icon {
+		display: none;
+	}
+
+	#sidebar .feed > .dropdown > .dropdown-toggle::before {
+		content: "";   /* the size of the counts it replaces, its right edge on theirs */
+		width: 14px;
+		height: 14px;
+		background-color: var(--kumo-text-soft);
+		-webkit-mask: url("icons/settings.svg") center / contain no-repeat;
+		mask: url("icons/settings.svg") center / contain no-repeat;
+	}
+
+	#sidebar .feed:hover > .dropdown > .dropdown-toggle,
+	#sidebar .feed > .dropdown:has(.dropdown-target:target) > .dropdown-toggle {
+		opacity: 1;
+	}
+
+	#sidebar .feed > .dropdown > .dropdown-toggle:hover::before {
+		background-color: var(--kumo-text);
+	}
+
+	#sidebar .feed:hover .item-title::after,
+	#sidebar .feed:has(.dropdown-target:target) .item-title::after {
+		visibility: hidden;
+	}
+
+	/* Its menu opens under the cog, lined up with the right edge, so the sidebar does not cut it off */
+	#sidebar .feed > .dropdown .dropdown-menu {
+		left: auto;
+		right: 0;
+	}
+
+	#sidebar .feed > .dropdown .dropdown-menu::before {
+		left: auto;
+		right: 8px;
+	}
+}
+
+/*=== Toolbar: one joined row of buttons (the groups touch, sharing their borders); only the two ends are rounded */
+@media (min-width: 841px) {
+	.nav_menu {
+		gap: 0;
+	}
+
+	.nav_menu > * + *,
+	.nav_menu #nav_menu_actualize,
+	.nav_menu #nav_menu_toggle_aside + #nav_menu_actions {
+		margin-left: -1px;
+	}
+
+	.nav_menu .btn {
+		border-radius: 0 !important;
+	}
+
+	/* The sidebar button starts the row and refresh ends it */
+	.nav_menu #nav_menu_toggle_aside .btn {
+		border-radius: var(--kumo-radius) 0 0 var(--kumo-radius) !important;
+	}
+
+	.nav_menu #nav_menu_actualize .btn {
+		border-radius: 0 var(--kumo-radius) var(--kumo-radius) 0 !important;
+	}
+
+	/* A button that is on or pointed at is drawn above its neighbours, so its whole border shows */
+	.nav_menu .btn:is(:hover, .active) {
+		position: relative;
+		z-index: 1;
+	}
+}
+
+/*=== Settings: a row of the sidebar, under Favourites, like Feed Manager, All and Favourites. The button lives in the page header,
+   so a 32px slot is kept under Favourites and the button is placed in it. Browsers without anchor positioning keep it in the
+   top corner. */
+@supports (anchor-name: --a) and (position-anchor: --a) {
+	@media (min-width: 841px) {
+		#sidebar .category.favorites > .tree-folder-title {
+			anchor-name: --kumo-settings-slot;
+		}
+
+		body:has(.header > .item.configure) #sidebar .category.favorites::after {
+			margin-top: calc(2rem + 1rem);   /* the Settings row, then the usual 16px above the line */
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure {
+			position: fixed;
+			position-anchor: --kumo-settings-slot;
+			top: anchor(bottom);
+			left: anchor(left);
+			right: anchor(right);
+			width: auto;
+			height: 2rem;
+			margin: 0;
+			padding: 0;
+			border: 0;
+			z-index: 92;
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown {
+			display: block;
+			width: 100%;
+			height: 100%;
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn {
+			display: flex;
+			align-items: center;
+			justify-content: flex-start;
+			gap: 0.75rem;
+			width: 100%;
+			height: 2rem;
+			min-height: 0;
+			padding: 0 0.75rem 0 12px;
+			box-sizing: border-box;
+			background: none;
+			border: 0;
+			border-radius: 8px;
+			box-shadow: none;
+			color: var(--kumo-text-soft);
+			font-size: 0.875rem;
+			line-height: 1.25rem;
+			text-decoration: none;
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn .icon {
+			width: 16px;
+			height: 16px;
+			margin: 0;
+			content: url("icons/settings.svg");
+			filter: brightness(0) invert(1);   /* white, like the other sidebar icons */
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn::after {
+			content: "Settings";
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn:hover {
+			background-color: var(--kumo-hover);
+			color: var(--kumo-text);
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown:has(> .dropdown-target:target) > .btn {
+			background-color: var(--kumo-raised);
+			color: var(--kumo-text);
+		}
+
+		/* Its menu opens under the row, lined up with its left edge */
+		body:has(#sidebar .category.favorites) .header > .item.configure .dropdown-menu {
+			top: calc(100% + 6px);
+			left: 0;
+			right: auto;
+		}
+
+		body:has(#sidebar .category.favorites) .header > .item.configure .dropdown-menu::before {
+			left: 12px;
+			right: auto;
+		}
+	}
+}
+
+/*=== Category arrows: shown only while the pointer is over the sidebar (or a key is used in it), like Karakeep's */
+@media (hover: hover) {
+	#sidebar .tree-folder-title .dropdown-toggle::before {
+		opacity: 0;
+		transition: transform 0.15s, opacity 0.15s;
+	}
+
+	#sidebar:is(:hover, :focus-within) .tree-folder-title .dropdown-toggle::before {
+		opacity: 1;
+	}
+}
+
+/*=== The FreshRSS version at the foot of the sidebar (the KumoReader extension's "KumoVision extras" adds it): a line, then the
+   version in the soft colour, like Karakeep's. It stays at the bottom of the window. */
+.aside .kumo-version {
+	position: sticky;
+	top: calc(100vh - 2.75rem);
+	margin: 0 18px;
+	padding: 0.5rem 0 0;
+	height: 2.75rem;
+	box-sizing: border-box;
+	border-top: 1px solid var(--kumo-line);
+	background-color: var(--kumo-frame);
+	font-size: 0.875rem;
+	line-height: 1.25rem;
+	text-align: left;
+}
+
+/* Above the previous / up / next bar, when that is shown (Settings > Display) */
+body:has(#nav_entries) .aside .kumo-version {
+	top: calc(100vh - 2.75rem - 49px);
+}
+
+.aside .kumo-version a {
+	color: var(--kumo-text-soft);
+	text-decoration: none;
+}
+
+.aside .kumo-version a:hover {
+	color: var(--kumo-text);
+}
+
+/* Favourites: its count is on the right like the other counts. FreshRSS writes it into the name ("Favourites (5)";; the
+   KumoReader extension's "KumoVision extras" copies the name and the number into attributes, drawn here. */
+#sidebar .category.favorites .title[data-kumo-name] {
+	font-size: 0;
+}
+
+#sidebar .category.favorites .title[data-kumo-name]::before {
+	content: attr(data-kumo-name);
+	font-size: 0.875rem;
+}
+
+#sidebar .category.favorites .title[data-kumo-name]:not([data-kumo-count=""], [data-kumo-count="0"])::after {
+	content: attr(data-kumo-count);
+	position: absolute;
+	top: 50%;
+	right: 0.75rem;
+	width: auto;
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	text-align: right;
+	background: none;
+	color: var(--kumo-text-soft);
+	font-size: 0.75rem;
+	font-weight: 400;
+	line-height: 1rem;
+	border: 0;
+	transform: translateY(-50%);
+}
+
+/* The labels menu: its "manage labels" link is the settings cog too, centred on the heading's line */
+.dropdown-menu .dropdown-header:has(> a[href*="c=tag"]) {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.dropdown-menu .dropdown-header > a[href*="c=tag"] {
+	display: inline-flex;
+	padding: 0;
+}
+
+.dropdown-menu .dropdown-header > a[href*="c=tag"] .icon {
+	content: url("icons/settings-soft.svg");
+	width: 16px;
+	height: 16px;
+	vertical-align: middle;
+}
+
+.dropdown-menu .dropdown-header > a[href*="c=tag"]:hover .icon {
+	filter: var(--kumo-icon-accent);
+}
+
+/* Extensions: each extension's Manage button is the settings cog, not the dots (in the dots' colour) */
+a.open-slider.configure[href*="c=extension"] .icon {
+	content: url("icons/settings-soft.svg");
+}
+
+/* The article list lines up with the sidebar: the first row level with Feed Manager (74px down, like the sidebar's first row)
+   and the favicons as far from the sidebar's edge as the Feed Manager icon is from the window's (32px to the drawn icon):
+   8px to the row, so a row's highlight clears the sidebar line, and 24px inside it. The star and envelope are drawn 1px
+   higher: they reach below the digits of the date beside them, so centred they look low. */
+@media (min-width: 841px) {
+	#stream.normal {
+		padding-top: calc(74px - 67.6px);   /* the toolbar ends 67.6px down */
+		padding-left: 0.5rem;
+	}
+
+	#stream.normal > .prompt.alert {   /* notices ("no articles") centred: as far from the sidebar line as from the right edge */
+		margin-left: 1.5rem;
+	}
+
+	#stream.normal .flux_header > .item.website {
+		padding-left: 0;
+	}
+
+	#stream.normal .flux_header > .item.website .item-element {
+		padding-left: 24px;
+	}
+
+	#stream.normal .flux_header > .item.manage .icon {
+		position: relative;
+		top: -1px;
+	}
+}
+
+/*=== Notices (alerts) start where the page's text starts and use its width, not FreshRSS's centred 90% */
+.post .alert,
+.stat .alert,
+#stream .alert,
+main .alert {
+	margin: 1rem 0;
+	width: auto;
+	max-width: none;
+}
+
+/*=== Statistics: a chart card's enlarge / shrink button is a square icon button, centred on the title's line */
+.box .box-title:has(> a.btn.target-hidden) {
+	display: flex;
+	align-items: center;
+	gap: 0.75rem;
+}
+
+.box .box-title:has(> a.btn.target-hidden) > h2 {
+	flex: 1;
+	margin: 0;
+}
+
+.box .box-title > a.btn.target-visible {
+	display: none;
+}
+
+.box:target .box-title > a.btn.target-hidden {
+	display: none;
+}
+
+.box:target .box-title > a.btn.target-visible {
+	display: flex;
+}
+
+.box .box-title > a.btn.target-hidden,
+.box .box-title > a.btn.target-visible {
+	flex: none;
+	width: 28px;
+	height: 28px;
+	min-height: 0;
+	padding: 0;
+	font-size: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: var(--kumo-frame);
+	border: 1px solid var(--kumo-line);
+	border-radius: 6px;
+	box-sizing: border-box;
+}
+
+.box .box-title > a.btn.target-hidden::before,
+.box .box-title > a.btn.target-visible::before {
+	content: "";
+	width: 14px;
+	height: 14px;
+	background-color: var(--kumo-text-soft);
+	-webkit-mask: url("icons/maximize.svg") center / contain no-repeat;
+	mask: url("icons/maximize.svg") center / contain no-repeat;
+}
+
+.box .box-title > a.btn.target-visible::before {
+	-webkit-mask-image: url("icons/minimize.svg");
+	mask-image: url("icons/minimize.svg");
+}
+
+.box .box-title > a.btn:is(.target-hidden, .target-visible):hover {
+	background-color: var(--kumo-hover);
+}
+
+.box .box-title > a.btn:is(.target-hidden, .target-visible):hover::before {
+	background-color: var(--kumo-text);
 }
