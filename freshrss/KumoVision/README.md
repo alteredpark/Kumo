@@ -18,10 +18,10 @@ The published-date column in the screenshots comes from the [KumoReader](../xExt
 | --- | --- |
 | **Sidebar** | Dark in both versions, with the FreshRSS logo at the top and **Settings** under **All** and **Favourites**. Compact rows, feeds indented under their category, plain unread numbers on the right, and a blue accent on where you are; **Important feeds** only shows when it has something unread |
 | **Toolbar** | One centred row of joined buttons, with search on every screen size; there is no logo bar above it. Phones get two rows |
-| **Article list** | One compact line per article, read titles dimmed, star and read buttons at the end of the row, and no heading for each day |
+| **Article list** | One compact line per article, read titles dimmed, star and read buttons at the end of the row, and no heading for each day. Rows get a rounded highlight under the mouse and a brighter one for the selected article, with even space at both ends. The global view's panel has the same rows |
 | **Articles** | Clear text on a plain page, blue links, and no duplicate preview image or download link beside the player. The bar under an article starts on the text's edge, and the article ends on a line |
 | **End of the list** | A single **Mark all as read** button, hidden when nothing is unread |
-| **Settings, menus and statistics** | The same surfaces, borders and rounded corners throughout |
+| **Settings, menus and statistics** | The same surfaces, borders and rounded corners throughout. The settings cog for every settings link, subscription boxes that show all their feeds without scrolling inside, plain form buttons, and the archiving and unread-dates pages in even columns |
 | **Icons** | An own set of line icons |
 
 In English, **Subscription management** in the sidebar is shortened to **Feed Manager**, and **Main stream** to **All**.

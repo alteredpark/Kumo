@@ -7,6 +7,8 @@ A [FreshRSS](https://freshrss.org) extension that sends an article to your bookm
 | [Karakeep](https://karakeep.app) | 0.36 | Link bookmark with title, tags, note, source "RSS", and optionally a list |
 | [Linkwarden](https://linkwarden.app) | 2.17 | Link with name, tags, description, and optionally a collection |
 | [Linkding](https://linkding.link) | 1.47 | Bookmark with title, tags and description |
+| [Readeck](https://readeck.org) | 0.23 | Bookmark with title and labels (tags); Readeck saves the page itself |
+| [Wallabag](https://wallabag.org) | 2.6 | Entry with title and tags; Wallabag saves the page itself |
 | Webhook | any | JSON `POST` (see [Webhook](#webhook)) |
 
 Tick any combination: each ticked service receives every starred article.
@@ -52,12 +54,14 @@ Open **Settings → Extensions → KumoStash** (gear icon).
 | Karakeep | Your Karakeep address, e.g. `https://karakeep.example.com` | Karakeep → **Settings → API Keys** |
 | Linkwarden | Your Linkwarden address | Linkwarden → **Settings → Access Tokens** |
 | Linkding | Your Linkding address | Linkding → **Settings → Integrations → REST API** |
+| Readeck | Your Readeck address | Readeck → your profile → **API tokens → Create a new API token**, with the **Bookmarks** permission |
+| Wallabag | Your Wallabag address | Wallabag → **API clients management → Create a new client**: its **Client ID** and **Client secret**, plus your Wallabag username and password (Wallabag's API signs in with them) |
 | Webhook | The full URL that receives the `POST` | Optional, sent as `Authorization: Bearer <key>` |
 
 1. Tick each service you want and fill in its URL and API key.
 2. Press **Save and test connection**. Each service reports `connected as <your account>`, or the error it gave.
 
-Saved keys are never shown again. Leave a key field blank to keep the saved key, or tick **Remove the saved key**.
+Saved keys, the Wallabag client secret and the Wallabag password are never shown again. Leave a field blank to keep what is saved, or tick **Remove the saved key**.
 
 ## Settings
 
@@ -137,19 +141,22 @@ Any `2xx` answer counts as success.
 KumoStash only contacts the services you tick, at the URLs you enter. It sends:
 
 - the article's link, title and tags;
-- the excerpt, if **Excerpt length** is above 0;
+- the excerpt, if **Excerpt length** is above 0 (not to Readeck or Wallabag, which save the page themselves);
 - the feed and category names, as tags if ticked, and always in the webhook payload;
 - for Karakeep and Linkwarden, a request to read your lists or collections when you use destinations;
+- for Wallabag, a sign-in with the client ID, client secret, username and password, once per run, for a short-lived access token;
 - when you test the connection, a request for your account name.
 
 Nothing is ever deleted on the services.
-API keys are stored in your FreshRSS user configuration, are never shown back in the settings page, and are not written to logs.
+API keys and the Wallabag password are stored in your FreshRSS user configuration, are never shown back in the settings page, and are not written to logs.
 
 ## Good to know
 
 | Situation | What happens |
 | --- | --- |
-| The article is already bookmarked | Karakeep and Linkding keep a single copy. Linkwarden keeps one copy when its **Prevent duplicate links** setting is on, otherwise it adds another. |
+| The article is already bookmarked | Karakeep, Linkding and Wallabag keep a single copy. Linkwarden keeps one copy when its **Prevent duplicate links** setting is on, otherwise it adds another. Readeck adds another. |
+| Category destinations with Readeck or Wallabag | Not used: they have no lists or collections to send to. The article still gets its tags. |
+| A tag with a comma, for Wallabag | The comma becomes a space, since Wallabag separates tags with commas |
 | A Karakeep list in **Category destinations** does not exist | The bookmark is still saved, without a list. Create the list in Karakeep first. |
 | A Linkwarden collection in **Category destinations** does not exist | Linkwarden creates it the first time and KumoStash reuses it after that. |
 | Tags longer than 50 characters | Shortened for Linkwarden, which refuses longer tags |

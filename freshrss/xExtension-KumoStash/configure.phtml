@@ -16,6 +16,8 @@ $tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumostash
 		['karakeep', 'Karakeep', 'karakeep_url', 'token', 'https://karakeep.example.com', 'token_help_karakeep'],
 		['linkwarden', 'Linkwarden', 'linkwarden_url', 'linkwarden_token', 'https://linkwarden.example.com', 'token_help_linkwarden'],
 		['linkding', 'Linkding', 'linkding_url', 'linkding_token', 'https://linkding.example.com', 'token_help_linkding'],
+		['readeck', 'Readeck', 'readeck_url', 'readeck_token', 'https://readeck.example.com', 'token_help_readeck'],
+		['wallabag', 'Wallabag', 'wallabag_url', 'wallabag_secret', 'https://wallabag.example.com', 'token_help_wallabag'],
 		['webhook', 'Webhook', 'webhook_url', 'webhook_token', 'https://example.com/hooks/freshrss', 'token_help_webhook'],
 	];
 	foreach ($services as [$id, $label, $urlKey, $tokenKey, $placeholder, $tokenHelp]) { ?>
@@ -33,8 +35,17 @@ $tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumostash
 			<input type="url" name="<?= $urlKey ?>" id="<?= $urlKey ?>" placeholder="<?= $placeholder ?>" value="<?= $e($v[$urlKey]) ?>" />
 		</div>
 	</div>
+	<?php if ($id === 'wallabag') { ?>
 	<div class="form-group">
-		<label class="group-name" for="<?= $tokenKey ?>"><?= _t('ext.kumostash.token', $label) ?></label>
+		<label class="group-name" for="wallabag_client_id"><?= _t('ext.kumostash.wallabag_client_id') ?></label>
+		<div class="group-controls">
+			<input type="text" name="wallabag_client_id" id="wallabag_client_id" autocomplete="off" value="<?= $e($v['wallabag_client_id']) ?>" />
+			<p class="help"><?= _t('ext.kumostash.wallabag_client_help') ?></p>
+		</div>
+	</div>
+	<?php } ?>
+	<div class="form-group">
+		<label class="group-name" for="<?= $tokenKey ?>"><?= $id === 'wallabag' ? _t('ext.kumostash.wallabag_secret') : _t('ext.kumostash.token', $label) ?></label>
 		<div class="group-controls">
 			<?php /* new-password + ignore hints: stop password managers filling in a login password */ ?>
 			<input type="password" name="<?= $tokenKey ?>" id="<?= $tokenKey ?>" autocomplete="new-password" value=""
@@ -49,6 +60,30 @@ $tokenPlaceholder = static fn (bool $has): string => $has ? $e(_t('ext.kumostash
 			<p class="help"><?= _t('ext.kumostash.' . $tokenHelp) ?></p>
 		</div>
 	</div>
+	<?php if ($id === 'wallabag') { ?>
+	<div class="form-group">
+		<label class="group-name" for="wallabag_username"><?= _t('ext.kumostash.wallabag_username') ?></label>
+		<div class="group-controls">
+			<input type="text" name="wallabag_username" id="wallabag_username" autocomplete="off"
+				data-protonpass-ignore="true" data-bwignore="true" data-1p-ignore="true" data-lpignore="true" value="<?= $e($v['wallabag_username']) ?>" />
+		</div>
+	</div>
+	<div class="form-group">
+		<label class="group-name" for="wallabag_password"><?= _t('ext.kumostash.wallabag_password') ?></label>
+		<div class="group-controls">
+			<input type="password" name="wallabag_password" id="wallabag_password" autocomplete="new-password" value=""
+				data-protonpass-ignore="true" data-bwignore="true" data-1p-ignore="true" data-lpignore="true"
+				placeholder="<?= $tokenPlaceholder($v['has_wallabag_password']) ?>" />
+			<?php if ($v['has_wallabag_password']) { ?>
+			<label class="checkbox" for="clear_wallabag_password">
+				<input type="checkbox" name="clear_wallabag_password" id="clear_wallabag_password" value="1" />
+				<?= _t('ext.kumostash.token_clear') ?>
+			</label>
+			<?php } ?>
+			<p class="help"><?= _t('ext.kumostash.wallabag_password_help') ?></p>
+		</div>
+	</div>
+	<?php } ?>
 	<?php if ($id === 'linkwarden') { ?>
 	<div class="form-group">
 		<label class="group-name" for="linkwarden_collection"><?= _t('ext.kumostash.collection') ?></label>

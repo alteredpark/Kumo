@@ -1,0 +1,13 @@
+/* KumoReader: the Show IDs button under the page title, and each ID after its name as a small soft label */
+.kumo-show-ids {
+	margin: 0 0 1rem;
+}
+
+.kumo-id {
+	margin-left: 0.5rem;
+	font-size: 0.75rem;
+	font-weight: 400;
+	font-variant-numeric: tabular-nums;
+	opacity: 0.65;
+	white-space: nowrap;
+}

@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 (2026-12-30)
+
+- Rounded highlights on article rows under the mouse, a brighter selected row, and the same space before the feed icon as after the read button.
+- The global view's panel has the same rows as the article list, and opens above the toolbar.
+- The settings cog everywhere a settings link had three dots. **Settings** stays a cog in the top corner when the sidebar is closed and in the reader view.
+- Subscription boxes show all their feeds, with no scrolling inside a box.
+- Form buttons sit on the page, without a bar behind them.
+- The unread-dates and archiving pages line up in columns; the statistics charts use more of the Kumo colours (with KumoReader's **KumoVision extras**).
+- A greyed-out sidebar button where a view has no sidebar (with KumoReader's **One button per toolbar choice**).
+- The account name no longer repeats after **Profile** in the settings menu.
+
+
 ## 1.1.0 (2026-12-29)
 
 - The light version has a dark sidebar, like the dark version.

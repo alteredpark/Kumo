@@ -1,0 +1,9 @@
+/* KumoReader: the fold button shows one icon, for what a click does: fold while open, open while folded */
+#toggle-collapse .uncollapse,
+#toggle-collapse.collapsed .collapse {
+	display: none;
+}
+
+#toggle-collapse.collapsed .uncollapse {
+	display: inline-block;
+}

@@ -1,8 +1,8 @@
 {
 	"name": "KumoStash",
 	"author": "alteredpark",
-	"description": "Send starred articles to Karakeep, Linkwarden, Linkding or a webhook, with tags, filters, a retry queue and a Share button.",
-	"version": "1.1.0",
+	"description": "Send starred articles to Karakeep, Linkwarden, Linkding, Readeck, Wallabag or a webhook, with tags, filters, a retry queue and a Share button.",
+	"version": "1.2.0",
 	"entrypoint": "KumoStash",
 	"type": "user",
 	"compatibility": "1.31.0"

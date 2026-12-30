@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * KumoStash: sends articles to Karakeep, Linkwarden, Linkding and/or a webhook when they are starred.
+ * KumoStash: sends articles to Karakeep, Linkwarden, Linkding, Readeck, Wallabag and/or a webhook when they are starred.
  * One-way: nothing is ever deleted remotely.
  */
 final class KumoStashExtension extends Minz_Extension {
@@ -18,6 +18,8 @@ final class KumoStashExtension extends Minz_Extension {
 		'karakeep' => ['Karakeep', true, 'karakeep_url', 'token', true],
 		'linkwarden' => ['Linkwarden', false, 'linkwarden_url', 'linkwarden_token', true],
 		'linkding' => ['Linkding', false, 'linkding_url', 'linkding_token', true],
+		'readeck' => ['Readeck', false, 'readeck_url', 'readeck_token', true],
+		'wallabag' => ['Wallabag', false, 'wallabag_url', 'wallabag_secret', true],	// plus wallabag_client_id, _username, _password
 		'webhook' => ['Webhook', false, 'webhook_url', 'webhook_token', false],
 	];
 
@@ -30,6 +32,9 @@ final class KumoStashExtension extends Minz_Extension {
 
 	/** @var array<string,array<string,int>> Linkwarden collection name (lowercase) => id, per instance */
 	private array $collectionCache = [];
+
+	/** @var array<string,array{0:string,1:float}> Wallabag access token and when it runs out, per instance */
+	private array $wallabagTokens = [];
 
 	#[\Override]
 	public function init(): void {
@@ -458,7 +463,17 @@ final class KumoStashExtension extends Minz_Extension {
 			if ($url === '' || ($tokenRequired && $token === '')) {
 				continue;
 			}
-			$out[] = ['id' => $id, 'label' => $label, 'url' => $url, 'token' => $token];
+			$service = ['id' => $id, 'label' => $label, 'url' => $url, 'token' => $token];
+			if ($id === 'wallabag') {
+				// Wallabag's API signs in with an API client (id + secret) and the account's username and password
+				$service['client_id'] = $this->getUserConfigurationString('wallabag_client_id') ?? '';
+				$service['username'] = $this->getUserConfigurationString('wallabag_username') ?? '';
+				$service['password'] = $this->getUserConfigurationString('wallabag_password') ?? '';
+				if ($service['client_id'] === '' || $service['username'] === '' || $service['password'] === '') {
+					continue;
+				}
+			}
+			$out[] = $service;
 		}
 		return $out;
 	}
@@ -527,6 +542,9 @@ final class KumoStashExtension extends Minz_Extension {
 			$v['has_' . $tokenKey] = ($this->getUserConfigurationString($tokenKey) ?? '') !== '';
 		}
 		$v['linkwarden_collection'] = $this->getUserConfigurationString('linkwarden_collection') ?? '';
+		$v['wallabag_client_id'] = $this->getUserConfigurationString('wallabag_client_id') ?? '';
+		$v['wallabag_username'] = $this->getUserConfigurationString('wallabag_username') ?? '';
+		$v['has_wallabag_password'] = ($this->getUserConfigurationString('wallabag_password') ?? '') !== '';
 		$v['tags'] = $this->getUserConfigurationString('tags') ?? self::DEFAULT_TAGS;
 		$v['feed_tag'] = $this->flag('feed_tag', false);
 		$v['category_tag'] = $this->flag('category_tag', false);
@@ -587,6 +605,15 @@ final class KumoStashExtension extends Minz_Extension {
 			}
 		}
 		$this->setUserConfigurationValue('linkwarden_collection', trim(Minz_Request::paramString('linkwarden_collection')));
+		$this->setUserConfigurationValue('wallabag_client_id', trim(Minz_Request::paramString('wallabag_client_id')));
+		$this->setUserConfigurationValue('wallabag_username', trim(Minz_Request::paramString('wallabag_username')));
+		// Like the keys: only replaced when something is typed (not trimmed: a password may start or end with a space)
+		$password = Minz_Request::paramString('wallabag_password', true, false);
+		if ($password !== '') {
+			$this->setUserConfigurationValue('wallabag_password', $password);
+		} elseif (Minz_Request::paramBoolean('clear_wallabag_password')) {
+			$this->setUserConfigurationValue('wallabag_password', '');
+		}
 		$this->setUserConfigurationValue('tags', trim(Minz_Request::paramString('tags')));
 		$this->setUserConfigurationValue('mapping', trim(Minz_Request::paramString('mapping')));
 		$this->setUserConfigurationValue('excerpt_length', max(0, min(2000, Minz_Request::paramInt('excerpt_length'))));
@@ -677,9 +704,17 @@ final class KumoStashExtension extends Minz_Extension {
 			[$status, , $err] = $this->http('POST', $s['url'], $auth, ['event' => 'test', 'source' => 'freshrss']);
 			$ok = $status >= 200 && $status < 300;
 		} else {
+			if ($s['id'] === 'wallabag') {
+				[$auth, $err] = $this->wallabagAuth($s);
+				if ($err !== null) {
+					return [$err, ''];
+				}
+			}
 			$path = match ($s['id']) {
 				'karakeep' => '/api/v1/users/me',
 				'linkwarden' => '/api/v1/collections',
+				'readeck' => '/api/profile',
+				'wallabag' => '/api/user.json',
 				default => '/api/user/profile/',	// linkding
 			};
 			[$status, $body, $err] = $this->http('GET', $s['url'] . $path, $auth, null);
@@ -694,6 +729,8 @@ final class KumoStashExtension extends Minz_Extension {
 		$who = match ($s['id']) {
 			'karakeep' => $body['name'] ?? $body['email'] ?? '',
 			'linkding' => isset($body['version']) && is_string($body['version']) ? 'linkding ' . $body['version'] : '',
+			'readeck' => $body['user']['username'] ?? '',
+			'wallabag' => $body['username'] ?? '',
 			// best effort: older Linkwarden versions may not have this endpoint
 			'linkwarden' => $this->http('GET', $s['url'] . '/api/v1/users/me', $auth, null)[1]['response']['username'] ?? '',
 			default => '',
@@ -718,6 +755,8 @@ final class KumoStashExtension extends Minz_Extension {
 			'karakeep' => $this->sendKarakeep($s, $item),
 			'linkwarden' => $this->sendLinkwarden($s, $item),
 			'linkding' => $this->sendLinkding($s, $item),
+			'readeck' => $this->sendReadeck($s, $item),
+			'wallabag' => $this->sendWallabag($s, $item),
 			'webhook' => $this->sendWebhook($s, $item),
 			default => 'unknown service',
 		};
@@ -870,6 +909,83 @@ final class KumoStashExtension extends Minz_Extension {
 	}
 
 	/**
+	 * Readeck: saves the page itself (it fetches the article); labels are its tags. 202: accepted, saved in the background.
+	 * @param array{id:string,label:string,url:string,token:string} $s
+	 * @param array{url:string,title:string,tags:list<string>,note:string,feed:string,category:string,dest:string} $item
+	 */
+	private function sendReadeck(array $s, array $item): ?string {
+		$payload = ['url' => $item['url']];
+		if ($item['title'] !== '') {
+			$payload['title'] = mb_substr($item['title'], 0, 1000);
+		}
+		if ($item['tags'] !== []) {
+			$payload['labels'] = array_values(array_unique($item['tags']));
+		}
+		[$status, , $err] = $this->http('POST', $s['url'] . '/api/bookmarks', $this->authHeader($s), $payload);
+		if ($err !== null) {
+			return $err;
+		}
+		return ($status === 200 || $status === 201 || $status === 202) ? null : 'create bookmark: HTTP ' . $status;
+	}
+
+	/**
+	 * Wallabag: one entry per URL (sending it again updates it); tags as a comma-separated list.
+	 * @param array<string,string> $s
+	 * @param array{url:string,title:string,tags:list<string>,note:string,feed:string,category:string,dest:string} $item
+	 */
+	private function sendWallabag(array $s, array $item): ?string {
+		[$auth, $err] = $this->wallabagAuth($s);
+		if ($err !== null) {
+			return $err;
+		}
+		$payload = ['url' => $item['url']];
+		if ($item['title'] !== '') {
+			$payload['title'] = mb_substr($item['title'], 0, 1000);
+		}
+		if ($item['tags'] !== []) {
+			// commas separate Wallabag's tags, so none inside a tag
+			$payload['tags'] = implode(',', array_unique(array_map(static fn (string $t): string => trim(preg_replace('/\s+/u', ' ', str_replace(',', ' ', $t)) ?? $t), $item['tags'])));
+		}
+		[$status, , $err] = $this->http('POST', $s['url'] . '/api/entries.json', $auth, $payload);
+		if ($err !== null) {
+			return $err;
+		}
+		return ($status === 200 || $status === 201) ? null : 'create entry: HTTP ' . $status;
+	}
+
+	/**
+	 * A Wallabag access token (signing in with the password each time one is needed, so nothing else is stored), kept
+	 * for the rest of the run while it is valid.
+	 * @param array<string,string> $s
+	 * @return array{0:string|null,1:string|null} [Authorization header, error]
+	 */
+	private function wallabagAuth(array $s): array {
+		$cached = $this->wallabagTokens[$s['url']] ?? null;
+		if ($cached !== null && $cached[1] > microtime(true) + 30) {
+			return ['Bearer ' . $cached[0], null];
+		}
+		[$status, $body, $err] = $this->http('POST', $s['url'] . '/oauth/v2/token', null, [
+			'grant_type' => 'password',
+			'client_id' => $s['client_id'] ?? '',
+			'client_secret' => $s['token'],
+			'username' => $s['username'] ?? '',
+			'password' => $s['password'] ?? '',
+		], form: true);
+		if ($err !== null) {
+			return [null, $err];
+		}
+		$token = $body['access_token'] ?? null;
+		if ($status !== 200 || !is_string($token) || $token === '') {
+			// 400 invalid_grant: wrong username or password; 400/401 invalid_client: wrong client id or secret
+			$code = is_string($body['error'] ?? null) ? ' (' . preg_replace('/[^a-z_]/', '', $body['error']) . ')' : '';
+			return [null, 'sign in: HTTP ' . $status . $code];
+		}
+		$life = is_int($body['expires_in'] ?? null) ? $body['expires_in'] : 3600;
+		$this->wallabagTokens[$s['url']] = [$token, microtime(true) + $life];
+		return ['Bearer ' . $token, null];
+	}
+
+	/**
 	 * @param array{id:string,label:string,url:string,token:string} $s
 	 * @param array{url:string,title:string,tags:list<string>,note:string,feed:string,category:string,dest:string} $item
 	 */
@@ -896,7 +1012,7 @@ final class KumoStashExtension extends Minz_Extension {
 	 * @param array<string,mixed>|null $payload
 	 * @return array{0:int,1:array<string,mixed>,2:string|null} [status, decoded JSON body, transport error]
 	 */
-	private function http(string $method, string $url, ?string $authorization, ?array $payload): array {
+	private function http(string $method, string $url, ?string $authorization, ?array $payload, bool $form = false): array {
 		// Checked first only to give a clear message: FreshRSS's client applies the same SSRF policy
 		// (internal hosts only if in internal_host_allowlist, IPs pinned against DNS rebinding)
 		$resolve = FreshRSS_http_Util::getCurlResolveInfo($url);
@@ -915,7 +1031,10 @@ final class KumoStashExtension extends Minz_Extension {
 			CURLOPT_CONNECTTIMEOUT => self::HTTP_CONNECT_TIMEOUT,
 			CURLOPT_MAXREDIRS => 0,	// No redirects: an API answering with one is misconfigured
 		];
-		if ($payload !== null) {
+		if ($payload !== null && $form) {
+			$headers[] = 'Content-Type: application/x-www-form-urlencoded';
+			$opts[CURLOPT_POSTFIELDS] = http_build_query($payload);
+		} elseif ($payload !== null) {
 			$headers[] = 'Content-Type: application/json';
 			$opts[CURLOPT_POSTFIELDS] = $payload === [] ? '' : json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 		}

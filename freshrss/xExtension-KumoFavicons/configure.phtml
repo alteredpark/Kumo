@@ -1,0 +1,55 @@
+<?php
+declare(strict_types=1);
+/** @var KumoFaviconsExtension $this */
+$counts = $this->countIcons();
+?>
+<form action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post" data-kumo-favicons="1" data-auto-leave-validation="1"
+	data-str-done="<?= _t('ext.kumofavicons.done') ?>" data-str-missed="<?= _t('ext.kumofavicons.missed') ?>" data-str-count="<?= _t('ext.kumofavicons.count') ?>">
+	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
+	<p class="help"><?= _t('ext.kumofavicons.intro') ?></p>
+
+	<div class="form-group">
+		<label class="group-name"><?= _t('ext.kumofavicons.finding') ?></label>
+		<div class="group-controls">
+			<label class="checkbox" for="find_new">
+				<input type="checkbox" name="find_new" id="find_new" value="1"<?= $this->findNewFeeds() ? ' checked="checked"' : '' ?> />
+				<?= _t('ext.kumofavicons.find_new') ?>
+			</label>
+			<p class="help"><?= _t('ext.kumofavicons.sources') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group">
+		<label class="group-name" for="found_days"><?= _t('ext.kumofavicons.found_days') ?></label>
+		<div class="group-controls">
+			<input type="number" name="found_days" id="found_days" min="7" max="365" value="<?= $this->foundDays() ?>" />
+			<p class="help"><?= _t('ext.kumofavicons.found_days_help') ?></p>
+		</div>
+	</div>
+
+	<div class="form-group form-actions">
+		<div class="group-controls">
+			<button type="submit" class="btn btn-important"><?= _t('gen.action.submit') ?></button>
+			<button type="reset" class="btn"><?= _t('gen.action.cancel') ?></button>
+		</div>
+	</div>
+
+	<div class="form-group kumo-favicons-feeds">
+		<label class="group-name"><?= _t('ext.kumofavicons.your_feeds') ?></label>
+		<div class="group-controls">
+			<p class="kumo-count"><?= _t('ext.kumofavicons.count', $counts['ours']) ?></p>
+			<?php if ($counts['broad'] > 0) { ?>
+			<p class="kumo-count"><?= _t('ext.kumofavicons.broad_count', $counts['broad']) ?></p>
+			<div class="kumo-actions">
+				<button type="submit" class="btn" name="icon_action" value="take_over"><?= _t('ext.kumofavicons.take_over') ?></button>
+			</div>
+			<?php } ?>
+			<div class="kumo-actions">
+				<button type="button" class="btn" data-icon-action="fetch_missing"><?= _t('ext.kumofavicons.fetch_missing') ?></button>
+				<button type="button" class="btn" data-icon-action="refresh_all"><?= _t('ext.kumofavicons.refresh_all') ?></button>
+				<button type="submit" class="btn btn-attention" name="icon_action" value="reset_icons" data-str-confirm="<?= _t('ext.kumofavicons.confirm_reset') ?>"><?= _t('ext.kumofavicons.reset') ?></button>
+			</div>
+			<p class="help" id="kumo_favicons_status" aria-live="polite"></p>
+		</div>
+	</div>
+</form>

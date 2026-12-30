@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0 (2026-12-30)
+
+- **Readeck** and **Wallabag** as services, alongside Karakeep, Linkwarden, Linkding and the webhook. Wallabag signs in with an API client and your account; the secret and password are kept like the API keys.
+
+
 ## 1.1.0 (2026-12-27)
 
 - **First-time setup** box in the settings: shows how many articles were starred before KumoStash was set up (those are never sent on their own), with **Queue all current favourites** and **Leave them**. It goes away after either button.

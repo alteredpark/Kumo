@@ -1,0 +1,7 @@
+/* KumoReader: long titles wrap onto more lines instead of being cut off (the row's other cells stay centred) */
+.flux .flux_header .item .title,
+.flux .flux_header .item.website .websiteName {
+	white-space: normal;
+	overflow-wrap: anywhere;
+	text-overflow: clip;
+}

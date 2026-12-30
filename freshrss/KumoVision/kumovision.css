@@ -19,6 +19,7 @@
 	--kumo-hover: #f0f5ff;   /* Whisper */
 	--kumo-raised: #bed5fe;   /* Ice: a pressed button */
 	--kumo-row-hover: #f0f5ff;   /* an article line under the mouse */
+	--kumo-row-current: #dce9fe;   /* Cloud: the article line you are on */
 
 	--kumo-line-faint: #e6eaf4;
 	--kumo-line: #c9d2e6;
@@ -68,7 +69,8 @@
 		--kumo-frame: #0e121c;
 		--kumo-hover: #171c2a;
 		--kumo-raised: #1f2638;
-		--kumo-row-hover: #0e121c;
+		--kumo-row-hover: #171c2a;   /* Slate */
+		--kumo-row-current: #1f2638;   /* Steel */
 
 		--kumo-line-faint: #0f131e;
 		--kumo-line: #2a3450;
@@ -98,7 +100,7 @@
 
 /* The sidebar is dark in both (and so is Settings, which sits in the sidebar: see the sidebar layout) */
 .aside,
-body:has(#sidebar .category.favorites) .header > .item.configure,
+body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure,
 #nav_entries {
 	color-scheme: dark;
 
@@ -139,7 +141,7 @@ body:has(#sidebar .category.favorites) .header > .item.configure,
 /* FreshRSS's own variables, for everything its shared base styles */
 :root,
 .aside,
-body:has(#sidebar .category.favorites) .header > .item.configure,
+body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure,
 #nav_entries {
 	--frss-font-color-dark: var(--kumo-text);
 	--frss-font-color-grey-dark: var(--kumo-text-soft);
@@ -352,9 +354,13 @@ input[type="radio"]:disabled {
 	min-height: 1.75rem;
 }
 
+/* The buttons under a form sit on the page like the fields above them. FreshRSS pins them to the bottom of the window on
+   long forms, on a fill of their own, which showed as a square block over the page's shading: here they stay in place. */
 .form-group.form-actions {
+	position: static;
 	padding: 0.4rem 0;
-	background-color: var(--kumo-page);
+	background: none;
+	border: 0;
 	backdrop-filter: none;
 }
 
@@ -1280,13 +1286,20 @@ html:lang(en) #sidebar .category.all .title::before {
 	border-radius: 0 var(--kumo-radius) var(--kumo-radius) 0;
 }
 
-/* The Quick Collapse extension adds its button after the sort button: same line icons as the rest */
+/* The fold button (KumoReader, or the Quick Collapse extension) sits after the sort button: same line icons as the rest */
 #toggle-collapse .uncollapse {
 	content: url("icons/expand-all.svg");
 }
 
 #toggle-collapse .collapse {
 	content: url("icons/collapse-all.svg");
+}
+
+/* A greyed-out button (KumoReader puts one in place of the sidebar button in the global view, which has no sidebar) */
+.nav_menu .btn:disabled {
+	opacity: 0.55;
+	cursor: default;
+	background-color: transparent;
 }
 
 /* The sidebar button is the first button of the toolbar, joined to the read/unread group */
@@ -1312,7 +1325,8 @@ html:lang(en) #sidebar .category.all .title::before {
 	padding: 0 2rem;
 }
 
-#stream:not(.reader) {
+#stream:not(.reader),
+#panel {
 	--frss-padding-top-bottom: 0.25rem;
 }
 
@@ -1332,7 +1346,8 @@ html:lang(en) #sidebar .category.all .title::before {
 }
 
 /* One continuous list, without a heading for each day */
-#stream:not(.reader) .transition {
+#stream:not(.reader) .transition,
+#panel .transition {
 	display: none;
 }
 
@@ -1341,7 +1356,8 @@ html:lang(en) #sidebar .category.all .title::before {
 	color: var(--kumo-text-soft);
 }
 
-#stream:not(.reader) .flux {
+#stream:not(.reader) .flux,
+#panel .flux {
 	border-bottom: 1px solid var(--kumo-line-faint);
 }
 
@@ -1350,12 +1366,31 @@ html:lang(en) #sidebar .category.all .title::before {
 	cursor: pointer;
 }
 
-#stream:not(.reader) .flux_header:hover {
+#stream:not(.reader) .flux_header,
+#panel .flux_header {
+	border-radius: 8px;
+}
+
+#stream:not(.reader) .flux_header:hover,
+#panel .flux_header:hover {
 	background-color: var(--kumo-row-hover);
 }
 
-#stream:not(.reader) .flux.current > .flux_header {
-	background-color: var(--kumo-hover);
+/* A rounded highlight hides the lines touching it, above and below, so no line ends poke out past its corners */
+#stream:not(.reader) .flux:not(.active):has(> .flux_header:hover),
+#stream:not(.reader) .flux:not(.active).current,
+#stream:not(.reader) .flux:has(+ .flux > .flux_header:hover),
+#stream:not(.reader) .flux:has(+ .flux.current),
+#panel .flux:not(.active):has(> .flux_header:hover),
+#panel .flux:not(.active).current,
+#panel .flux:has(+ .flux > .flux_header:hover),
+#panel .flux:has(+ .flux.current) {
+	border-bottom-color: transparent;
+}
+
+#stream:not(.reader) .flux.current > .flux_header,
+#panel .flux.current > .flux_header {
+	background-color: var(--kumo-row-current);
 }
 
 .flux .flux_header .item .item-element {
@@ -1398,7 +1433,8 @@ html:lang(en) #sidebar .category.all .title::before {
 }
 
 /* Star and read buttons at the end of the row */
-#stream:not(.reader) .flux_header > .item.manage {
+#stream:not(.reader) .flux_header > .item.manage,
+#panel .flux_header > .item.manage {
 	order: 10;
 }
 
@@ -1495,12 +1531,14 @@ html:lang(en) #sidebar .category.all .title::before {
 }
 
 /* An open article ends on a full-width line in the line colour, with room under it before the next article */
-#stream:not(.reader) .flux.active {
+#stream:not(.reader) .flux.active,
+#panel .flux.active {
 	border-bottom-color: var(--kumo-line);
 	margin-bottom: 1.5rem;
 }
 
-#stream:not(.reader) .flux.active .flux_content > footer {
+#stream:not(.reader) .flux.active .flux_content > footer,
+#panel .flux.active .flux_content > footer {
 	padding-bottom: 0.5rem;
 }
 
@@ -1627,6 +1665,11 @@ html:lang(en) #sidebar .category.all .title::before {
 /*================*/
 #stream.global .box .box-title .title {
 	text-decoration: none;
+}
+
+/* The global view's article panel sits over everything, the header and its Settings button included (they are raised) */
+#overlay {
+	z-index: 100;
 }
 
 #panel {
@@ -1869,8 +1912,8 @@ html:lang(en) #sidebar .category.all .title::before {
 }
 
 /*=== Settings: a row of the sidebar, under Favourites, like Feed Manager, All and Favourites. The button lives in the page header,
-   so a 32px slot is kept under Favourites and the button is placed in it. Browsers without anchor positioning keep it in the
-   top corner. */
+   so a 32px slot is kept under Favourites and the button is placed in it. With the sidebar closed, in the reader view, and in
+   browsers without anchor positioning, it stays a cog in the top corner. */
 @supports (anchor-name: --a) and (position-anchor: --a) {
 	@media (min-width: 841px) {
 		#sidebar .category.favorites > .tree-folder-title {
@@ -1881,7 +1924,7 @@ html:lang(en) #sidebar .category.all .title::before {
 			margin-top: calc(2rem + 1rem);   /* the Settings row, then the usual 16px above the line */
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure {
 			position: fixed;
 			position-anchor: --kumo-settings-slot;
 			top: anchor(bottom);
@@ -1895,13 +1938,13 @@ html:lang(en) #sidebar .category.all .title::before {
 			z-index: 92;
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure > .dropdown {
 			display: block;
 			width: 100%;
 			height: 100%;
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure > .dropdown > .btn {
 			display: flex;
 			align-items: center;
 			justify-content: flex-start;
@@ -1921,7 +1964,7 @@ html:lang(en) #sidebar .category.all .title::before {
 			text-decoration: none;
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn .icon {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure > .dropdown > .btn .icon {
 			width: 16px;
 			height: 16px;
 			margin: 0;
@@ -1929,28 +1972,28 @@ html:lang(en) #sidebar .category.all .title::before {
 			filter: brightness(0) invert(1);   /* white, like the other sidebar icons */
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn::after {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure > .dropdown > .btn::after {
 			content: "Settings";
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown > .btn:hover {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure > .dropdown > .btn:hover {
 			background-color: var(--kumo-hover);
 			color: var(--kumo-text);
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure > .dropdown:has(> .dropdown-target:target) > .btn {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure > .dropdown:has(> .dropdown-target:target) > .btn {
 			background-color: var(--kumo-raised);
 			color: var(--kumo-text);
 		}
 
 		/* Its menu opens under the row, lined up with its left edge */
-		body:has(#sidebar .category.favorites) .header > .item.configure .dropdown-menu {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure .dropdown-menu {
 			top: calc(100% + 6px);
 			left: 0;
 			right: auto;
 		}
 
-		body:has(#sidebar .category.favorites) .header > .item.configure .dropdown-menu::before {
+		body:not(.reader):has(.aside:not(.is-hidden) #sidebar .category.favorites) .header > .item.configure .dropdown-menu::before {
 			left: 12px;
 			right: auto;
 		}
@@ -2052,15 +2095,11 @@ body:has(#nav_entries) .aside .kumo-version {
 	filter: var(--kumo-icon-accent);
 }
 
-/* Extensions: each extension's Manage button is the settings cog, not the dots (in the dots' colour) */
-a.open-slider.configure[href*="c=extension"] .icon {
-	content: url("icons/settings-soft.svg");
-}
 
 /* The article list lines up with the sidebar: the first row level with Feed Manager (74px down, like the sidebar's first row)
    and the favicons as far from the sidebar's edge as the Feed Manager icon is from the window's (32px to the drawn icon):
    8px to the row, so a row's highlight clears the sidebar line, and 24px inside it. The star and envelope are drawn 1px
-   higher: they reach below the digits of the date beside them, so centred they look low. */
+   higher: they reach below the digits of the date beside them, so centred they look low (in the global view's panel too). */
 @media (min-width: 841px) {
 	#stream.normal {
 		padding-top: calc(74px - 67.6px);   /* the toolbar ends 67.6px down */
@@ -2079,7 +2118,13 @@ a.open-slider.configure[href*="c=extension"] .icon {
 		padding-left: 24px;
 	}
 
-	#stream.normal .flux_header > .item.manage .icon {
+	/* Equal edges: the envelope ends as far inside a row's highlight (24px) as the favicon starts */
+	#stream.normal .flux_header {
+		padding-right: 20px;   /* the envelope's cell already ends 4px from its drawn edge */
+	}
+
+	#stream.normal .flux_header > .item.manage .icon,
+	#panel .flux_header > .item.manage .icon {
 		position: relative;
 		top: -1px;
 	}
@@ -2158,3 +2203,60 @@ main .alert {
 .box .box-title > a.btn:is(.target-hidden, .target-visible):hover::before {
 	background-color: var(--kumo-text);
 }
+
+/*=== Settings menu: no "(username)" line under Profile (shown where FreshRSS has no Logout of its own, e.g. single sign-on) */
+.dropdown-menu .item:has(> span.signout) {
+	display: none;
+}
+
+/*=== Subscription management: each category box shows all its feeds, so nothing scrolls inside a box */
+.box .box-content {
+	max-height: none;
+	overflow: visible;
+}
+
+/*=== Forms: a figure on its own (Archiving's article counts and sizes) sits on the line of its label, like the inputs do */
+.form-group .group-controls:not(:has(input, select, textarea, button, .btn)) {
+	padding-top: 10px;
+}
+
+/*=== Dates with most unread articles: the filters are one joined row of 34px controls, rounded only at its two ends,
+   and the table spans the page like the other statistics */
+form:has(> select[name="granularity"]) {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: stretch;
+	margin-bottom: 1rem;
+}
+
+form:has(> select[name="granularity"]) > :is(select, input:not([type="hidden"]), button) {
+	height: 34px;
+	box-sizing: border-box;
+	margin: 0;
+	border-radius: 0;
+	font-size: 0.8125rem;
+}
+
+form:has(> select[name="granularity"]) > :is(select, input:not([type="hidden"])) + :is(select, input, button) {
+	margin-left: -1px;
+}
+
+form:has(> select[name="granularity"]) > select:first-of-type {
+	border-radius: var(--kumo-radius-small) 0 0 var(--kumo-radius-small);
+}
+
+form:has(> select[name="granularity"]) > button:last-child {
+	border-radius: 0 var(--kumo-radius-small) var(--kumo-radius-small) 0;
+	padding: 0 1rem;
+}
+
+form:has(> select[name="granularity"]) + table,
+form:has(> select[name="granularity"]) ~ table {
+	width: 100%;
+}
+
+form:has(> select[name="granularity"]) ~ table :is(th, td):last-child {
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+

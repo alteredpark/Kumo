@@ -2,10 +2,24 @@
 declare(strict_types=1);
 /** @var KumoReaderExtension $this */
 $groups = [
-	'videos' => ['shorts', 'chapters', 'pause'],
-	'list' => ['dates', 'columns'],
+	'videos' => ['video', 'shorts', 'chapters', 'pause'],
+	'articles' => ['links', 'markprev'],
+	'list' => ['dates', 'columns', 'toggles', 'collapse', 'readtime', 'titlewrap', 'emoji'],
+	'subscriptions' => ['ytlinks', 'feedids'],
 	'theme' => ['vision'],
 ];
+$dates = $this->dateSettings();
+require_once __DIR__ . '/lib/KumoReaderVideo.php';
+$yt = KumoReaderVideo::settings();
+$ytAllow = KumoReaderVideo::referrerAllowlist();
+$ytHost = KumoReaderVideo::playerHost($yt['nocookie']);
+$chk = static fn(bool $on): string => $on ? ' checked="checked"' : '';
+$label = static fn(string $value): string => $value === '' ? _t('ext.kumoreader.none') : $value;
+$sepLabel = static fn(string $value): string => match ($value) {
+	'custom' => _t('ext.kumoreader.sep_custom'),
+	' ' => _t('ext.kumoreader.sep_space'),
+	default => str_replace(' ', "\u{2423}", $value),   // spaces shown as ␣
+};
 ?>
 <form action="<?= _url('extension', 'configure', 'e', urlencode($this->getName())) ?>" method="post" data-auto-leave-validation="1">
 	<input type="hidden" name="_csrf" value="<?= FreshRSS_Auth::csrfToken() ?>" />
@@ -21,6 +35,79 @@ $groups = [
 				<?= _t('ext.kumoreader.' . $tweak) ?>
 			</label>
 			<p class="help"><?= _t('ext.kumoreader.' . $tweak . '_help') ?></p>
+			<?php if ($tweak === 'video') { ?>
+			<div class="kumo-sub-options" id="kumo-video-options" data-kumo-for="video">
+				<label class="checkbox" for="yt_autosize">
+					<input type="checkbox" name="yt_autosize" id="yt_autosize" value="1"<?= $chk($yt['autosize']) ?> />
+					<?= _t('ext.kumoreader.yt_autosize') ?>
+				</label>
+				<div class="kumo-size" data-kumo-hide-if="yt_autosize">
+					<label for="yt_width"><?= _t('ext.kumoreader.yt_width') ?></label>
+					<input type="number" name="yt_width" id="yt_width" min="100" value="<?= $yt['width'] ?>" />
+					<label for="yt_height"><?= _t('ext.kumoreader.yt_height') ?></label>
+					<input type="number" name="yt_height" id="yt_height" min="50" value="<?= $yt['height'] ?>" />
+				</div>
+				<label class="checkbox" for="yt_click_to_play">
+					<input type="checkbox" name="yt_click_to_play" id="yt_click_to_play" value="1"<?= $chk($yt['click']) ?> />
+					<?= _t('ext.kumoreader.yt_click') ?>
+				</label>
+				<p class="help"><?= _t('ext.kumoreader.yt_click_help') ?></p>
+				<label class="checkbox" for="yt_show_content">
+					<input type="checkbox" name="yt_show_content" id="yt_show_content" value="1"<?= $chk($yt['content']) ?> />
+					<?= _t('ext.kumoreader.yt_content') ?>
+				</label>
+				<label class="checkbox" for="yt_nocookie">
+					<input type="checkbox" name="yt_nocookie" id="yt_nocookie" value="1"<?= $chk($yt['nocookie']) ?> />
+					<?= _t('ext.kumoreader.yt_nocookie') ?>
+				</label>
+				<p class="help"><?= _t('ext.kumoreader.yt_nocookie_help') ?></p>
+				<?php if ($ytAllow !== null) { ?>
+				<label class="checkbox" for="yt_referrer_prompt">
+					<input type="checkbox" name="yt_referrer_prompt" id="yt_referrer_prompt" value="1"<?= $chk($yt['prompt']) ?> />
+					<?= _t('ext.kumoreader.yt_prompt') ?>
+				</label>
+				<p class="help"><?= _t(in_array($ytHost, $ytAllow, true) ? 'ext.kumoreader.yt_allowed' : 'ext.kumoreader.yt_not_allowed', $ytHost) ?>
+					<a href="<?= _url('configure', 'privacy') ?>"><?= _t('ext.kumoreader.yt_privacy') ?></a></p>
+				<?php } ?>
+			</div>
+			<?php } elseif ($tweak === 'readtime') { ?>
+			<div class="kumo-sub-options kumo-inline" id="kumo-readtime-options" data-kumo-for="readtime">
+				<label for="wpm"><?= _t('ext.kumoreader.wpm') ?></label>
+				<input type="number" name="wpm" id="wpm" min="50" max="1000" value="<?= $this->wordsPerMinute() ?>" />
+			</div>
+			<?php } elseif ($tweak === 'dates') { ?>
+			<div class="kumo-date-options" id="kumo-date-options">
+				<label for="date_format"><?= _t('ext.kumoreader.date_format') ?></label>
+				<select name="date_format" id="date_format">
+					<?php foreach (KumoReaderExtension::DATE_FORMATS as $f) { ?>
+					<option value="<?= htmlspecialchars($f) ?>"<?= $f === $dates['date'] ? ' selected="selected"' : '' ?>><?= $f === 'relative' ? _t('ext.kumoreader.relative') : htmlspecialchars($label($f)) ?></option>
+					<?php } ?>
+				</select>
+				<label for="time_format"><?= _t('ext.kumoreader.time_format') ?></label>
+				<select name="time_format" id="time_format">
+					<?php foreach (KumoReaderExtension::TIME_FORMATS as $f) { ?>
+					<option value="<?= htmlspecialchars($f) ?>"<?= $f === $dates['time'] ? ' selected="selected"' : '' ?>><?= htmlspecialchars($label($f)) ?></option>
+					<?php } ?>
+				</select>
+				<label for="date_order" class="kumo-both"><?= _t('ext.kumoreader.date_order') ?></label>
+				<select name="date_order" id="date_order" class="kumo-both">
+					<option value="time"<?= $dates['order'] === 'time' ? ' selected="selected"' : '' ?>><?= _t('ext.kumoreader.order_time') ?></option>
+					<option value="date"<?= $dates['order'] === 'date' ? ' selected="selected"' : '' ?>><?= _t('ext.kumoreader.order_date') ?></option>
+				</select>
+				<label for="date_sep" class="kumo-both"><?= _t('ext.kumoreader.date_sep') ?></label>
+				<span class="kumo-both kumo-sep">
+					<select name="date_sep" id="date_sep">
+						<?php foreach (KumoReaderExtension::DATE_SEPARATORS as $f) { ?>
+						<option value="<?= htmlspecialchars($f) ?>"<?= $f === $dates['sep'] ? ' selected="selected"' : '' ?>><?= htmlspecialchars($sepLabel($f)) ?></option>
+						<?php } ?>
+					</select>
+					<input type="text" name="date_sep_custom" id="date_sep_custom" maxlength="10" value="<?= htmlspecialchars($dates['sepCustom']) ?>"
+						placeholder="<?= _t('ext.kumoreader.sep_placeholder') ?>" aria-label="<?= _t('ext.kumoreader.sep_custom') ?>" />
+				</span>
+				<span class="kumo-preview-label"><?= _t('ext.kumoreader.preview') ?></span>
+				<output id="kumo-date-preview" class="kumo-preview"></output>
+			</div>
+			<?php } ?>
 			<?php } ?>
 		</div>
 	</div>

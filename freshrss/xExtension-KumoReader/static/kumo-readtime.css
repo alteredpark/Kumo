@@ -1,0 +1,20 @@
+/* KumoReader: the reading-time column, right-aligned, the same width on every row, styled like the date column */
+.flux_header > .item.kumo-readtime {
+	flex: 0 0 auto;
+	width: 3.25rem;
+	padding: 0 0.25rem;
+	box-sizing: border-box;
+	text-align: right;
+	white-space: nowrap;
+	font-variant-numeric: tabular-nums;
+	color: inherit;
+	font-size: 0.75rem;
+	opacity: 0.6;
+	overflow: hidden;
+}
+
+@media (max-width: 840px) {
+	.flux_header > .item.kumo-readtime {
+		display: none;
+	}
+}

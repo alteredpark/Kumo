@@ -61,9 +61,15 @@
 	}
 
 	// Statistics: FreshRSS's charts have their colours written into its script. Chart.js is hooked as it loads and every
-	// chart takes the Kumo colours: bars in Volt, the average as a dashed soft line, pies in a ramp of Kumo blues, and the
-	// theme's text, line and card colours, in Inter.
-	const BLUES = ['#0D41AA', '#4682FA', '#022F8C', '#BED5FE', '#2561DC', '#DCE9FE', '#7FA8FC'];
+	// chart takes the Kumo colours: bars in Volt, the average as a dashed Zest line, pies in the Kumo colours (blues taking
+	// turns with Zest, Amber, Emerald and Red, so neighbouring slices never look alike), and the theme's text, line and card
+	// colours, in Inter. Category names reach the charts HTML-escaped ("Security &amp; Privacy"): they are decoded.
+	const SLICES = ['#4682FA', '#AFF03C', '#0D41AA', '#F59E0B', '#BED5FE', '#10B981', '#2561DC', '#EF4444', '#7FA8FC', '#FCD34D', '#A7AFC4', '#022F8C'];
+	const decode = (text) => {
+		const t = document.createElement('textarea');
+		t.innerHTML = String(text);
+		return t.value;
+	};
 
 	function kumoColours() {
 		const css = getComputedStyle(document.documentElement);
@@ -77,11 +83,11 @@
 		const type = cfg.type || (cfg._config && cfg._config.type);
 		(cfg.data.datasets || []).forEach((set) => {
 			if (type === 'doughnut') {
-				set.backgroundColor = set.data.map((_, i) => BLUES[i % BLUES.length]);
+				set.backgroundColor = set.data.map((_, i) => SLICES[i % SLICES.length]);
 				set.borderColor = c.card;
 				set.borderWidth = 2;
 			} else if (set.type === 'line') {
-				set.borderColor = c.text;
+				set.borderColor = '#AFF03C';
 				set.borderWidth = 2;
 				set.borderDash = [4, 4];
 				set.pointRadius = 0;
@@ -91,6 +97,9 @@
 				set.borderRadius = 3;
 			}
 		});
+		if (Array.isArray(cfg.data.labels)) {
+			cfg.data.labels = cfg.data.labels.map(decode);
+		}
 		const scales = (cfg.options && cfg.options.scales) || {};
 		Object.values(scales).forEach((scale) => {
 			scale.ticks = Object.assign(scale.ticks || {}, { color: c.text });

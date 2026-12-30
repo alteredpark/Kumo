@@ -1,0 +1,14 @@
+/* KumoReader: the "Mark above as read" button at the foot of an open article */
+.kumo-markprev {
+	display: flex;
+	justify-content: flex-end;
+	padding: 0.5rem 0 0.75rem;
+}
+
+.kumo-markprev .btn {
+	margin: 0;
+}
+
+#stream.reader .kumo-markprev {
+	display: none;	/* the reader view marks articles as read while scrolling */
+}

@@ -1,0 +1,61 @@
+/* KumoReader settings page: the date options as a small two-column grid under the date column's switch */
+.kumo-date-options {
+	display: grid;
+	grid-template-columns: max-content max-content;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin: 0.25rem 0 1rem 1.75rem;
+}
+
+.kumo-date-options > label {
+	margin: 0;
+	padding: 0;
+}
+
+.kumo-date-options select,
+.kumo-date-options input {
+	margin: 0;
+}
+
+.kumo-date-options .kumo-sep {
+	display: flex;
+	gap: 0.5rem;
+}
+
+.kumo-date-options .kumo-sep input {
+	width: 9rem;
+}
+
+.kumo-date-options .kumo-preview {
+	font-variant-numeric: tabular-nums;
+	white-space: pre;
+}
+
+/* The video player's and reading time's options, under their switches */
+.kumo-sub-options {
+	margin: 0.25rem 0 1rem 1.75rem;
+}
+
+.kumo-sub-options .kumo-size,
+.kumo-sub-options.kumo-inline {
+	display: grid;
+	grid-template-columns: max-content 7rem;
+	align-items: center;
+	gap: 0.5rem 1rem;
+	margin: 0.25rem 0 0.75rem;
+}
+
+.kumo-sub-options.kumo-inline {
+	margin: 0.25rem 0 1rem 1.75rem;
+}
+
+.kumo-sub-options .kumo-size > label,
+.kumo-sub-options.kumo-inline > label {
+	margin: 0;
+	padding: 0;
+}
+
+.kumo-sub-options input[type="number"] {
+	margin: 0;
+	width: 7rem;
+}
