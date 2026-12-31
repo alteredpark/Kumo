@@ -2028,6 +2028,11 @@ html:lang(en) #sidebar .category.all .title::before {
 	text-align: left;
 }
 
+/* No padding under it: the version sits as close to the window bottom as Karakeep's (sticky stops at the padding) */
+.aside:has(.kumo-version) {
+	padding-bottom: 0;
+}
+
 /* Above the previous / up / next bar, when that is shown (Settings > Display) */
 body:has(#nav_entries) .aside .kumo-version {
 	top: calc(100vh - 2.75rem - 49px);

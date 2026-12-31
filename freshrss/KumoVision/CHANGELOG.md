@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.1 (2026-12-31)
+
+- The FreshRSS version at the foot of the sidebar sits as close to the window bottom as the rest of the Kumo apps.
+
+
 ## 1.2.0 (2026-12-30)
 
 - Rounded highlights on article rows under the mouse, a brighter selected row, and the same space before the feed icon as after the read button.
