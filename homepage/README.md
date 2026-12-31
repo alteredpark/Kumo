@@ -11,7 +11,10 @@ Tested on Homepage 2.11.
 ## What it changes
 
 - Page, cards, tabs and headings, with light blue descriptions and a brand blue selected tab
-- A dark band behind the logo and tabs in both modes. The cards start 8px under it, with even 8px gaps
+- A dark band behind the logo and tabs in both modes
+- A 1360px page on wide screens with one 10px gap everywhere: between tabs, columns and rows, and under the tabs
+- Section headings are plain titles that never fold, with 25px above them and 10px below. The spacing is measured for a heading icon drawn 22px tall; Homepage draws [Material Design Icons](https://pictogrammers.com/library/mdi/) 21–26px tall, so a heading can sit a pixel or two off
+- The page ends 36px under the last cards, as much space as above the logo
 - Dark and light, with Homepage's light/dark switch at the bottom right. On wide screens the refresh button moves into the header, at the far right
 - Status dots in lime green for up
 - Cards in a row have the same height, and stat blocks share the full width of the card, up to four in a row

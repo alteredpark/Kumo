@@ -66,7 +66,7 @@ html:is(.dark, :not(.dark)) body #myTab button:not([aria-selected="true"]) { bac
 html:is(.dark, :not(.dark)) body #myTab button:not([aria-selected="true"]):hover { background: #2A3450 !important; color: #FFFFFF !important; }
 /* The header (logo row and tabs) is a full-width Night band in both modes and scrolls away with the page. The page
    background is painted on Homepage's scrolling area with background-attachment: local, so it moves with the cards
-   (no parallax). The band ends 8px under the tabs (at 140px) and the cards start 8px under the band. */
+   (no parallax). The band ends 10px under the tabs (at 142px). */
 html:is(.dark, :not(.dark)) body :has(> #myTab) { margin-bottom: 0 !important; }
 html:is(.dark, :not(.dark)) body #myTab { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 0 !important; border-radius: 0 !important; margin: 0 !important; }
 html body, html body #page_wrapper, html body #__next { background: transparent !important; }
@@ -74,22 +74,19 @@ html:is(.dark, :not(.dark)) { background: #FFFFFF !important; }
 html.dark { background: #05070D !important; }
 /* Light: the header in the dark mode's colours (white wordmark, Snow icons, the same tabs); the Cloud glow starts at the
    band's bottom edge and fades to Paper; a fainter Ice glow rises from the bottom of the page */
-html:not(.dark) body #inner_wrapper { background: linear-gradient(#0E121C, #0E121C) 0 0 / 100% 140px no-repeat,
+html:not(.dark) body #inner_wrapper { background: linear-gradient(#0E121C, #0E121C) 0 0 / 100% 142px no-repeat,
   radial-gradient(1600px 420px at 50% 100%, rgba(190,213,254,.55), rgba(220,233,254,0) 70%),
-  radial-gradient(1600px 800px at 50% 140px, #BED5FE, #DCE9FE 35%, #FFFFFF 75%) #FFFFFF !important; background-attachment: local !important; }
+  radial-gradient(1600px 800px at 50% 142px, #BED5FE, #DCE9FE 35%, #FFFFFF 75%) #FFFFFF !important; background-attachment: local !important; }
 /* Dark: the band, then the Night-to-Void wash below it, and a 4px Kumo #0D41AA line at the very end of the page (as on the
    Kumo SearXNG theme); it scrolls with the page */
-html.dark body #inner_wrapper { background: linear-gradient(#0E121C, #0E121C) 0 0 / 100% 140px no-repeat,
+html.dark body #inner_wrapper { background: linear-gradient(#0E121C, #0E121C) 0 0 / 100% 142px no-repeat,
   linear-gradient(#0D41AA, #0D41AA) 0 100% / 100% 4px no-repeat,
-  linear-gradient(180deg, #0E121C 140px, #05070D 900px) #05070D !important; background-attachment: local !important; }
+  linear-gradient(180deg, #0E121C 142px, #05070D 900px) #05070D !important; background-attachment: local !important; }
 html:not(.dark) body #information-widgets .text-theme-800 { color: #FFFFFF !important; }
 html:not(.dark) body #information-widgets svg, html:not(.dark) body #information-widgets a { color: #F2F4FA !important; }
-/* Light: the lines between sections in Rule, not the paler Cloud */
-html:not(.dark) body li.service[data-name="hosts"] { border-bottom-color: #C9D2E6 !important; }
-html:not(.dark) body .services-group:has(li.service[data-name="BQM"]) > button { border-top-color: #C9D2E6 !important; }
-/* The tabs sit on the cards' grid: equal columns 8px apart, flush with the container's edges, so each tab lines up with
+/* The tabs sit on the cards' grid: equal columns 10px apart, flush with the container's edges, so each tab lines up with
    the card column under it */
-html:is(.dark, :not(.dark)) body #myTab { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+html:is(.dark, :not(.dark)) body #myTab { display: grid !important; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; }
 html:is(.dark, :not(.dark)) body #myTab > li { margin: 0 !important; padding: 0 !important; width: auto !important; min-width: 0; }
 html:is(.dark, :not(.dark)) body #myTab > li > button { margin: 0 !important; width: 100% !important; }
 /* Frame cards (they hold other cards or a page: host cards, the Network reference, the Links list, the Monitoring frames)
@@ -155,3 +152,26 @@ dialog.rounded-md:has(> input) li button .w-5 { width: 20px !important; margin-r
 dialog.rounded-md:has(> input) li button .mr-4 { margin-right: 10px !important; }
 dialog.rounded-md:has(> input) li button .text-xs { font-size: 12px !important; font-weight: 400 !important; color: var(--kumo-soft) !important; }
 dialog.rounded-md:has(> input) li button .font-bold.text-xs { font-size: 11px !important; font-weight: 600 !important; text-transform: uppercase; letter-spacing: .04em; }
+
+/* Page and spacing: the content is 1360px wide on wide screens (four 332.5px columns), with one 10px gap everywhere: between
+   tabs, columns and rows, and from the tabs to the first cards (light: from the header band's edge, 10px under the tabs) */
+@media (min-width: 1280px) { html body #__next .container { max-width: 1432px !important; } }
+html body .services-list { column-gap: 10px !important; }
+html body .services-list > li.service > .service-card { margin-bottom: 10px !important; }
+html.dark #layout-groups { margin-top: 10px !important; }
+html:not(.dark) #layout-groups { margin-top: 20px !important; }
+
+/* Section headings are plain titles: they never fold (no click, no hover arrow). 25px from the cards or tabs above to the icon,
+   10px from it to the cards below (measured for an icon drawn 22px tall, centred in its 28px box). Light headings keep the
+   dark size and weight, so the spacing is the same in both modes. */
+html body .services-group { padding-top: 0 !important; }
+html body .services-group > button { margin-top: 12px !important; padding-top: 0 !important; border-top: 0 !important;
+  pointer-events: none !important; cursor: default !important; }
+html body .services-group > button > svg { display: none !important; }
+html body .services-group:has(> button) .services-list { margin-top: 7px !important; }
+
+/* Page foot: 36px from the last cards to the 4px line at the end of the page, as much as above the logo (the empty footer
+   takes no room) */
+html body #footer { padding: 0 !important; height: 30px; flex: none; }
+html body #footer #version { margin: 0 !important; }
+html body #layout-groups { margin-bottom: 0 !important; }
